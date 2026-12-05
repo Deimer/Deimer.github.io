@@ -18,11 +18,11 @@ const sections: { title: string; items: EducationItem[] }[] = [
         sections.map((section) => (
             <section class="mb-16 sm:mb-24">
                 <h2 class="mb-10 font-serif text-xl italic sm:mb-12 sm:text-2xl">{section.title}</h2>
-                <ol class="border-main border-l border-dashed">
+                <ol class="border-accent ml-[5px] border-l">
                     {section.items.map((item) => (
                         <li class="relative mb-10 pl-6 last:mb-0 sm:mb-12 sm:pl-8">
-                            <span class="bg-main border-main absolute top-2 -left-[5px] h-[9px] w-[9px] rounded-full border" />
-                            <div class="text-sm leading-normal">{item.period}</div>
+                            <span class="bg-main border-accent absolute top-[0.45rem] -left-[6px] h-[11px] w-[11px] rounded-full border-2" />
+                            <div class="text-accent text-sm leading-normal font-medium">{item.period}</div>
                             <h3 class="mt-1 font-serif text-xl leading-tight font-medium sm:text-2xl">{item.title}</h3>
                             <div class="mt-1 text-sm leading-normal">
                                 {item.institution}

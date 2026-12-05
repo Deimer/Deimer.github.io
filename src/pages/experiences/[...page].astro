@@ -21,7 +21,9 @@ const experiences = page.data;
 
 <BaseLayout title="Work Experiences" description="A summary of my professional journey, key achievements, and enterprise software engineering roles." showHeader={false}>
     <h1 class="mb-12 font-serif text-2xl leading-tight italic sm:mb-16 sm:text-4xl">Work Experiences</h1>
-    {experiences.map((experience) => <ExperiencePreview experience={experience} class="mb-10 sm:mb-12" />)}
+    <div class="border-accent ml-[5px] border-l">
+        {experiences.map((experience) => <ExperiencePreview experience={experience} class="pb-10 last:pb-0 sm:pb-12" timeline />)}
+    </div>
     <Pagination page={page} class="my-16 sm:my-24" />
     <Subscribe class="my-16 sm:my-24" />
 </BaseLayout>

@@ -19,7 +19,7 @@ import { softSkills, technicalSkills } from '../data/skills';
                         <h3 class="mb-4 font-serif text-lg leading-tight font-medium sm:text-xl">{group.title}</h3>
                         <ul class="flex flex-wrap gap-2">
                             {group.items.map((item) => (
-                                <li class="border-main rounded-full border border-dashed px-3 py-1 text-sm leading-normal">{item}</li>
+                                <li class="border-main hover:border-accent hover:bg-accent-soft hover:text-accent rounded-full border border-dashed px-3 py-1 text-sm leading-normal transition-colors">{item}</li>
                             ))}
                         </ul>
                     </div>
@@ -33,7 +33,7 @@ import { softSkills, technicalSkills } from '../data/skills';
         <div class="grid gap-6 sm:grid-cols-2">
             {
                 softSkills.map((skill) => (
-                    <div class="bg-muted border-main border border-dashed p-5">
+                    <div class="bg-muted border-accent border-l-2 p-5">
                         <h3 class="font-serif text-lg leading-tight font-medium sm:text-xl">{skill.name}</h3>
                         <p class="mt-2 text-sm leading-normal">{skill.description}</p>
                     </div>

@@ -1,24 +1,56 @@
 ---
 import { type CollectionEntry } from 'astro:content';
 import ArrowRight from '../assets/icons/arrow-right.svg';
+import CustomImage from './CustomImage.astro';
 
 type Props = { project: CollectionEntry<'projects'>; class?: string; headingLevel?: 'h2' | 'h3' };
 
 const { project, class: className, headingLevel = 'h2' } = Astro.props;
-const { title, description } = project.data;
+const { title, description, cover } = project.data;
+const shortName = title.split(':')[0].trim();
+const nameWords = shortName.split(/[\s-]+/).filter(Boolean);
+const initials =
+    nameWords.length > 1
+        ? nameWords
+              .slice(0, 2)
+              .map((word) => word[0].toUpperCase())
+              .join('')
+        : shortName.slice(0, 2);
 const TitleTag = headingLevel;
 ---
 
-<a class:list={['group flex items-start justify-between gap-8', className]} href={`/projects/${project.id}/`}>
-    <div class="grow">
+<a class:list={['group flex items-start gap-5 sm:gap-8', className]} href={`/projects/${project.id}/`}>
+    {
+        cover ? (
+            <div class="border-accent h-20 w-20 shrink-0 overflow-hidden rounded-full border-2 p-0.5 sm:h-28 sm:w-28">
+                <CustomImage
+                    class="h-full w-full rounded-full object-cover transition duration-500 group-hover:scale-105"
+                    src={cover.src}
+                    alt={cover.alt ?? title}
+                    widths={[160, 240]}
+                    sizes="112px"
+                />
+            </div>
+        ) : (
+            <div
+                class="border-accent bg-accent-soft group-hover:bg-accent flex h-20 w-20 shrink-0 items-center justify-center rounded-full border-2 transition-colors duration-300 sm:h-28 sm:w-28"
+                aria-hidden="true"
+            >
+                <span class="text-accent font-serif text-2xl font-medium transition-colors duration-300 group-hover:text-[var(--bg-main)] sm:text-4xl">
+                    {initials}
+                </span>
+            </div>
+        )
+    }
+    <div class="min-w-0">
         <TitleTag
             class="font-serif text-xl leading-tight font-medium group-hover:underline group-hover:decoration-dashed group-hover:decoration-1 group-hover:underline-offset-4 sm:text-2xl"
         >
             {title}
         </TitleTag>
-        {description && <div class="mt-1 text-sm leading-normal">{description}</div>}
-    </div>
-    <div class="hidden font-serif italic opacity-0 transition group-hover:opacity-100 sm:inline-flex sm:shrink-0 sm:items-center sm:gap-1">
-        View Project <ArrowRight class="h-4 w-4 fill-current" />
+        {description && <div class="mt-2 text-sm leading-normal">{description}</div>}
+        <div class="text-accent mt-3 inline-flex items-center gap-1 font-serif italic">
+            View Project <ArrowRight class="h-4 w-4 fill-current transition-transform group-hover:translate-x-1" />
+        </div>
     </div>
 </a>

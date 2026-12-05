@@ -46,6 +46,7 @@ const projects = defineCollection({
             title: z.string(),
             description: z.string().optional(),
             publishDate: z.coerce.date(),
+            cover: imageSchema(image).optional(),
             isFeatured: z.boolean().default(false),
             seo: seoSchema(image).optional()
         })

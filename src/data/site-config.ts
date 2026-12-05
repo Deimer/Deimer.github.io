@@ -67,6 +67,11 @@ const siteConfig: SiteConfig = {
     ],
     hero: {
         title: "Hi There! I'm Deymer Villa 👋",
+        facts: [
+            { value: '13+ years', label: 'building mobile apps since 2013' },
+            { value: '15M+ users', label: "served through Yape's fintech app" },
+            { value: '14 teams', label: 'from startups to fintech unicorns' }
+        ],
         text: "I'm a **Systems Engineer** and **Android Developer** specializing in building robust, scalable, and high-performance native and cross-platform mobile applications.\n\nMy primary expertise focuses on **Kotlin, Jetpack Compose, Clean Architecture**, and modern software design patterns, complemented by experience in **Kotlin Multiplatform (KMP), Flutter, React Native**, and backend technologies like **Laravel, Python, and .NET**.\n\nFeel free to explore some of my code endeavors on [GitHub](https://github.com/deimer) or connect with me on [LinkedIn](https://www.linkedin.com/in/deimer/).",
         image: {
             src: hero,

@@ -3,34 +3,67 @@ import { type CollectionEntry } from 'astro:content';
 import ArrowRight from '../assets/icons/arrow-right.svg';
 import FormattedDate from './FormattedDate.astro';
 
-type Props = { experience: CollectionEntry<'experiences'>; class?: string; headingLevel?: 'h2' | 'h3' };
+type Props = {
+    experience: CollectionEntry<'experiences'>;
+    class?: string;
+    headingLevel?: 'h2' | 'h3';
+    timeline?: boolean;
+};
 
-const { experience, class: className, headingLevel = 'h2' } = Astro.props;
-const { title, publishDate, updatedDate, excerpt } = experience.data;
+const { experience, class: className, headingLevel = 'h2', timeline = false } = Astro.props;
+const { title, publishDate, updatedDate, excerpt, tags = [] } = experience.data;
 const TitleTag = headingLevel;
+
+const separatorIndex = title.lastIndexOf(' at ');
+const role = separatorIndex > 0 ? title.slice(0, separatorIndex) : title;
+const company = separatorIndex > 0 ? title.slice(separatorIndex + 4) : '';
+const isCurrent = typeof publishDate === 'string' && /present/i.test(publishDate);
+const visibleTags = tags.slice(0, 4);
 ---
 
-<a class:list={['group flex items-start justify-between gap-8', className]} href={`/experiences/${experience.id}/`}>
+<a
+    class:list={['group relative flex items-start justify-between gap-8', { 'pl-7 sm:pl-9': timeline }, className]}
+    href={`/experiences/${experience.id}/`}
+>
+    {
+        timeline && (
+            <span
+                class:list={[
+                    'border-accent absolute top-[0.45rem] -left-[6px] h-[11px] w-[11px] rounded-full border-2 transition-colors',
+                    isCurrent ? 'bg-accent' : 'bg-main group-hover:bg-accent'
+                ]}
+                aria-hidden="true"
+            />
+        )
+    }
     <div class="grow">
-        <TitleTag
-            class="font-serif text-xl leading-tight font-medium group-hover:underline group-hover:decoration-dashed group-hover:decoration-1 group-hover:underline-offset-4 sm:text-2xl"
-        >
-            {title}
-        </TitleTag>
-        <div class="mt-1 text-sm leading-normal">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm leading-normal">
             <FormattedDate date={publishDate} />
+            {isCurrent && <span class="bg-accent-soft text-accent rounded-full px-2 py-0.5 text-xs font-medium">Current role</span>}
             {
                 updatedDate && (
-                    <>
-                        {' '}
-                        <span>
-                            (Updated on <FormattedDate date={updatedDate} />)
-                        </span>
-                    </>
+                    <span>
+                        (Updated on <FormattedDate date={updatedDate} />)
+                    </span>
                 )
             }
         </div>
+        <TitleTag
+            class="mt-1 font-serif text-xl leading-tight font-medium group-hover:underline group-hover:decoration-dashed group-hover:decoration-1 group-hover:underline-offset-4 sm:text-2xl"
+        >
+            {company ? company : role}
+        </TitleTag>
+        {company && <div class="text-accent mt-1 font-serif text-lg leading-tight italic">{role}</div>}
         {excerpt && <div class="mt-3 text-sm leading-normal">{excerpt}</div>}
+        {
+            visibleTags.length > 0 && (
+                <ul class="mt-3 flex flex-wrap gap-1.5">
+                    {visibleTags.map((tag) => (
+                        <li class="border-main rounded-full border border-dashed px-2.5 py-0.5 text-xs leading-normal">{tag}</li>
+                    ))}
+                </ul>
+            )
+        }
     </div>
     <div class="hidden font-serif italic opacity-0 transition group-hover:opacity-100 sm:inline-flex sm:shrink-0 sm:items-center sm:gap-1">
         Read Entry <ArrowRight class="h-4 w-4 fill-current" />

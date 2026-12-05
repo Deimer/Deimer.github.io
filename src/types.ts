@@ -9,8 +9,14 @@ export type Link = {
     href: string;
 };
 
+export type HeroFact = {
+    value: string;
+    label: string;
+};
+
 export type Hero = {
     title?: string;
+    facts?: HeroFact[];
     text?: string;
     image?: ImageInput;
     actions?: Link[];

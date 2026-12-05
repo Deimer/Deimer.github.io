@@ -6,13 +6,23 @@ import CustomImage from './CustomImage.astro';
 
 type Props = HeroProps;
 
-const { title, image, text, actions } = Astro.props;
+const { title, facts, image, text, actions } = Astro.props;
 ---
 
 {
     (title || image?.src || text || (actions && actions.length > 0)) && (
-        <section class="mb-16 flex w-full flex-col gap-8 sm:mb-24">
+        <section class="hero-reveal mb-16 flex w-full flex-col gap-8 sm:mb-24">
             {title && <h1 class="font-serif text-3xl leading-tight font-medium sm:text-5xl sm:leading-tight">{title}</h1>}
+            {facts && facts.length > 0 && (
+                <dl class="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-3">
+                    {facts.map((fact) => (
+                        <div class="border-accent border-t pt-3">
+                            <dt class="text-accent font-serif text-2xl leading-tight font-medium sm:text-3xl">{fact.value}</dt>
+                            <dd class="mt-1 text-sm leading-snug">{fact.label}</dd>
+                        </div>
+                    ))}
+                </dl>
+            )}
             {image?.src && (
                 <figure>
                     <CustomImage
