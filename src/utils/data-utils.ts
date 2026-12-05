@@ -1,6 +1,5 @@
 import { type CollectionEntry } from 'astro:content';
 import { slugify } from './common-utils';
-export const getPostsByTag = getExperiencesByTag;
 
 function parseStartDate(dateVal: Date | string | undefined): Date {
     if (!dateVal) return new Date();
@@ -10,10 +9,9 @@ function parseStartDate(dateVal: Date | string | undefined): Date {
     return isNaN(parsed.getTime()) ? new Date() : parsed;
 }
 
-export function sortItemsByDateDesc(
-    itemA: CollectionEntry<'experiences' | 'projects'>,
-    itemB: CollectionEntry<'experiences' | 'projects'>
-) {
+type Dated = { data: { publishDate: Date | string } };
+
+export function sortItemsByDateDesc(itemA: Dated, itemB: Dated) {
     const dateA = parseStartDate(itemA.data.publishDate);
     const dateB = parseStartDate(itemB.data.publishDate);
     return dateB.getTime() - dateA.getTime();

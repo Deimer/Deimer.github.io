@@ -4,6 +4,8 @@ export function slugify(input?: string) {
     // make lower case and trim
     var slug = input.toLowerCase().trim();
 
+    slug = slug.replace(/#/g, ' sharp').replace(/\+\+/g, ' plus plus');
+
     // remove accents from charaters
     slug = slug.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 

@@ -36,6 +36,12 @@ Great software is rarely built in isolation. I place strong emphasis on cross-fu
 
 The mobile technology landscape moves at a rapid pace, and remaining adaptable is essential. I am constantly expanding my skill set, studying emerging software patterns, and exploring tools that streamline engineering workflows. This passion for continuous learning allows me to stay ahead of industry standards and deliver forward-looking solutions.
 
+## Education
+
+- **B.Sc. in Systems Engineering**, emphasis on software development — Universidad de la Costa CUC, Barranquilla (2008 – 2013).
+- **Thesis:** *Mobile Application as an Early Warning System* — graded 4.5/5 (Meritorious), December 2014.
+- **Complementary studies:** The Challenge of Mobile Technologies (Universidad del Norte, 2016), Mobile Technologies Workshop on native Android development (Apps.co & Universidad del Norte, 2015), Congress of Engineering in Latin America (Apps.co & Universidad del Norte, 2013), Technology Congress (Universidad de la Costa CUC, 2012).
+
 ## Get in Touch
 
 Whether you want to collaborate on a new project, review architecture design, or simply connect with a fellow software enthusiast, feel free to reach out!

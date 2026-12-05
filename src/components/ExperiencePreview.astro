@@ -3,14 +3,14 @@ import { type CollectionEntry } from 'astro:content';
 import ArrowRight from '../assets/icons/arrow-right.svg';
 import FormattedDate from './FormattedDate.astro';
 
-type Props = { experience: CollectionEntry<'experience'>; class?: string; headingLevel?: 'h2' | 'h3' };
+type Props = { experience: CollectionEntry<'experiences'>; class?: string; headingLevel?: 'h2' | 'h3' };
 
 const { experience, class: className, headingLevel = 'h2' } = Astro.props;
 const { title, publishDate, updatedDate, excerpt } = experience.data;
 const TitleTag = headingLevel;
 ---
 
-<a class:list={['group flex items-start justify-between gap-8', className]} href={`/experience/${experience.id}/`}>
+<a class:list={['group flex items-start justify-between gap-8', className]} href={`/experiences/${experience.id}/`}>
     <div class="grow">
         <TitleTag
             class="font-serif text-xl leading-tight font-medium group-hover:underline group-hover:decoration-dashed group-hover:decoration-1 group-hover:underline-offset-4 sm:text-2xl"
