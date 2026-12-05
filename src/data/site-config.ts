@@ -29,8 +29,12 @@ const siteConfig: SiteConfig = {
             href: '/experiences'
         },
         {
-            text: 'Tags',
-            href: '/tags'
+            text: 'Education',
+            href: '/education'
+        },
+        {
+            text: 'Skills',
+            href: '/skills'
         }
     ],
     footerNavLinks: [

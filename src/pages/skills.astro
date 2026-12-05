@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { softSkills, technicalSkills } from '../data/skills';
+---
+
+<BaseLayout
+    title="Skills"
+    description="Technical and soft skills of Deymer Villa, Android developer: Kotlin, Jetpack Compose, Clean Architecture, testing, CI/CD and teamwork."
+    showHeader={false}
+>
+    <h1 class="mb-12 font-serif text-2xl italic sm:mb-16 sm:text-4xl">Skills</h1>
+
+    <section class="mb-16 sm:mb-24">
+        <h2 class="mb-10 font-serif text-xl italic sm:mb-12 sm:text-2xl">Technical Skills</h2>
+        <div class="grid gap-10 sm:grid-cols-2 sm:gap-x-12 sm:gap-y-12">
+            {
+                technicalSkills.map((group) => (
+                    <div>
+                        <h3 class="mb-4 font-serif text-lg leading-tight font-medium sm:text-xl">{group.title}</h3>
+                        <ul class="flex flex-wrap gap-2">
+                            {group.items.map((item) => (
+                                <li class="border-main rounded-full border border-dashed px-3 py-1 text-sm leading-normal">{item}</li>
+                            ))}
+                        </ul>
+                    </div>
+                ))
+            }
+        </div>
+    </section>
+
+    <section class="mb-16 sm:mb-24">
+        <h2 class="mb-10 font-serif text-xl italic sm:mb-12 sm:text-2xl">Soft Skills</h2>
+        <div class="grid gap-6 sm:grid-cols-2">
+            {
+                softSkills.map((skill) => (
+                    <div class="bg-muted border-main border border-dashed p-5">
+                        <h3 class="font-serif text-lg leading-tight font-medium sm:text-xl">{skill.name}</h3>
+                        <p class="mt-2 text-sm leading-normal">{skill.description}</p>
+                    </div>
+                ))
+            }
+        </div>
+    </section>
+</BaseLayout>
