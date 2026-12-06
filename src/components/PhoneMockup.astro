@@ -24,7 +24,7 @@ const rows = experiences.map((experience) => {
 const chips = ['Kotlin', 'Compose', 'Clean Arch', 'KMP'];
 ---
 
-<div class:list={['phone-reveal relative mx-auto w-[300px] max-w-full rotate-[-3deg] select-none', className]} aria-hidden="true">
+<div class:list={['phone-reveal relative mx-auto w-[300px] max-w-full rotate-[-3deg] select-none', className]}>
     <div class="bg-inverse-surface rounded-[52px] p-[10px] shadow-[0_30px_60px_-20px_rgb(0_0_0/0.45)]">
         <div class="bg-surface relative flex h-[610px] flex-col overflow-hidden rounded-[42px]">
             <div class="flex items-center justify-between px-6 pt-3 pb-1 text-[11px] font-medium">
@@ -51,7 +51,16 @@ const chips = ['Kotlin', 'Compose', 'Clean Arch', 'KMP'];
                 </div>
                 {
                     siteConfig.avatar?.src && (
-                        <CustomImage class="shape-cookie h-10 w-10 object-cover" {...siteConfig.avatar} width={40} height={40} widths={[80]} sizes="40px" />
+                        <button class="group cursor-pointer rounded-full" data-profile-open tabindex="-1" aria-label="View profile">
+                            <CustomImage
+                                class="shape-cookie shape-cookie-spin h-10 w-10 object-cover ring-offset-2 transition group-hover:scale-110"
+                                {...siteConfig.avatar}
+                                width={40}
+                                height={40}
+                                widths={[80]}
+                                sizes="40px"
+                            />
+                        </button>
                     )
                 }
             </div>
