@@ -1,14 +1,14 @@
 ---
 import { type CollectionEntry } from 'astro:content';
 import CustomImage from './CustomImage.astro';
-import ProjectScreens from './ProjectScreens.astro';
+import AppScreens from './AppScreens.astro';
 
 type Props = { project: CollectionEntry<'projects'>; class?: string; headingLevel?: 'h2' | 'h3' };
 
 const { project, class: className, headingLevel = 'h2' } = Astro.props;
 const { title, description, cover, stack = [], repository } = project.data;
-const screenFiles = import.meta.glob('../assets/project-screens/*.html');
-const hasScreens = `../assets/project-screens/${project.id}.html` in screenFiles;
+const screenFiles = import.meta.glob('../assets/app-screens/*.html');
+const hasScreens = `../assets/app-screens/${project.id}.html` in screenFiles;
 const colonIndex = title.indexOf(':');
 const name = colonIndex > 0 ? title.slice(0, colonIndex).trim() : title;
 const subtitle = colonIndex > 0 ? title.slice(colonIndex + 1).trim() : '';
@@ -24,7 +24,7 @@ const TitleTag = headingLevel;
     {
         hasScreens ? (
             <div class="flex aspect-[4/3] justify-center overflow-hidden pt-4">
-                <ProjectScreens class="w-[72%] transition-transform duration-500 group-hover:-translate-y-1 group-hover:scale-[1.02]" projectId={project.id} />
+                <AppScreens class="w-[72%] transition-transform duration-500 group-hover:-translate-y-1 group-hover:scale-[1.02]" screenId={project.id} />
             </div>
         ) : (
             cover && (

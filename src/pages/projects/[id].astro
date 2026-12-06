@@ -3,7 +3,7 @@ import { type CollectionEntry, getCollection, render } from 'astro:content';
 import Button from '../../components/Button.astro';
 import CustomImage from '../../components/CustomImage.astro';
 import PageHeader from '../../components/PageHeader.astro';
-import ProjectScreens from '../../components/ProjectScreens.astro';
+import AppScreens from '../../components/AppScreens.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
 import ProjectPreview from '../../components/ProjectPreview.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -31,8 +31,8 @@ type Props = {
 
 const { project, prevProject, nextProject } = Astro.props;
 const { title, description, publishDate, stack = [], cover, repository, demo, seo } = project.data;
-const screenFiles = import.meta.glob('../../assets/project-screens/*.html');
-const hasScreens = `../../assets/project-screens/${project.id}.html` in screenFiles;
+const screenFiles = import.meta.glob('../../assets/app-screens/*.html');
+const hasScreens = `../../assets/app-screens/${project.id}.html` in screenFiles;
 const { Content } = await render(project);
 
 const colonIndex = title.indexOf(':');
@@ -71,7 +71,7 @@ const subtitle = colonIndex > 0 ? title.slice(colonIndex + 1).trim() : '';
             </PageHeader>
             {
                 hasScreens ? (
-                    <ProjectScreens class="mx-auto w-full max-w-[600px]" projectId={project.id} />
+                    <AppScreens class="mx-auto w-full max-w-[600px]" screenId={project.id} />
                 ) : (
                     cover && (
                         <figure class="rounded-m3-xl bg-surface-container overflow-hidden">

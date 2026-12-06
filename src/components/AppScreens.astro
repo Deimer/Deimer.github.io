@@ -1,0 +1,12 @@
+---
+import '../assets/app-screens/screens.css';
+
+type Props = { screenId: string; class?: string };
+
+const { screenId, class: className } = Astro.props;
+
+const fragments = import.meta.glob<string>('../assets/app-screens/*.html', { query: '?raw', import: 'default', eager: true });
+const html = fragments[`../assets/app-screens/${screenId}.html`];
+---
+
+{html && <div class:list={['pm', className]} role="img" aria-label="App screens" set:html={html} />}
