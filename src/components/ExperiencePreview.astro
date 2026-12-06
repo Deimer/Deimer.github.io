@@ -1,5 +1,6 @@
 ---
 import { type CollectionEntry } from 'astro:content';
+import AppScreens from './AppScreens.astro';
 import CustomImage from './CustomImage.astro';
 import FormattedDate from './FormattedDate.astro';
 
@@ -19,6 +20,8 @@ const role = separatorIndex > 0 ? title.slice(0, separatorIndex) : title;
 const company = separatorIndex > 0 ? title.slice(separatorIndex + 4) : '';
 const isCurrent = /present/i.test(publishDate);
 const visibleTags = tags.slice(0, 5);
+const screenFiles = import.meta.glob('../assets/app-screens/*-mini.html');
+const hasScreens = `../assets/app-screens/${experience.id}-mini.html` in screenFiles;
 ---
 
 <div class:list={['relative', { 'pl-8 sm:pl-10': timeline }, className]}>
@@ -36,14 +39,16 @@ const visibleTags = tags.slice(0, 5);
     <article class="group bg-surface-low hover:bg-surface-container rounded-m3-xl relative p-5 transition-colors duration-300 sm:p-6">
         <div class="flex items-start gap-4">
             {
-                cover && (
-                    <CustomImage
-                        class="shape-cookie shape-cookie-spin h-14 w-14 shrink-0 object-cover sm:h-16 sm:w-16"
-                        src={cover.src}
-                        alt=""
-                        widths={[128, 192]}
-                        sizes="64px"
+                hasScreens ? (
+                    <AppScreens
+                        class="w-11 shadow-sm transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:-rotate-3 sm:w-12"
+                        screenId={experience.id}
+                        variant="mini"
                     />
+                ) : (
+                    cover && (
+                        <CustomImage class="shape-cookie h-14 w-14 shrink-0 object-cover sm:h-16 sm:w-16" src={cover.src} alt="" widths={[128, 192]} sizes="64px" />
+                    )
                 )
             }
             <div class="min-w-0 grow">

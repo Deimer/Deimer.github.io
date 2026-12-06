@@ -1,5 +1,8 @@
 .pm{position:relative;width:100%;container-type:inline-size;aspect-ratio:900/901;font-family:var(--font-sans);color:var(--on-surface);user-select:none}
-.pm .pm-stage{position:absolute;inset:0}
+.pm .pm-stage{position:absolute;inset:0;font-size:1.6667cqw;line-height:1.35}
+.pm-mini{position:relative;overflow:hidden;aspect-ratio:360/760;flex-shrink:0;border-radius:16%/7.6%}
+.pm-mini .pm{width:250%;aspect-ratio:auto;height:auto}
+.pm-mini .pm .pm-stage{position:relative;inset:auto;height:0;padding-bottom:211.11%}
 .pm *{box-sizing:border-box;margin:0;padding:0}
 .pm .phone{position:absolute;width:40.0000cqw;height:84.4444cqw;background:var(--inverse-surface);border-radius:6.4444cqw;padding:1.2222cqw;box-shadow:0 4.0000cqw 6.6667cqw -3.1111cqw rgba(0,0,0,.5)}
 .pm .screen{position:relative;width:100%;height:100%;border-radius:5.3333cqw;background:var(--surface);overflow:hidden;display:flex;flex-direction:column}

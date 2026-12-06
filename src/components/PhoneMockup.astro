@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import siteConfig from '../data/site-config';
 import { sortItemsByDateDesc } from '../utils/data-utils';
+import AppScreens from './AppScreens.astro';
 import CustomImage from './CustomImage.astro';
 
 type Props = { class?: string };
@@ -71,11 +72,7 @@ const chips = ['Kotlin', 'Compose', 'Clean Arch', 'KMP'];
                 {
                     rows.map((row) => (
                         <li class:list={['flex items-center gap-3 rounded-[16px] px-2 py-2', { 'bg-surface-container-high': row.isCurrent }]}>
-                            {row.cover ? (
-                                <CustomImage class="shape-cookie h-9 w-9 shrink-0 object-cover" src={row.cover.src} alt="" widths={[80]} sizes="36px" />
-                            ) : (
-                                <span class="shape-cookie bg-surface-container-highest h-9 w-9 shrink-0" />
-                            )}
+                            <AppScreens class="w-[22px]" screenId={row.id} variant="mini" />
                             <span class="min-w-0 grow">
                                 <span class="block truncate text-[12px] font-medium">{row.company}</span>
                                 <span class="text-on-surface-variant block truncate text-[10px]">{row.role}</span>
