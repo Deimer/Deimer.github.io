@@ -20,6 +20,10 @@
     --outline-variant: #c1c9bf;
     --primary: #2e6a44;
     --on-primary: #ffffff;
+    --primary-container: #b1f1c1;
+    --on-primary-container: #12512e;
+    --tertiary-container: #beeaf6;
+    --on-tertiary-container: #214c57;
     --secondary-container: #d2e8d4;
     --on-secondary-container: #384b3c;
     --inverse-surface: #2c322d;
@@ -46,6 +50,10 @@ html.dark {
     --outline-variant: #4f4539;
     --primary: #f6bc6f;
     --on-primary: #462b00;
+    --primary-container: #643f00;
+    --on-primary-container: #ffddb5;
+    --tertiary-container: #3b4c29;
+    --on-tertiary-container: #d5eaba;
     --secondary-container: #57432b;
     --on-secondary-container: #fbdebc;
     --inverse-surface: #ede0d4;
