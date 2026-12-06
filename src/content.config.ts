@@ -48,6 +48,7 @@ const projects = defineCollection({
             description: z.string().optional(),
             publishDate: z.coerce.date(),
             stack: z.array(z.string()).default([]),
+            coverDark: imageSchema(image).optional(),
             repository: z.url().optional(),
             demo: z.url().optional(),
             cover: imageSchema(image).optional(),

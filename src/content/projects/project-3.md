@@ -9,7 +9,10 @@ seo:
     alt: FakeStore Android App Preview
 cover:
   src: '../../assets/images/covers/project-3.png'
-  alt: Illustration for FakeStore App
+  alt: Android app screens for FakeStore App
+coverDark:
+  src: '../../assets/images/covers/project-3-dark.png'
+  alt: Android app screens for FakeStore App
 stack:
   - Jetpack Compose
   - MVI

@@ -175,7 +175,7 @@ body {
     animation: phone-in 0.9s cubic-bezier(0.2, 0, 0, 1) 0.2s both;
 }
 
-html.dark main img {
+html.dark main img:not(.theme-art) {
     filter: sepia(0.22) brightness(0.84) contrast(1.04);
 }
 

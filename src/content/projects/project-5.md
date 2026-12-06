@@ -9,7 +9,10 @@ seo:
     alt: Multi-Module Navigation Architecture Preview
 cover:
   src: '../../assets/images/covers/project-5.png'
-  alt: Illustration for Multi-Module Activity Navigation
+  alt: Android app screens for Multi-Module Activity Navigation
+coverDark:
+  src: '../../assets/images/covers/project-5-dark.png'
+  alt: Android app screens for Multi-Module Activity Navigation
 stack:
   - Multi-module
   - Explicit Intents

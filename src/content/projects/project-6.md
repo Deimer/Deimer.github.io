@@ -8,7 +8,10 @@ seo:
     alt: InterData Android Application Preview
 cover:
   src: '../../assets/images/covers/project-6.png'
-  alt: Illustration for InterData
+  alt: Android app screens for InterData
+coverDark:
+  src: '../../assets/images/covers/project-6-dark.png'
+  alt: Android app screens for InterData
 stack:
   - Multi-module
   - MVVM

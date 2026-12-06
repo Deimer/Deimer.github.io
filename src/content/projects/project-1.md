@@ -8,7 +8,10 @@ seo:
     alt: GAPSIStore Android App Preview
 cover:
   src: '../../assets/images/covers/project-1.png'
-  alt: Illustration for GAPSIStore
+  alt: Android app screens for GAPSIStore
+coverDark:
+  src: '../../assets/images/covers/project-1-dark.png'
+  alt: Android app screens for GAPSIStore
 stack:
   - Jetpack Compose
   - MVI

@@ -9,7 +9,10 @@ seo:
     alt: Country Explorer Android App Preview
 cover:
   src: '../../assets/images/covers/project-2.png'
-  alt: Illustration for Country Explorer
+  alt: Android app screens for Country Explorer
+coverDark:
+  src: '../../assets/images/covers/project-2-dark.png'
+  alt: Android app screens for Country Explorer
 stack:
   - Jetpack Compose
   - MVI

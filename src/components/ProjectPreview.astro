@@ -5,7 +5,7 @@ import CustomImage from './CustomImage.astro';
 type Props = { project: CollectionEntry<'projects'>; class?: string; headingLevel?: 'h2' | 'h3' };
 
 const { project, class: className, headingLevel = 'h2' } = Astro.props;
-const { title, description, cover, stack = [], repository } = project.data;
+const { title, description, cover, coverDark, stack = [], repository } = project.data;
 const colonIndex = title.indexOf(':');
 const name = colonIndex > 0 ? title.slice(0, colonIndex).trim() : title;
 const subtitle = colonIndex > 0 ? title.slice(colonIndex + 1).trim() : '';
@@ -22,12 +22,21 @@ const TitleTag = headingLevel;
         cover && (
             <div class="rounded-m3-lg overflow-hidden">
                 <CustomImage
-                    class="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    class:list={['theme-art aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]', { 'dark:hidden': coverDark }]}
                     src={cover.src}
                     alt={cover.alt ?? name}
                     widths={[480, 720, 960]}
                     sizes="(min-width: 1024px) 496px, (min-width: 640px) 50vw, calc(100vw - 32px)"
                 />
+                {coverDark && (
+                    <CustomImage
+                        class="theme-art hidden aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] dark:block"
+                        src={coverDark.src}
+                        alt={coverDark.alt ?? name}
+                        widths={[480, 720, 960]}
+                        sizes="(min-width: 1024px) 496px, (min-width: 640px) 50vw, calc(100vw - 32px)"
+                    />
+                )}
             </div>
         )
     }

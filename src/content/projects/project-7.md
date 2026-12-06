@@ -9,7 +9,10 @@ seo:
     alt: iBank Android Mobile Application Preview
 cover:
   src: '../../assets/images/covers/project-7.png'
-  alt: Illustration for iBank
+  alt: Android app screens for iBank
+coverDark:
+  src: '../../assets/images/covers/project-7-dark.png'
+  alt: Android app screens for iBank
 stack:
   - Jetpack Compose
   - MVVM
