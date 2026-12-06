@@ -45,6 +45,12 @@ tags:
   - App Startup Optimization
   - Android Vitals
   - Detekt & ktlint
+  - SOLID
+  - Android Keystore
+  - Play Integrity API
+  - WorkManager
+  - Background Sync
+  - Agile / Scrum
 seo:
   title: Senior Android Developer - Ualá | Deymer Villa
   description: Detailed breakdown of Deymer Villa's engineering accomplishments at Ualá, building modern Android banking apps with Jetpack Compose and Clean Architecture.

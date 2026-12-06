@@ -11,6 +11,8 @@ tags:
   - HTML/CSS
   - JavaScript
   - Git
+  - Bootstrap
+  - jQuery
 seo:
   title: Web & Mobile Developer - Cloudnets S.A. | Deymer Villa
   description: Technical overview of Deymer Villa's software engineering work at Cloudnets S.A., building web platforms, PHP backends, and mobile apps.

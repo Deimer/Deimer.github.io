@@ -61,6 +61,14 @@ tags:
   - Compose Recomposition Optimization
   - Android Vitals
   - Detekt & ktlint
+  - SOLID
+  - Ktor Client
+  - Kotlin Multiplatform (KMP)
+  - Compose Multiplatform
+  - Shared ViewModel, Room & DataStore
+  - Android App Bundles
+  - Pair Programming
+  - Agile / Scrum
 seo:
   title: Senior Android Developer - Apply Digital | Deymer Villa
   description: Comprehensive overview of Deymer Villa's engineering accomplishments at Apply Digital, building modern Android apps with Jetpack Compose and Clean Architecture.

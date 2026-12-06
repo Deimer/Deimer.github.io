@@ -59,6 +59,18 @@ tags:
   - Detekt & ktlint
   - Conversational AI Agents
   - Agent-driven Dynamic UI
+  - SOLID
+  - AI-assisted Development
+  - Credential Manager & Passkeys
+  - Android Keystore
+  - Play Integrity API
+  - kotlinx.serialization
+  - WorkManager
+  - Cloud Messaging
+  - Staged Rollouts & Feature Flags
+  - Agile / Scrum
+  - Trunk-based Development
+  - Technical Documentation
 seo:
   title: Senior Android Developer - Arkano / Yape | Deymer Villa
   description: Detailed breakdown of Deymer Villa's engineering role at Arkano Software, building scalable, high-concurrency fintech solutions for Yape (BCP) in Peru.

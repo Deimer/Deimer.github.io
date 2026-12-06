@@ -12,6 +12,8 @@ tags:
   - JavaScript
   - Git
   - AWS
+  - Bootstrap
+  - jQuery
 seo:
   title: Web & Mobile Developer - Ideamos Web | Deymer Villa
   description: Overview of Deymer Villa's initial software engineering work at Ideamos Web, building web platforms, PHP backend services, and early native Android apps.

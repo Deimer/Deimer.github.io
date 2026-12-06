@@ -17,6 +17,9 @@ tags:
   - Navigation Component
   - Dart
   - Realtime Database
+  - Gson
+  - Cloud Messaging
+  - Bitbucket
 seo:
   title: Senior Android Developer - RobinFood | Deymer Villa
   description: Technical overview of Deymer Villa's engineering role at RobinFood, building high-demand ghost kitchen and delivery mobile solutions.
