@@ -10,6 +10,12 @@ Thank you for visiting! Whether you have a project in mind, a technical question
 _Email:_  
 Feel free to drop me an email at [deimer215@gmail.com](mailto:deimer215@gmail.com), and I'll do my best to get back to you as soon as possible.
 
+_Phone & WhatsApp:_  
+Call or message me at [+57 3148374043](tel:+573148374043), or write to me directly on [WhatsApp](https://wa.me/573148374043).
+
+_Location:_  
+Barranquilla - Atlántico, Colombia (UTC−5). Open to remote work.
+
 _Social Media & Professional Networks:_  
 You can also connect with me across my active profiles:
 * **GitHub:** Find my open-source projects and code samples at [https://github.com/deimer](https://github.com/deimer).

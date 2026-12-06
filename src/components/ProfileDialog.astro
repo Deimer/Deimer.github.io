@@ -84,6 +84,18 @@ const socialLinks = siteConfig.socialLinks ?? [];
             <span class="text-on-surface-variant"> · </span>
             <a class="text-on-surface-variant hover:text-on-surface underline underline-offset-4" href={`mailto:${profile.email}`}>Mail app</a>
         </p>
+        <p class="mt-1.5 text-sm">
+            <span class="font-medium select-all">{profile.phone}</span>
+            <span class="text-on-surface-variant"> · </span>
+            <a class="text-on-surface-variant hover:text-on-surface underline underline-offset-4" href={`tel:+${profile.phoneDigits}`}>Call</a>
+            <span class="text-on-surface-variant"> · </span>
+            <a
+                class="text-on-surface-variant hover:text-on-surface underline underline-offset-4"
+                href={`https://wa.me/${profile.phoneDigits}`}
+                target="_blank"
+                rel="noopener noreferrer">WhatsApp</a
+            >
+        </p>
         <nav class="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-1 text-sm" aria-label="Social profiles">
             {
                 socialLinks.map((link) => (
