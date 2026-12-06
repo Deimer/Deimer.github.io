@@ -16,7 +16,7 @@ export type Props = {
 const { description = '', pageType = 'website' } = Astro.props;
 const title = [Astro.props.title, siteConfig.title].filter(Boolean).join(' | ');
 const image = Astro.props.image ?? siteConfig.image;
-let resolvedImage: { src: string; alt?: string } | undefined;
+let resolvedImage: { src: string; alt?: string; width?: number; height?: number; type?: string } | undefined;
 if (image?.src) {
     if (typeof image.src === 'string') {
         resolvedImage = {
@@ -33,7 +33,10 @@ if (image?.src) {
         });
         resolvedImage = {
             src: new URL(optimizedImage.src, Astro.site).toString(),
-            alt: image.alt
+            alt: image.alt,
+            width: 1200,
+            height: 630,
+            type: 'image/jpeg'
         };
     }
 }
@@ -70,7 +73,13 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={title} />
 {description && <meta property="og:description" content={description} />}
+<meta property="og:site_name" content={siteConfig.title} />
+<meta property="og:locale" content="en_US" />
 {resolvedImage?.src && <meta property="og:image" content={resolvedImage.src} />}
+{resolvedImage?.src && <meta property="og:image:secure_url" content={resolvedImage.src} />}
+{resolvedImage?.type && <meta property="og:image:type" content={resolvedImage.type} />}
+{resolvedImage?.width && <meta property="og:image:width" content={String(resolvedImage.width)} />}
+{resolvedImage?.height && <meta property="og:image:height" content={String(resolvedImage.height)} />}
 {resolvedImage?.alt && <meta property="og:image:alt" content={resolvedImage.alt} />}
 
 <!-- X/Twitter -->

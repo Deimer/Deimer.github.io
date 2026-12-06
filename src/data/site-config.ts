@@ -1,4 +1,5 @@
 import avatar from '../assets/images/avatar.png';
+import ogImage from '../assets/images/og/home.png';
 import type { SiteConfig } from '../types';
 
 const siteConfig: SiteConfig = {
@@ -11,7 +12,7 @@ const siteConfig: SiteConfig = {
     subtitle: 'Android & Mobile Software Engineer 👨‍💻',
     description: 'Personal portfolio and tech blog focused on Android development, Kotlin, mobile architecture, and cross-platform solutions.',
     image: {
-        src: '/og-image.png',
+        src: ogImage,
         alt: 'Deymer Villa, Senior Android Engineer, portfolio preview with Android app screens'
     },
     headerNavLinks: [
