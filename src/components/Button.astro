@@ -1,23 +1,34 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
 
-type AnchorProps = HTMLAttributes<'a'> & { href: string; type?: never };
-type ButtonProps = HTMLAttributes<'button'> & { href?: never };
+type Variant = 'filled' | 'tonal' | 'outlined' | 'text';
+type AnchorProps = HTMLAttributes<'a'> & { href: string; type?: never; variant?: Variant };
+type ButtonProps = HTMLAttributes<'button'> & { href?: never; variant?: Variant };
 
 type Props = ButtonProps | AnchorProps;
 
-const { href, class: className, ...rest } = Astro.props;
-const buttonClasses =
-    'inline-flex items-center justify-center px-6 py-2 font-serif leading-tight italic text-main bg-transparent border border-main rounded-full transition-colors hover:bg-accent hover:border-accent hover:text-[var(--bg-main)]';
+const { href, class: className, variant = 'outlined', ...rest } = Astro.props;
+
+const variants: Record<Variant, string> = {
+    filled: 'bg-primary text-on-primary hover:shadow-md hover:brightness-110',
+    tonal: 'bg-secondary-container text-on-secondary-container hover:shadow-sm hover:brightness-95 dark:hover:brightness-110',
+    outlined: 'border border-outline text-on-surface hover:bg-on-surface/8',
+    text: 'text-on-surface hover:bg-on-surface/8 px-3'
+};
+
+const buttonClasses = [
+    'inline-flex h-10 items-center justify-center gap-2 rounded-full px-6 text-sm font-medium tracking-[0.01em] transition-[background-color,box-shadow,filter,border-radius] duration-200 active:rounded-m3-md',
+    variants[variant]
+];
 ---
 
 {
     href ? (
-        <a href={href} class:list={[buttonClasses, className]} {...rest}>
+        <a href={href} class:list={[...buttonClasses, className]} {...rest}>
             <slot />
         </a>
     ) : (
-        <button class:list={[buttonClasses, 'cursor-pointer', className]} {...rest}>
+        <button class:list={[...buttonClasses, 'cursor-pointer', className]} {...rest}>
             <slot />
         </button>
     )

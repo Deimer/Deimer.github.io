@@ -1,5 +1,4 @@
 import avatar from '../assets/images/avatar.png';
-import hero from '../assets/images/hero.jpeg';
 import type { SiteConfig } from '../types';
 
 const siteConfig: SiteConfig = {
@@ -66,21 +65,27 @@ const siteConfig: SiteConfig = {
         }
     ],
     hero: {
-        title: "Hi There! I'm Deymer Villa 👋",
+        title: 'Deymer Villa',
+        subtitle: 'Senior Android Engineer building fintech apps used by millions, with Kotlin, Jetpack Compose and Clean Architecture.',
+        status: 'Currently building Yape at Arkano Software',
         facts: [
             { value: '13+ years', label: 'building mobile apps since 2013' },
             { value: '15M+ users', label: "served through Yape's fintech app" },
             { value: '14 teams', label: 'from startups to fintech unicorns' }
         ],
-        text: "I'm a **Systems Engineer** and **Android Developer** specializing in building robust, scalable, and high-performance native and cross-platform mobile applications.\n\nMy primary expertise focuses on **Kotlin, Jetpack Compose, Clean Architecture**, and modern software design patterns, complemented by experience in **Kotlin Multiplatform (KMP), Flutter, React Native**, and backend technologies like **Laravel, Python, and .NET**.\n\nFeel free to explore some of my code endeavors on [GitHub](https://github.com/deimer) or connect with me on [LinkedIn](https://www.linkedin.com/in/deimer/).",
-        image: {
-            src: hero,
-            alt: 'Deymer Villa workspace'
-        },
+        text: 'Systems Engineer focused on native Android: modular architectures, reactive state with Coroutines and Flow, automated testing and on-device AI. I also ship cross-platform work with Kotlin Multiplatform and Flutter.',
         actions: [
             {
-                text: 'Get in Touch',
+                text: 'Get in touch',
                 href: '/contact'
+            },
+            {
+                text: 'View projects',
+                href: '/projects'
+            },
+            {
+                text: 'GitHub',
+                href: 'https://github.com/deimer'
             }
         ]
     },

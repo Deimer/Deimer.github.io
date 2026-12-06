@@ -7,7 +7,8 @@ type ButtonProps = HTMLAttributes<'button'> & { href?: never };
 type Props = ButtonProps | AnchorProps;
 
 const { href, class: className, ...rest } = Astro.props;
-const buttonClasses = 'inline-flex items-center justify-center p-2 text-main bg-transparent border border-main rounded-full transition-colors hover:bg-muted';
+const buttonClasses =
+    'inline-flex h-12 w-12 items-center justify-center rounded-full bg-secondary-container text-on-secondary-container transition-[border-radius,filter] duration-200 hover:rounded-m3-lg';
 ---
 
 {

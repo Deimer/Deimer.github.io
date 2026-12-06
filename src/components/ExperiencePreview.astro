@@ -1,6 +1,5 @@
 ---
 import { type CollectionEntry } from 'astro:content';
-import ArrowRight from '../assets/icons/arrow-right.svg';
 import CustomImage from './CustomImage.astro';
 import FormattedDate from './FormattedDate.astro';
 
@@ -12,78 +11,70 @@ type Props = {
 };
 
 const { experience, class: className, headingLevel = 'h2', timeline = false } = Astro.props;
-const { title, publishDate, updatedDate, excerpt, tags = [], cover } = experience.data;
+const { title, publishDate, excerpt, tags = [], cover } = experience.data;
 const TitleTag = headingLevel;
 
 const separatorIndex = title.lastIndexOf(' at ');
 const role = separatorIndex > 0 ? title.slice(0, separatorIndex) : title;
 const company = separatorIndex > 0 ? title.slice(separatorIndex + 4) : '';
-const isCurrent = typeof publishDate === 'string' && /present/i.test(publishDate);
-const visibleTags = tags.slice(0, 4);
+const isCurrent = /present/i.test(publishDate);
+const visibleTags = tags.slice(0, 5);
 ---
 
-<a
-    class:list={['group relative flex items-start justify-between gap-8', { 'pl-7 sm:pl-9': timeline }, className]}
-    href={`/experiences/${experience.id}/`}
->
+<div class:list={['relative', { 'pl-8 sm:pl-10': timeline }, className]}>
     {
         timeline && (
             <span
                 class:list={[
-                    'border-accent absolute top-[0.45rem] -left-[6px] h-[11px] w-[11px] rounded-full border-2 transition-colors',
-                    isCurrent ? 'bg-accent' : 'bg-main group-hover:bg-accent'
+                    'absolute top-8 -left-[7.5px] h-[13px] w-[13px] rounded-full border-2',
+                    isCurrent ? 'bg-on-surface border-on-surface' : 'bg-surface border-outline'
                 ]}
                 aria-hidden="true"
             />
         )
     }
-    <div class="grow">
-        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm leading-normal">
-            <FormattedDate date={publishDate} />
-            {isCurrent && <span class="bg-accent-soft text-accent rounded-full px-2 py-0.5 text-xs font-medium">Current role</span>}
-            {
-                updatedDate && (
-                    <span>
-                        (Updated on <FormattedDate date={updatedDate} />)
-                    </span>
-                )
-            }
-        </div>
-        <div class="mt-2 flex items-center gap-4">
+    <article class="group bg-surface-low hover:bg-surface-container rounded-m3-xl relative p-5 transition-colors duration-300 sm:p-6">
+        <div class="flex items-start gap-4">
             {
                 cover && (
-                    <div class="border-main h-14 w-14 shrink-0 overflow-hidden rounded-full border p-0.5 sm:h-16 sm:w-16">
-                        <CustomImage
-                            class="h-full w-full rounded-full object-cover transition duration-500 group-hover:scale-110"
-                            src={cover.src}
-                            alt=""
-                            widths={[128, 192]}
-                            sizes="64px"
-                        />
-                    </div>
+                    <CustomImage
+                        class="shape-cookie shape-cookie-spin h-14 w-14 shrink-0 object-cover sm:h-16 sm:w-16"
+                        src={cover.src}
+                        alt=""
+                        widths={[128, 192]}
+                        sizes="64px"
+                    />
                 )
             }
-            <div class="min-w-0">
-                <TitleTag
-                    class="font-serif text-xl leading-tight font-medium group-hover:underline group-hover:decoration-dashed group-hover:decoration-1 group-hover:underline-offset-4 sm:text-2xl"
-                >
-                    {company ? company : role}
+            <div class="min-w-0 grow">
+                <div class="text-on-surface-variant flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
+                    <FormattedDate date={publishDate} />
+                    {isCurrent && <span class="bg-secondary-container text-on-secondary-container rounded-[8px] px-2 py-0.5 text-xs font-medium">Current role</span>}
+                </div>
+                <TitleTag class="font-headline mt-1 text-xl leading-tight sm:text-2xl">
+                    <a class="after:absolute after:inset-0 focus-visible:outline-none" href={`/experiences/${experience.id}/`}>
+                        {company || role}
+                    </a>
                 </TitleTag>
-                {company && <div class="text-accent mt-0.5 font-serif text-lg leading-tight italic">{role}</div>}
+                {company && <p class="text-on-surface-variant mt-0.5 text-sm font-medium">{role}</p>}
             </div>
+            <svg
+                class="text-on-surface-variant mt-1 hidden h-6 w-6 shrink-0 fill-current transition-transform group-hover:translate-x-1 sm:block"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+            >
+                <path d="M12 4 10.6 5.4l5.6 5.6H4v2h12.2l-5.6 5.6L12 20l8-8z" />
+            </svg>
         </div>
-        {excerpt && <div class="mt-3 text-sm leading-normal">{excerpt}</div>}
+        {excerpt && <p class="text-on-surface-variant mt-4 text-sm leading-relaxed">{excerpt}</p>}
         {
             visibleTags.length > 0 && (
-                <ul class="mt-3 flex flex-wrap gap-1.5">
+                <ul class="mt-4 flex flex-wrap gap-1.5">
                     {visibleTags.map((tag) => (
-                        <li class="border-main rounded-full border border-dashed px-2.5 py-0.5 text-xs leading-normal">{tag}</li>
+                        <li class="border-outline-variant rounded-[8px] border px-2.5 py-1 text-xs font-medium">{tag}</li>
                     ))}
                 </ul>
             )
         }
-    </div>
-    <div class="hidden font-serif italic opacity-0 transition group-hover:opacity-100 sm:inline-flex sm:shrink-0 sm:items-center sm:gap-1">
-        Read Entry <ArrowRight class="h-4 w-4 fill-current" />
-    </div>
-</a>
+    </article>
+</div>

@@ -6,9 +6,10 @@ type Props = HTMLAttributes<'a'>;
 const { href, class: className, ...props } = Astro.props;
 
 const { pathname } = Astro.url;
-const isActive = href === pathname || href === pathname.replace(/\/$/, '');
+const normalizedPath = pathname.replace(/\/$/, '') || '/';
+const isActive = href === normalizedPath || (href !== '/' && typeof href === 'string' && normalizedPath.startsWith(`${href}/`));
 ---
 
-<a class:list={[className, { 'text-accent underline decoration-1 underline-offset-4': isActive }]} href={href} {...props}>
+<a aria-current={isActive ? 'page' : undefined} class:list={[className, { 'bg-secondary-container text-on-secondary-container': isActive }]} href={href} {...props}>
     <slot />
 </a>

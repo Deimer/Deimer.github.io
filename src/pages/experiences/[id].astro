@@ -3,6 +3,7 @@ import { type CollectionEntry, getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Button from '../../components/Button.astro';
 import CustomImage from '../../components/CustomImage.astro';
+import PageHeader from '../../components/PageHeader.astro';
 import ExperiencePreview from '../../components/ExperiencePreview.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
 import Subscribe from '../../components/Subscribe.astro';
@@ -29,7 +30,7 @@ type Props = {
 };
 
 const { experience, prevExperience, nextExperience } = Astro.props;
-const { title, publishDate, updatedDate, excerpt, tags = [], cover, seo } = experience.data;
+const { title, publishDate, excerpt, tags = [], cover, seo } = experience.data;
 const { Content } = await render(experience);
 
 const separatorIndex = title.lastIndexOf(' at ');
@@ -50,62 +51,57 @@ const shareUrl = new URL(Astro.url.pathname, Astro.site).href;
     showHeader={false}
 >
     <article class="mb-16 sm:mb-24">
-        <a class="mb-8 inline-block font-serif text-sm italic hover:underline hover:decoration-dashed hover:underline-offset-4" href="/experiences">
-            Back to all experiences
-        </a>
-        <header class="mb-10">
-            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-                <FormattedDate date={publishDate} />
-                {isCurrent && <span class="bg-accent-soft rounded-full px-2 py-0.5 text-xs font-medium">Current role</span>}
-                {
-                    updatedDate && (
-                        <span>
-                            (Updated on <FormattedDate date={updatedDate} />)
-                        </span>
-                    )
-                }
-            </div>
-            <h1 class="mt-2 font-serif text-3xl leading-tight font-medium sm:text-5xl sm:leading-tight">{company || role}</h1>
-            {company && <p class="mt-1 font-serif text-xl italic sm:text-2xl">{role}</p>}
-            {excerpt && <p class="mt-6 text-base leading-relaxed sm:text-lg">{excerpt}</p>}
-        </header>
-        {
-            cover && (
-                <figure class="border-main mb-10 border p-2 sm:mb-12 sm:p-3">
-                    <CustomImage
-                        class="w-full"
-                        src={cover.src}
-                        alt={cover.alt ?? company}
-                        widths={[480, 768, 1024, 1536]}
-                        sizes="(min-width: 832px) 768px, calc(100vw - 32px)"
-                        loading="eager"
-                    />
-                </figure>
-            )
-        }
-        <dl class="border-main mb-12 grid grid-cols-1 gap-6 border-y border-dashed py-6 sm:mb-16 sm:grid-cols-[9rem_1fr] sm:gap-x-8 sm:gap-y-5">
-            <dt class="font-serif italic">Role</dt>
-            <dd class="-mt-5 text-sm sm:mt-0">{role}</dd>
+        <div class="grid items-end gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-12">
+            <PageHeader class="mb-0 sm:mb-0" title={company || role} description={company ? role : undefined} backHref="/experiences" backLabel="All experience">
+                <div class="text-on-surface-variant mt-4 flex flex-wrap items-center gap-2 text-sm">
+                    <FormattedDate date={publishDate} />
+                    {isCurrent && <span class="bg-secondary-container text-on-secondary-container rounded-[8px] px-2 py-0.5 text-xs font-medium">Current role</span>}
+                </div>
+                {excerpt && <p class="mt-5 text-base leading-relaxed">{excerpt}</p>}
+            </PageHeader>
             {
-                company && (
-                    <>
-                        <dt class="font-serif italic">Company</dt>
-                        <dd class="-mt-5 text-sm sm:mt-0">{company}</dd>
-                    </>
+                cover && (
+                    <figure class="rounded-m3-xl overflow-hidden">
+                        <CustomImage
+                            class="w-full"
+                            src={cover.src}
+                            alt={cover.alt ?? company}
+                            widths={[480, 768, 1024, 1536]}
+                            sizes="(min-width: 1024px) 540px, calc(100vw - 32px)"
+                            loading="eager"
+                        />
+                    </figure>
                 )
             }
-            <dt class="font-serif italic">Period</dt>
-            <dd class="-mt-5 text-sm sm:mt-0">{publishDate}</dd>
-            {
-                tags.length > 0 && (
-                    <>
-                        <dt class="font-serif italic">Stack</dt>
-                        <dd class="-mt-5 sm:mt-0">
-                            <ul class="flex flex-wrap gap-1.5">
-                                {visibleTags.map((tag) => (
+        </div>
+        {
+            tags.length > 0 && (
+                <section class="bg-surface-container rounded-m3-xl mt-8 p-5 sm:mt-10 sm:p-6" aria-label="Tech stack">
+                    <h2 class="text-on-surface-variant mb-3 text-sm font-medium">
+                        Tech stack <span class="font-normal">({tags.length})</span>
+                    </h2>
+                    <ul class="flex flex-wrap gap-2">
+                        {visibleTags.map((tag) => (
+                            <li>
+                                <a
+                                    class="bg-surface border-outline-variant hover:bg-secondary-container block rounded-[8px] border px-3 py-1.5 text-sm font-medium transition-colors"
+                                    href={`/tags/${slugify(tag)}`}
+                                >
+                                    {tag}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                    {hiddenTags.length > 0 && (
+                        <details class="group/stack">
+                            <summary class="bg-secondary-container text-on-secondary-container mt-3 inline-flex h-9 cursor-pointer list-none items-center rounded-full px-4 text-sm font-medium group-open/stack:hidden [&::-webkit-details-marker]:hidden">
+                                Show {hiddenTags.length} more
+                            </summary>
+                            <ul class="mt-2 flex flex-wrap gap-2">
+                                {hiddenTags.map((tag) => (
                                     <li>
                                         <a
-                                            class="border-main hover:bg-accent-soft block rounded-full border border-dashed px-2.5 py-0.5 text-xs leading-normal transition-colors"
+                                            class="bg-surface border-outline-variant hover:bg-secondary-container block rounded-[8px] border px-3 py-1.5 text-sm font-medium transition-colors"
                                             href={`/tags/${slugify(tag)}`}
                                         >
                                             {tag}
@@ -113,46 +109,27 @@ const shareUrl = new URL(Astro.url.pathname, Astro.site).href;
                                     </li>
                                 ))}
                             </ul>
-                            {hiddenTags.length > 0 && (
-                                <details class="group/stack mt-1.5">
-                                    <summary class="border-main inline-block cursor-pointer list-none rounded-full border px-2.5 py-0.5 text-xs leading-normal group-open/stack:hidden [&::-webkit-details-marker]:hidden">
-                                        +{hiddenTags.length} more
-                                    </summary>
-                                    <ul class="flex flex-wrap gap-1.5">
-                                        {hiddenTags.map((tag) => (
-                                            <li>
-                                                <a
-                                                    class="border-main hover:bg-accent-soft block rounded-full border border-dashed px-2.5 py-0.5 text-xs leading-normal transition-colors"
-                                                    href={`/tags/${slugify(tag)}`}
-                                                >
-                                                    {tag}
-                                                </a>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </details>
-                            )}
-                        </dd>
-                    </>
-                )
-            }
-        </dl>
-        <div class="prose sm:prose-lg max-w-none">
+                        </details>
+                    )}
+                </section>
+            )
+        }
+        <div class="prose sm:prose-lg mx-auto mt-12 max-w-3xl sm:mt-16">
             <Content />
         </div>
-        <div class="mt-10 flex justify-end sm:mt-12">
-            <Button class="copy-url-button" aria-label="Copy link" data-url={shareUrl} data-tooltip-default="Copy link" data-tooltip-success="Copied"
-                >Share</Button
-            >
+        <div class="mx-auto mt-10 flex max-w-3xl justify-end">
+            <Button class="copy-url-button" variant="tonal" aria-label="Copy link" data-url={shareUrl}>Share</Button>
         </div>
     </article>
     {
         (prevExperience || nextExperience) && (
-            <div class="my-16 sm:my-24">
-                <h2 class="mb-12 font-serif text-xl italic sm:mb-16 sm:text-2xl">Read Next</h2>
-                {nextExperience && <ExperiencePreview experience={nextExperience} class="mb-10 sm:mb-12" headingLevel="h3" />}
-                {prevExperience && <ExperiencePreview experience={prevExperience} class="mb-10 sm:mb-12" headingLevel="h3" />}
-            </div>
+            <section class="my-16 sm:my-24">
+                <h2 class="font-headline mb-8 text-3xl leading-tight">Keep reading</h2>
+                <div class="flex flex-col gap-4">
+                    {nextExperience && <ExperiencePreview experience={nextExperience} headingLevel="h3" />}
+                    {prevExperience && <ExperiencePreview experience={prevExperience} headingLevel="h3" />}
+                </div>
+            </section>
         )
     }
     <Subscribe class="my-16 sm:my-24" />

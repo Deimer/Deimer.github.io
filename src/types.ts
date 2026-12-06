@@ -16,6 +16,8 @@ export type HeroFact = {
 
 export type Hero = {
     title?: string;
+    subtitle?: string;
+    status?: string;
     facts?: HeroFact[];
     text?: string;
     image?: ImageInput;

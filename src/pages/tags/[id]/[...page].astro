@@ -2,6 +2,7 @@
 import type { GetStaticPathsOptions, Page } from 'astro';
 import { getCollection } from 'astro:content';
 import ExperiencePreview from '../../../components/ExperiencePreview.astro';
+import PageHeader from '../../../components/PageHeader.astro';
 import Pagination from '../../../components/Pagination.astro';
 import ProjectPreview from '../../../components/ProjectPreview.astro';
 import Subscribe from '../../../components/Subscribe.astro';
@@ -29,20 +30,21 @@ const total = page.total;
 ---
 
 <BaseLayout title={`Entries Tagged ${tagName}`} description={`Work experiences and projects where Deymer Villa used ${tagName}.`} showHeader={false}>
-    <a class="mb-8 inline-block font-serif text-sm italic hover:underline hover:decoration-dashed hover:underline-offset-4" href="/skills">Back to skills</a>
-    <h1 class="font-serif text-3xl leading-tight font-medium sm:text-5xl">{tagName}</h1>
-    <p class="mt-3 mb-12 text-sm sm:mb-16">
-        {total} {total === 1 ? 'entry' : 'entries'} across my work experience and projects.
-    </p>
+    <PageHeader
+        title={tagName}
+        description={`${total} ${total === 1 ? 'entry' : 'entries'} across my work experience and projects.`}
+        backHref="/skills"
+        backLabel="Skills"
+    />
     {
         experienceItems.length > 0 && (
             <section class="mb-16 sm:mb-20">
-                <h2 class="mb-10 font-serif text-xl italic sm:mb-12 sm:text-2xl">Work Experience</h2>
-                <div class="border-accent ml-[5px] border-l">
+                <h2 class="font-headline mb-6 text-3xl leading-tight">Work experience</h2>
+                <div class="border-outline-variant ml-[6px] border-l-2 flex flex-col gap-4">
                     {experienceItems.map(
                         (item) =>
                             item.kind === 'experience' && (
-                                <ExperiencePreview experience={item.entry} class="pb-10 last:pb-0 sm:pb-12" headingLevel="h3" timeline />
+                                <ExperiencePreview experience={item.entry} headingLevel="h3" timeline />
                             )
                     )}
                 </div>
@@ -52,10 +54,10 @@ const total = page.total;
     {
         projectItems.length > 0 && (
             <section class="mb-16 sm:mb-20">
-                <h2 class="mb-10 font-serif text-xl italic sm:mb-12 sm:text-2xl">Projects</h2>
-                {projectItems.map(
-                    (item) => item.kind === 'project' && <ProjectPreview project={item.entry} class="mb-10 sm:mb-12" headingLevel="h3" />
-                )}
+                <h2 class="font-headline mb-6 text-3xl leading-tight">Projects</h2>
+                <div class="grid gap-4 sm:grid-cols-2">
+                    {projectItems.map((item) => item.kind === 'project' && <ProjectPreview project={item.entry} headingLevel="h3" />)}
+                </div>
             </section>
         )
     }

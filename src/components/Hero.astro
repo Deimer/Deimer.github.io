@@ -2,48 +2,52 @@
 import { marked } from 'marked';
 import type { Hero as HeroProps } from '../types';
 import Button from './Button.astro';
-import CustomImage from './CustomImage.astro';
+import PhoneMockup from './PhoneMockup.astro';
 
 type Props = HeroProps;
 
-const { title, facts, image, text, actions } = Astro.props;
+const { title, subtitle, status, facts, text, actions } = Astro.props;
 ---
 
-{
-    (title || image?.src || text || (actions && actions.length > 0)) && (
-        <section class="hero-reveal mb-16 flex w-full flex-col gap-8 sm:mb-24">
-            {title && <h1 class="font-serif text-3xl leading-tight font-medium sm:text-5xl sm:leading-tight">{title}</h1>}
-            {facts && facts.length > 0 && (
-                <dl class="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-3">
+<section class="mb-20 grid items-center gap-14 sm:mb-28 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-10">
+    <div class="hero-reveal flex flex-col gap-6">
+        {
+            status && (
+                <span class="border-outline-variant inline-flex w-fit items-center gap-2 rounded-[8px] border px-3 py-1.5 text-sm">
+                    <span class="relative flex h-2 w-2">
+                        <span class="bg-on-surface absolute inline-flex h-full w-full animate-ping rounded-full opacity-40 motion-reduce:animate-none" />
+                        <span class="bg-on-surface relative inline-flex h-2 w-2 rounded-full" />
+                    </span>
+                    {status}
+                </span>
+            )
+        }
+        {title && <h1 class="font-display text-5xl leading-[0.95] sm:text-7xl">{title}</h1>}
+        {subtitle && <p class="font-headline text-on-surface-variant max-w-xl text-xl leading-snug sm:text-2xl">{subtitle}</p>}
+        {text && <div class="prose sm:prose-lg text-on-surface-variant max-w-xl" set:html={marked.parse(text)} />}
+        {
+            actions && actions.length > 0 && (
+                <div class="flex flex-wrap gap-3">
+                    {actions.map((action, index) => (
+                        <Button href={action.href} variant={index === 0 ? 'filled' : index === 1 ? 'tonal' : 'outlined'}>
+                            {action.text}
+                        </Button>
+                    ))}
+                </div>
+            )
+        }
+        {
+            facts && facts.length > 0 && (
+                <dl class="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-3">
                     {facts.map((fact) => (
-                        <div class="border-accent border-t pt-3">
-                            <dt class="text-accent font-serif text-2xl leading-tight font-medium sm:text-3xl">{fact.value}</dt>
-                            <dd class="mt-1 text-sm leading-snug">{fact.label}</dd>
+                        <div class="bg-surface-container rounded-m3-lg p-4">
+                            <dt class="font-display text-3xl leading-none">{fact.value}</dt>
+                            <dd class="text-on-surface-variant mt-2 text-sm leading-snug">{fact.label}</dd>
                         </div>
                     ))}
                 </dl>
-            )}
-            {image?.src && (
-                <figure>
-                    <CustomImage
-                        class="w-full"
-                        {...image}
-                        widths={[480, 640, 768, 1024, 1536]}
-                        sizes="(min-width: 832px) 768px, calc(100vw - 32px)"
-                        fetchpriority="high"
-                        loading="eager"
-                    />
-                    {image.caption && <figcaption class="mt-1.5 text-xs sm:text-sm">{image.caption}</figcaption>}
-                </figure>
-            )}
-            {text && <div class="prose sm:prose-lg max-w-none" set:html={marked.parse(text)} />}
-            {actions && actions.length > 0 && (
-                <div class="flex flex-wrap gap-4">
-                    {actions.map((action) => (
-                        <Button href={action.href}>{action.text}</Button>
-                    ))}
-                </div>
-            )}
-        </section>
-    )
-}
+            )
+        }
+    </div>
+    <PhoneMockup />
+</section>

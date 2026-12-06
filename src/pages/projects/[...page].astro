@@ -1,6 +1,7 @@
 ---
 import type { GetStaticPathsOptions, Page } from 'astro';
 import { type CollectionEntry, getCollection } from 'astro:content';
+import PageHeader from '../../components/PageHeader.astro';
 import Pagination from '../../components/Pagination.astro';
 import ProjectPreview from '../../components/ProjectPreview.astro';
 import siteConfig from '../../data/site-config';
@@ -18,8 +19,13 @@ const { page } = Astro.props;
 const portfolio = page.data;
 ---
 
-<BaseLayout title="Portfolio" description="Explore a diverse portfolio showcasing my passion and expertise" showHeader={false}>
-    <h1 class="mb-12 font-serif text-2xl leading-tight italic sm:mb-16 sm:text-4xl">Projects</h1>
-    {portfolio.map((project) => <ProjectPreview project={project} class="mb-10 sm:mb-12" />)}
+<BaseLayout title="Projects" description="Android projects by Deymer Villa: technical assessments and apps built with Kotlin, Jetpack Compose and Clean Architecture." showHeader={false}>
+    <PageHeader
+        title="Projects"
+        description="Android apps and technical assessments built end to end, from modular architecture and offline-first data to tested Compose UIs."
+    />
+    <div class="grid gap-4 sm:grid-cols-2">
+        {portfolio.map((project) => <ProjectPreview project={project} />)}
+    </div>
     <Pagination page={page} class="my-16 sm:my-24" />
 </BaseLayout>

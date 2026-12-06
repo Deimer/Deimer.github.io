@@ -1,0 +1,24 @@
+---
+type Props = { title: string; description?: string; backHref?: string; backLabel?: string; class?: string };
+
+const { title, description, backHref, backLabel, class: className } = Astro.props;
+---
+
+<header class:list={['mb-10 sm:mb-14', className]}>
+    {
+        backHref && (
+            <a
+                class="text-on-surface-variant hover:bg-on-surface/8 -ml-3 mb-6 inline-flex h-10 items-center gap-2 rounded-full px-3 text-sm font-medium"
+                href={backHref}
+            >
+                <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z" />
+                </svg>
+                {backLabel}
+            </a>
+        )
+    }
+    <h1 class="font-display text-4xl leading-[1.02] sm:text-6xl">{title}</h1>
+    {description && <p class="text-on-surface-variant mt-4 max-w-2xl text-base leading-relaxed sm:text-lg">{description}</p>}
+    <slot />
+</header>

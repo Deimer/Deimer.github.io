@@ -1,8 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import Button from '../components/Button.astro';
-import Hero from '../components/Hero.astro';
 import ExperiencePreview from '../components/ExperiencePreview.astro';
+import Hero from '../components/Hero.astro';
 import ProjectPreview from '../components/ProjectPreview.astro';
 import siteConfig from '../data/site-config';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -13,36 +13,127 @@ const featuredExperiences = experiences.filter(({ data }) => data.isFeatured);
 
 const projects = (await getCollection('projects')).sort(sortItemsByDateDesc);
 const featuredProjects = projects.filter(({ data }) => data.isFeatured);
+
+type Token = [string, string?];
+const code: Token[][] = [
+    [['@Composable', 'annotation']],
+    [['fun ', 'keyword'], ['DeymerVilla', 'function'], ['(modifier: Modifier = Modifier) {']],
+    [['    val ', 'keyword'], ['engineer = AndroidEngineer(']],
+    [['        role = '], ['"Senior Android Engineer"', 'string'], [',']],
+    [['        experience = '], ['13', 'number'], ['.years,']],
+    [['        stack = listOf(Kotlin, Compose, Coroutines, Hilt),']],
+    [['        architecture = CleanArchitecture + MVI,']],
+    [['        shipping = '], ['"Yape, 15M+ users"', 'string'], [',']],
+    [['    )']],
+    [['    PortfolioScreen(engineer, modifier)']],
+    [['}']]
+];
+const tokenClass: Record<string, string> = {
+    annotation: 'text-on-surface-variant',
+    keyword: 'font-bold',
+    function: 'font-semibold underline decoration-outline-variant decoration-2 underline-offset-4',
+    string: 'text-on-surface-variant',
+    number: 'font-semibold'
+};
+
+const pillars = [
+    {
+        title: 'Native Android at scale',
+        text: 'Jetpack Compose, Material 3 and Coroutines powering fintech apps with millions of daily users.',
+        icon: 'M17 1H7C5.9 1 5 1.9 5 3v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-2-2-2zm0 18H7V5h10v14z'
+    },
+    {
+        title: 'Architecture that lasts',
+        text: 'Clean Architecture, MVI and multi-module Gradle builds that let teams move fast without breaking things.',
+        icon: 'M12 2 2 7l10 5 10-5-10-5zm0 13L4.2 11.1 2 12.2l10 5 10-5-2.2-1.1L12 15zm0 4.5-7.8-3.9L2 16.7l10 5 10-5-2.2-1.1-7.8 3.9z'
+    },
+    {
+        title: 'Quality built in',
+        text: 'Unit, UI and screenshot tests, Baseline Profiles and CI pipelines that keep releases boring.',
+        icon: 'M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'
+    }
+];
 ---
 
 <BaseLayout description={siteConfig.description}>
     <Hero {...siteConfig.hero} />
+
+    <section class="mb-20 grid gap-4 sm:mb-28 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]" aria-label="How I build">
+        <figure class="bg-surface-low border-outline-variant rounded-m3-xl overflow-hidden border">
+            <figcaption class="border-outline-variant flex items-center gap-2 border-b px-4">
+                <span class="border-on-surface flex items-center gap-2 border-b-2 py-3 text-sm font-medium">
+                    <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h20L12 12l10 10H2z"></path></svg>
+                    DeymerVilla.kt
+                </span>
+            </figcaption>
+            <pre
+                class="overflow-x-auto px-4 py-5 font-mono text-[13px] leading-6 sm:text-sm"><code>{code.map((line, index) => (
+                <span class="flex"><span class="text-outline w-8 shrink-0 text-right select-none pr-4">{index + 1}</span><span>{line.map(([text, kind]) => kind ? <span class={tokenClass[kind]}>{text}</span> : text)}</span></span>
+            ))}</code></pre>
+        </figure>
+        <ul class="grid gap-4">
+            {
+                pillars.map((pillar) => (
+                    <li class="bg-surface-container rounded-m3-xl flex gap-4 p-5">
+                        <span class="shape-cookie bg-secondary-container text-on-secondary-container flex h-12 w-12 shrink-0 items-center justify-center">
+                            <svg class="h-6 w-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d={pillar.icon} />
+                            </svg>
+                        </span>
+                        <span>
+                            <span class="font-headline block text-lg leading-tight">{pillar.title}</span>
+                            <span class="text-on-surface-variant mt-1 block text-sm leading-relaxed">{pillar.text}</span>
+                        </span>
+                    </li>
+                ))
+            }
+        </ul>
+    </section>
+
     {
         featuredProjects?.length > 0 && (
-            <div class="mb-16 sm:mb-24">
-                <h2 class="mb-12 font-serif text-xl italic sm:mb-16 sm:text-2xl">Projects</h2>
-                {featuredProjects.map((project) => (
-                    <ProjectPreview project={project} class="mb-10 sm:mb-12" headingLevel="h3" />
-                ))}
-                <div class="mt-12 sm:mt-16">
-                    <Button href="/projects">View All Projects</Button>
+            <section class="mb-20 sm:mb-28">
+                <div class="mb-8 flex items-end justify-between gap-4">
+                    <div>
+                        <h2 class="font-headline text-3xl leading-tight sm:text-4xl">Featured projects</h2>
+                        <p class="text-on-surface-variant mt-2 text-sm">Technical assessments and apps built end to end.</p>
+                    </div>
+                    <Button class="max-sm:hidden" href="/projects" variant="text">
+                        View all
+                    </Button>
                 </div>
-            </div>
+                <div class="grid gap-4 sm:grid-cols-2">
+                    {featuredProjects.map((project) => (
+                        <ProjectPreview project={project} headingLevel="h3" />
+                    ))}
+                </div>
+                <Button class="mt-6 sm:hidden" href="/projects" variant="tonal">
+                    View all projects
+                </Button>
+            </section>
         )
     }
     {
         featuredExperiences?.length > 0 && (
-            <div class="mb-16 sm:mb-24">
-                <h2 class="mb-12 font-serif text-xl italic sm:mb-16 sm:text-2xl">Work Experience</h2>
-                <div class="border-accent ml-[5px] border-l">
+            <section class="mb-20 sm:mb-28">
+                <div class="mb-8 flex items-end justify-between gap-4">
+                    <div>
+                        <h2 class="font-headline text-3xl leading-tight sm:text-4xl">Recent experience</h2>
+                        <p class="text-on-surface-variant mt-2 text-sm">Fintech and product teams across Latin America and the US.</p>
+                    </div>
+                    <Button class="max-sm:hidden" href="/experiences" variant="text">
+                        View all
+                    </Button>
+                </div>
+                <div class="border-outline-variant ml-[6px] flex flex-col gap-4 border-l-2">
                     {featuredExperiences.map((experience) => (
-                        <ExperiencePreview experience={experience} class="pb-10 last:pb-0 sm:pb-12" headingLevel="h3" timeline />
+                        <ExperiencePreview experience={experience} headingLevel="h3" timeline />
                     ))}
                 </div>
-                <div class="mt-12 sm:mt-16">
-                    <Button href="/experiences">View All Experiences</Button>
-                </div>
-            </div>
+                <Button class="mt-6 sm:hidden" href="/experiences" variant="tonal">
+                    View all experiences
+                </Button>
+            </section>
         )
     }
 </BaseLayout>

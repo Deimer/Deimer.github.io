@@ -1,6 +1,8 @@
 ---
 import { type CollectionEntry, getCollection, render } from 'astro:content';
+import Button from '../../components/Button.astro';
 import CustomImage from '../../components/CustomImage.astro';
+import PageHeader from '../../components/PageHeader.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
 import ProjectPreview from '../../components/ProjectPreview.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -27,7 +29,7 @@ type Props = {
 };
 
 const { project, prevProject, nextProject } = Astro.props;
-const { title, description, publishDate, stack = [], cover, seo } = project.data;
+const { title, description, publishDate, stack = [], cover, repository, demo, seo } = project.data;
 const { Content } = await render(project);
 
 const colonIndex = title.indexOf(':');
@@ -43,21 +45,51 @@ const subtitle = colonIndex > 0 ? title.slice(colonIndex + 1).trim() : '';
     showHeader={false}
 >
     <article class="mb-16 sm:mb-24">
-        <a class="mb-8 inline-block font-serif text-sm italic hover:underline hover:decoration-dashed hover:underline-offset-4" href="/projects">
-            Back to all projects
-        </a>
-        <header class="mb-10">
-            <div class="text-sm"><FormattedDate date={publishDate} /></div>
-            <h1 class="mt-2 font-serif text-4xl leading-tight font-medium sm:text-6xl sm:leading-none">{name}</h1>
-            {subtitle && <p class="mt-3 font-serif text-xl italic sm:text-2xl">{subtitle}</p>}
-            {description && <p class="mt-6 text-base leading-relaxed sm:text-lg">{description}</p>}
+        <div class="grid items-end gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-12">
+            <PageHeader class="mb-0 sm:mb-0" title={name} description={subtitle} backHref="/projects" backLabel="All projects">
+                <p class="text-on-surface-variant mt-3 text-sm"><FormattedDate date={publishDate} /></p>
+                {description && <p class="mt-5 text-base leading-relaxed">{description}</p>}
+                <div class="mt-6 flex flex-wrap gap-3">
+                    {
+                        repository && (
+                            <Button href={repository} variant="filled" target="_blank" rel="noopener noreferrer">
+                                View code on GitHub
+                            </Button>
+                        )
+                    }
+                    {
+                        demo && (
+                            <Button href={demo} variant="tonal" target="_blank" rel="noopener noreferrer">
+                                Live demo
+                            </Button>
+                        )
+                    }
+                </div>
+            </PageHeader>
             {
-                stack.length > 0 && (
-                    <ul class="mt-6 flex flex-wrap gap-1.5">
+                cover && (
+                    <figure class="rounded-m3-xl overflow-hidden">
+                        <CustomImage
+                            class="w-full"
+                            src={cover.src}
+                            alt={cover.alt ?? name}
+                            widths={[480, 768, 1024, 1536]}
+                            sizes="(min-width: 1024px) 540px, calc(100vw - 32px)"
+                            loading="eager"
+                        />
+                    </figure>
+                )
+            }
+        </div>
+        {
+            stack.length > 0 && (
+                <section class="bg-surface-container rounded-m3-xl mt-8 p-5 sm:mt-10 sm:p-6" aria-label="Tech stack">
+                    <h2 class="text-on-surface-variant mb-3 text-sm font-medium">Tech stack</h2>
+                    <ul class="flex flex-wrap gap-2">
                         {stack.map((item) => (
                             <li>
                                 <a
-                                    class="border-main hover:bg-accent-soft block rounded-full border border-dashed px-2.5 py-0.5 text-xs leading-normal transition-colors"
+                                    class="bg-surface border-outline-variant hover:bg-secondary-container block rounded-[8px] border px-3 py-1.5 text-sm font-medium transition-colors"
                                     href={`/tags/${slugify(item)}`}
                                 >
                                     {item}
@@ -65,34 +97,22 @@ const subtitle = colonIndex > 0 ? title.slice(colonIndex + 1).trim() : '';
                             </li>
                         ))}
                     </ul>
-                )
-            }
-        </header>
-        {
-            cover && (
-                <figure class="border-main mb-12 border p-2 sm:mb-16 sm:p-3">
-                    <CustomImage
-                        class="w-full"
-                        src={cover.src}
-                        alt={cover.alt ?? name}
-                        widths={[480, 768, 1024, 1536]}
-                        sizes="(min-width: 832px) 768px, calc(100vw - 32px)"
-                        loading="eager"
-                    />
-                </figure>
+                </section>
             )
         }
-        <div class="prose sm:prose-lg max-w-none">
+        <div class="prose sm:prose-lg mx-auto mt-12 max-w-3xl sm:mt-16">
             <Content />
         </div>
     </article>
     {
         (prevProject || nextProject) && (
-            <div class="my-16 sm:my-24">
-                <h2 class="mb-12 font-serif text-xl italic sm:mb-16 sm:text-2xl">View Next</h2>
-                {nextProject && <ProjectPreview project={nextProject} class="mb-10 sm:mb-12" headingLevel="h3" />}
-                {prevProject && <ProjectPreview project={prevProject} class="mb-10 sm:mb-12" headingLevel="h3" />}
-            </div>
+            <section class="my-16 sm:my-24">
+                <h2 class="font-headline mb-8 text-3xl leading-tight">More projects</h2>
+                <div class="grid gap-4 sm:grid-cols-2">
+                    {nextProject && <ProjectPreview project={nextProject} headingLevel="h3" />}
+                    {prevProject && <ProjectPreview project={prevProject} headingLevel="h3" />}
+                </div>
+            </section>
         )
     }
 </BaseLayout>

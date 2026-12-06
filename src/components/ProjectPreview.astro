@@ -1,56 +1,72 @@
 ---
 import { type CollectionEntry } from 'astro:content';
-import ArrowRight from '../assets/icons/arrow-right.svg';
 import CustomImage from './CustomImage.astro';
 
 type Props = { project: CollectionEntry<'projects'>; class?: string; headingLevel?: 'h2' | 'h3' };
 
 const { project, class: className, headingLevel = 'h2' } = Astro.props;
-const { title, description, cover } = project.data;
-const shortName = title.split(':')[0].trim();
-const nameWords = shortName.split(/[\s-]+/).filter(Boolean);
-const initials =
-    nameWords.length > 1
-        ? nameWords
-              .slice(0, 2)
-              .map((word) => word[0].toUpperCase())
-              .join('')
-        : shortName.slice(0, 2);
+const { title, description, cover, stack = [], repository } = project.data;
+const colonIndex = title.indexOf(':');
+const name = colonIndex > 0 ? title.slice(0, colonIndex).trim() : title;
+const subtitle = colonIndex > 0 ? title.slice(colonIndex + 1).trim() : '';
 const TitleTag = headingLevel;
 ---
 
-<a class:list={['group flex items-start gap-5 sm:gap-8', className]} href={`/projects/${project.id}/`}>
+<article
+    class:list={[
+        'group bg-surface-low hover:bg-surface-container rounded-m3-xl relative flex flex-col overflow-hidden p-2 transition-colors duration-300',
+        className
+    ]}
+>
     {
-        cover ? (
-            <div class="border-accent h-20 w-20 shrink-0 overflow-hidden rounded-full border-2 p-0.5 sm:h-28 sm:w-28">
+        cover && (
+            <div class="rounded-m3-lg overflow-hidden">
                 <CustomImage
-                    class="h-full w-full rounded-full object-cover transition duration-500 group-hover:scale-105"
+                    class="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     src={cover.src}
-                    alt={cover.alt ?? title}
-                    widths={[160, 240]}
-                    sizes="112px"
+                    alt={cover.alt ?? name}
+                    widths={[480, 720, 960]}
+                    sizes="(min-width: 1024px) 496px, (min-width: 640px) 50vw, calc(100vw - 32px)"
                 />
-            </div>
-        ) : (
-            <div
-                class="border-accent bg-accent-soft group-hover:bg-accent flex h-20 w-20 shrink-0 items-center justify-center rounded-full border-2 transition-colors duration-300 sm:h-28 sm:w-28"
-                aria-hidden="true"
-            >
-                <span class="text-accent font-serif text-2xl font-medium transition-colors duration-300 group-hover:text-[var(--bg-main)] sm:text-4xl">
-                    {initials}
-                </span>
             </div>
         )
     }
-    <div class="min-w-0">
-        <TitleTag
-            class="font-serif text-xl leading-tight font-medium group-hover:underline group-hover:decoration-dashed group-hover:decoration-1 group-hover:underline-offset-4 sm:text-2xl"
-        >
-            {title}
+    <div class="flex grow flex-col px-4 pt-5 pb-4">
+        <TitleTag class="font-headline text-2xl leading-tight">
+            <a class="after:absolute after:inset-0 focus-visible:outline-none" href={`/projects/${project.id}/`}>
+                {name}
+            </a>
         </TitleTag>
-        {description && <div class="mt-2 text-sm leading-normal">{description}</div>}
-        <div class="text-accent mt-3 inline-flex items-center gap-1 font-serif italic">
-            View Project <ArrowRight class="h-4 w-4 fill-current transition-transform group-hover:translate-x-1" />
+        {subtitle && <p class="text-on-surface-variant mt-1 text-sm font-medium">{subtitle}</p>}
+        {description && <p class="text-on-surface-variant mt-3 line-clamp-3 text-sm leading-relaxed">{description}</p>}
+        {
+            stack.length > 0 && (
+                <ul class="mt-4 flex flex-wrap gap-1.5">
+                    {stack.slice(0, 4).map((item) => (
+                        <li class="border-outline-variant rounded-[8px] border px-2.5 py-1 text-xs font-medium">{item}</li>
+                    ))}
+                </ul>
+            )
+        }
+        <div class="mt-auto flex items-center gap-2 pt-5">
+            <span class="bg-secondary-container text-on-secondary-container inline-flex h-10 items-center gap-2 rounded-full px-5 text-sm font-medium">
+                View project
+                <svg class="h-4 w-4 fill-current transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 4 10.6 5.4l5.6 5.6H4v2h12.2l-5.6 5.6L12 20l8-8z" />
+                </svg>
+            </span>
+            {
+                repository && (
+                    <a
+                        class="border-outline hover:bg-on-surface/8 relative z-10 inline-flex h-10 items-center rounded-full border px-5 text-sm font-medium"
+                        href={repository}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Code
+                    </a>
+                )
+            }
         </div>
     </div>
-</a>
+</article>

@@ -1,6 +1,5 @@
-@import '@fontsource-variable/inter' layer(base);
-@import '@fontsource-variable/newsreader' layer(base);
-@import '@fontsource-variable/newsreader/wght-italic.css' layer(base);
+@import '@fontsource-variable/roboto-flex/full.css' layer(base);
+@import '@fontsource-variable/jetbrains-mono' layer(base);
 
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
@@ -8,80 +7,137 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-    --text-main: #171717;
-    --bg-main: #f2f1ec;
-    --bg-muted: #eae9e1;
-    --border-main: #171717;
-    --accent: #171717;
-    --accent-soft: #e4e2da;
-}
-html.dark {
-    --text-main: #f2f1ec;
-    --bg-main: #171717;
-    --bg-muted: #242424;
-    --border-main: #f2f1ec;
-    --accent: #f2f1ec;
-    --accent-soft: #2c2c2c;
-}
+    --surface: #f8f9fb;
+    --surface-dim: #d9dbdf;
+    --surface-container-lowest: #ffffff;
+    --surface-container-low: #f2f3f6;
+    --surface-container: #eceef1;
+    --surface-container-high: #e6e8ec;
+    --surface-container-highest: #e0e2e6;
+    --on-surface: #191c20;
+    --on-surface-variant: #44474e;
+    --outline: #74777f;
+    --outline-variant: #c4c6cf;
+    --primary: #191c20;
+    --on-primary: #ffffff;
+    --secondary-container: #dfe2eb;
+    --on-secondary-container: #191c20;
+    --inverse-surface: #2e3135;
+    --inverse-on-surface: #eff0f4;
 
-/* Cyan */
-/*
-:root {
-    --text-main: #162a2b;
-    --bg-main: #d6e0e2;
-    --bg-muted: #ccd8db;
-    --border-main: #162a2b;
+    --text-main: var(--on-surface);
+    --bg-main: var(--surface);
+    --bg-muted: var(--surface-container);
+    --border-main: var(--outline-variant);
+    --accent: var(--on-surface);
+    --accent-soft: var(--secondary-container);
 }
 html.dark {
-    --text-main: #d6e0e2;
-    --bg-main: #162a2b;
-    --bg-muted: #1c3537;
-    --border-main: #d6e0e2;
+    --surface: #111316;
+    --surface-dim: #111316;
+    --surface-container-lowest: #0c0e11;
+    --surface-container-low: #191c1f;
+    --surface-container: #1d2023;
+    --surface-container-high: #282a2e;
+    --surface-container-highest: #323539;
+    --on-surface: #e2e2e6;
+    --on-surface-variant: #c4c6cf;
+    --outline: #8e9099;
+    --outline-variant: #44474e;
+    --primary: #e2e2e6;
+    --on-primary: #191c20;
+    --secondary-container: #3b3f46;
+    --on-secondary-container: #e2e2e6;
+    --inverse-surface: #e2e2e6;
+    --inverse-on-surface: #2e3135;
 }
-*/
-
-/* Green */
-/*
-:root {
-    --text-main: #3a4238;
-    --bg-main: #f3efe6;
-    --bg-muted: #eee9dc;
-    --border-main: #3a4238;
-}
-html.dark {
-    --text-main: #f3efe6;
-    --bg-main: #5e6c5b;
-    --bg-muted: #596756;
-    --border-main: #f3efe6;
-}
-*/
 
 @theme inline {
-    --font-sans: 'Inter Variable', sans-serif;
-    --font-serif: 'Newsreader Variable', serif;
+    --font-sans: 'Roboto Flex Variable', 'Roboto', system-ui, sans-serif;
+    --font-serif: 'Roboto Flex Variable', 'Roboto', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
     --text-color-main: var(--text-main);
     --background-color-main: var(--bg-main);
     --background-color-muted: var(--bg-muted);
     --border-color-main: var(--border-main);
     --color-accent: var(--accent);
     --color-accent-soft: var(--accent-soft);
+    --color-surface: var(--surface);
+    --color-surface-lowest: var(--surface-container-lowest);
+    --color-surface-low: var(--surface-container-low);
+    --color-surface-container: var(--surface-container);
+    --color-surface-high: var(--surface-container-high);
+    --color-surface-highest: var(--surface-container-highest);
+    --color-on-surface: var(--on-surface);
+    --color-on-surface-variant: var(--on-surface-variant);
+    --color-outline: var(--outline);
+    --color-outline-variant: var(--outline-variant);
+    --color-primary: var(--primary);
+    --color-on-primary: var(--on-primary);
+    --color-secondary-container: var(--secondary-container);
+    --color-on-secondary-container: var(--on-secondary-container);
+    --color-inverse-surface: var(--inverse-surface);
+    --color-inverse-on-surface: var(--inverse-on-surface);
+    --radius-m3-xs: 4px;
+    --radius-m3-sm: 8px;
+    --radius-m3-md: 12px;
+    --radius-m3-lg: 16px;
+    --radius-m3-xl: 28px;
+    --radius-m3-2xl: 40px;
+}
+
+body {
+    font-variation-settings: 'opsz' 14;
+}
+
+.font-display {
+    font-family: var(--font-sans);
+    font-variation-settings:
+        'wdth' 118,
+        'opsz' 96,
+        'GRAD' 0;
+    font-weight: 640;
+    letter-spacing: -0.025em;
+}
+
+.font-headline {
+    font-family: var(--font-sans);
+    font-variation-settings:
+        'wdth' 108,
+        'opsz' 36;
+    font-weight: 560;
+    letter-spacing: -0.01em;
+}
+
+.shape-cookie {
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50.0 1.0L52.5 1.6L54.9 3.3L57.0 5.8L58.8 8.5L60.5 10.9L62.1 12.7L64.0 13.5L66.3 13.5L68.9 12.8L72.0 11.9L75.2 11.2L78.2 11.1L80.8 12.0L82.6 13.8L83.6 16.4L83.8 19.5L83.6 22.8L83.2 25.9L83.2 28.5L83.8 30.5L85.2 32.0L87.5 33.3L90.3 34.5L93.3 35.9L95.9 37.7L97.7 39.9L98.3 42.3L97.8 45.0L96.2 47.6L94.0 50.0L91.7 52.2L89.7 54.2L88.6 56.1L88.4 58.2L89.1 60.5L90.4 63.1L91.8 66.0L92.9 69.1L93.2 72.0L92.4 74.5L90.6 76.4L88.0 77.6L84.8 78.2L81.6 78.4L78.6 78.6L76.3 79.2L74.6 80.4L73.5 82.3L72.7 85.0L72.0 88.1L71.0 91.2L69.5 93.9L67.5 95.7L65.1 96.4L62.3 95.9L59.5 94.5L56.8 92.7L54.3 90.8L52.1 89.5L50.0 89.0L47.9 89.5L45.7 90.8L43.2 92.7L40.5 94.5L37.7 95.9L34.9 96.4L32.5 95.7L30.5 93.9L29.0 91.2L28.0 88.1L27.3 85.0L26.5 82.3L25.4 80.4L23.7 79.2L21.4 78.6L18.4 78.4L15.2 78.2L12.0 77.6L9.4 76.4L7.6 74.5L6.8 72.0L7.1 69.1L8.2 66.0L9.6 63.1L10.9 60.5L11.6 58.2L11.4 56.1L10.3 54.2L8.3 52.2L6.0 50.0L3.8 47.6L2.2 45.0L1.7 42.3L2.3 39.9L4.1 37.7L6.7 35.9L9.7 34.5L12.5 33.3L14.8 32.0L16.2 30.5L16.8 28.5L16.8 25.9L16.4 22.8L16.2 19.5L16.4 16.4L17.4 13.8L19.2 12.0L21.8 11.1L24.8 11.2L28.0 11.9L31.1 12.8L33.7 13.5L36.0 13.5L37.9 12.7L39.5 10.9L41.2 8.5L43.0 5.8L45.1 3.3L47.5 1.6Z'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50.0 1.0L52.5 1.6L54.9 3.3L57.0 5.8L58.8 8.5L60.5 10.9L62.1 12.7L64.0 13.5L66.3 13.5L68.9 12.8L72.0 11.9L75.2 11.2L78.2 11.1L80.8 12.0L82.6 13.8L83.6 16.4L83.8 19.5L83.6 22.8L83.2 25.9L83.2 28.5L83.8 30.5L85.2 32.0L87.5 33.3L90.3 34.5L93.3 35.9L95.9 37.7L97.7 39.9L98.3 42.3L97.8 45.0L96.2 47.6L94.0 50.0L91.7 52.2L89.7 54.2L88.6 56.1L88.4 58.2L89.1 60.5L90.4 63.1L91.8 66.0L92.9 69.1L93.2 72.0L92.4 74.5L90.6 76.4L88.0 77.6L84.8 78.2L81.6 78.4L78.6 78.6L76.3 79.2L74.6 80.4L73.5 82.3L72.7 85.0L72.0 88.1L71.0 91.2L69.5 93.9L67.5 95.7L65.1 96.4L62.3 95.9L59.5 94.5L56.8 92.7L54.3 90.8L52.1 89.5L50.0 89.0L47.9 89.5L45.7 90.8L43.2 92.7L40.5 94.5L37.7 95.9L34.9 96.4L32.5 95.7L30.5 93.9L29.0 91.2L28.0 88.1L27.3 85.0L26.5 82.3L25.4 80.4L23.7 79.2L21.4 78.6L18.4 78.4L15.2 78.2L12.0 77.6L9.4 76.4L7.6 74.5L6.8 72.0L7.1 69.1L8.2 66.0L9.6 63.1L10.9 60.5L11.6 58.2L11.4 56.1L10.3 54.2L8.3 52.2L6.0 50.0L3.8 47.6L2.2 45.0L1.7 42.3L2.3 39.9L4.1 37.7L6.7 35.9L9.7 34.5L12.5 33.3L14.8 32.0L16.2 30.5L16.8 28.5L16.8 25.9L16.4 22.8L16.2 19.5L16.4 16.4L17.4 13.8L19.2 12.0L21.8 11.1L24.8 11.2L28.0 11.9L31.1 12.8L33.7 13.5L36.0 13.5L37.9 12.7L39.5 10.9L41.2 8.5L43.0 5.8L45.1 3.3L47.5 1.6Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.shape-cookie-spin {
+    transition: rotate 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.group:hover .shape-cookie-spin,
+.shape-cookie-spin:hover {
+    rotate: 40deg;
 }
 
 :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--on-surface);
     outline-offset: 3px;
-    border-radius: 2px;
+    border-radius: 8px;
 }
 
 ::selection {
-    background: var(--accent);
-    color: var(--bg-main);
+    background: var(--on-surface);
+    color: var(--surface);
 }
 
 @keyframes hero-rise {
     from {
         opacity: 0;
-        transform: translateY(12px);
+        transform: translateY(16px);
     }
     to {
         opacity: 1;
@@ -89,25 +145,47 @@ html.dark {
     }
 }
 
+@keyframes phone-in {
+    from {
+        opacity: 0;
+        transform: translateY(32px) rotate(-3deg);
+    }
+    to {
+        opacity: 1;
+        transform: rotate(-3deg);
+    }
+}
+
 .hero-reveal > * {
-    animation: hero-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: hero-rise 0.7s cubic-bezier(0.2, 0, 0, 1) both;
 }
 .hero-reveal > *:nth-child(2) {
-    animation-delay: 0.08s;
+    animation-delay: 0.06s;
 }
 .hero-reveal > *:nth-child(3) {
-    animation-delay: 0.16s;
+    animation-delay: 0.12s;
 }
 .hero-reveal > *:nth-child(4) {
-    animation-delay: 0.24s;
+    animation-delay: 0.18s;
 }
 .hero-reveal > *:nth-child(5) {
-    animation-delay: 0.32s;
+    animation-delay: 0.24s;
+}
+.phone-reveal {
+    animation: phone-in 0.9s cubic-bezier(0.2, 0, 0, 1) 0.2s both;
+}
+
+html.dark main img {
+    filter: brightness(0.86) contrast(1.04);
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .hero-reveal > * {
+    .hero-reveal > *,
+    .phone-reveal {
         animation: none;
+    }
+    .shape-cookie-spin {
+        transition: none;
     }
 }
 
@@ -131,7 +209,7 @@ html.dark {
     }
 
     .prose a {
-        @apply underline font-normal decoration-1 underline-offset-2 decoration-dashed hover:decoration-solid;
+        @apply underline font-medium decoration-1 underline-offset-4 hover:decoration-2;
     }
 
     .prose strong {
@@ -139,7 +217,19 @@ html.dark {
     }
 
     .prose :where(h1, h2, h3, h4, h5, h6) {
-        @apply font-serif font-medium;
+        font-variation-settings:
+            'wdth' 108,
+            'opsz' 36;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+    }
+
+    .prose :where(pre) {
+        @apply rounded-m3-lg bg-surface-highest text-on-surface;
+    }
+
+    .prose :where(hr) {
+        border-color: var(--outline-variant);
     }
 
     .prose :where(code, strong) {
@@ -147,6 +237,6 @@ html.dark {
     }
 
     .prose blockquote {
-        @apply font-serif font-normal italic border-none pl-0 text-[1.375em] leading-snug sm:text-[1.66667em];
+        @apply rounded-m3-lg bg-surface-container border-none px-6 py-4 font-normal not-italic;
     }
 }
