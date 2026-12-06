@@ -71,6 +71,9 @@ tags:
   - Agile / Scrum
   - Trunk-based Development
   - Technical Documentation
+  - Gemini Nano
+  - ML Kit GenAI APIs
+  - AppFunctions (Android MCP)
 seo:
   title: Senior Android Developer - Arkano / Yape | Deymer Villa
   description: Detailed breakdown of Deymer Villa's engineering role at Arkano Software, building scalable, high-concurrency fintech solutions for Yape (BCP) in Peru.
