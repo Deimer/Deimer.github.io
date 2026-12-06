@@ -68,7 +68,7 @@ const subtitle = colonIndex > 0 ? title.slice(colonIndex + 1).trim() : '';
             </PageHeader>
             {
                 cover && (
-                    <figure class="rounded-m3-xl overflow-hidden">
+                    <figure class="rounded-m3-xl bg-surface-container overflow-hidden">
                         <CustomImage
                             class:list={['theme-art w-full', { 'dark:hidden': coverDark }]}
                             src={cover.src}
