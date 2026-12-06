@@ -4,7 +4,7 @@ description: A high-performance, multi-module Android application developed for 
 publishDate: 'Dec 28 2023'
 seo:
   image:
-    src: '../../assets/images/covers/project-6.png'
+    src: '../../assets/images/og/project-6.png'
     alt: InterData Android Application Preview
 cover:
   src: '../../assets/images/covers/project-6.png'

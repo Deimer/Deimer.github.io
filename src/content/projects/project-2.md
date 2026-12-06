@@ -5,7 +5,7 @@ publishDate: 'Jun 15 2026'
 isFeatured: true
 seo:
   image:
-    src: '../../assets/images/covers/project-2.png'
+    src: '../../assets/images/og/project-2.png'
     alt: Country Explorer Android App Preview
 cover:
   src: '../../assets/images/covers/project-2.png'

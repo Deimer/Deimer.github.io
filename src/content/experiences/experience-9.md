@@ -18,7 +18,7 @@ seo:
   title: Junior Android Developer - Easy Solutions | Deymer Villa
   description: Technical overview of Deymer Villa's software engineering work at Easy Solutions (Cyxtera), focused on mobile cybersecurity and biometrics.
   image:
-    src: '../../assets/images/covers/experience-9.png'
+    src: '../../assets/images/og/experience-9.png'
     alt: Android Security Engineering at Easy Solutions
 cover:
   src: '../../assets/images/covers/experience-9.png'

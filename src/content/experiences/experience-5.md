@@ -24,7 +24,7 @@ seo:
   title: Senior Android Developer - RobinFood | Deymer Villa
   description: Technical overview of Deymer Villa's engineering role at RobinFood, building high-demand ghost kitchen and delivery mobile solutions.
   image:
-    src: '../../assets/images/covers/experience-5.png'
+    src: '../../assets/images/og/experience-5.png'
     alt: Android Engineering at RobinFood
 cover:
   src: '../../assets/images/covers/experience-5.png'

@@ -19,7 +19,7 @@ seo:
   title: Web & Mobile Developer - Ideamos Web | Deymer Villa
   description: Overview of Deymer Villa's initial software engineering work at Ideamos Web, building web platforms, PHP backend services, and early native Android apps.
   image:
-    src: '../../assets/images/covers/experience-11.png'
+    src: '../../assets/images/og/experience-11.png'
     alt: Web and Mobile Engineering at Ideamos Web
 cover:
   src: '../../assets/images/covers/experience-11.png'

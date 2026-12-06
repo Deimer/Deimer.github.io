@@ -31,7 +31,7 @@ seo:
   title: Senior Android Developer - CTI Consulting | Deymer Villa
   description: Technical overview of Deymer Villa's engineering role at CTI Consulting, architecting Android and Flutter solutions for enterprise clients.
   image:
-    src: '../../assets/images/covers/experience-4.png'
+    src: '../../assets/images/og/experience-4.png'
     alt: Android Engineering at CTI Consulting
 cover:
   src: '../../assets/images/covers/experience-4.png'

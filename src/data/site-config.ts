@@ -11,8 +11,8 @@ const siteConfig: SiteConfig = {
     subtitle: 'Android & Mobile Software Engineer 👨‍💻',
     description: 'Personal portfolio and tech blog focused on Android development, Kotlin, mobile architecture, and cross-platform solutions.',
     image: {
-        src: '/dante-preview.jpg',
-        alt: 'Deymer Villa - Android Developer Portfolio'
+        src: '/og-image.png',
+        alt: 'Deymer Villa, Senior Android Engineer, portfolio preview with Android app screens'
     },
     headerNavLinks: [
         {

@@ -4,7 +4,7 @@ description: An Android product search application built with modern Clean Archi
 publishDate: 'Aug 11 2026'
 seo:
   image:
-    src: '../../assets/images/covers/project-1.png'
+    src: '../../assets/images/og/project-1.png'
     alt: GAPSIStore Android App Preview
 cover:
   src: '../../assets/images/covers/project-1.png'

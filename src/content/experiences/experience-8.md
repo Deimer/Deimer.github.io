@@ -18,7 +18,7 @@ seo:
   title: Specialist II Android Developer - SQDM | Deymer Villa
   description: How Deymer Villa built an Android POS app for lottery, raffle and betting sales at SQDM, with ticket printing, offline sales and Realm.
   image:
-    src: '../../assets/images/covers/experience-8.png'
+    src: '../../assets/images/og/experience-8.png'
     alt: Android POS terminal printing a lottery ticket
 cover:
   src: '../../assets/images/covers/experience-8.png'

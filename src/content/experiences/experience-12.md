@@ -17,7 +17,7 @@ seo:
   title: Web & Mobile Developer - Cloudnets S.A. | Deymer Villa
   description: Technical overview of Deymer Villa's software engineering work at Cloudnets S.A., building web platforms, PHP backends, and mobile apps.
   image:
-    src: '../../assets/images/covers/experience-12.png'
+    src: '../../assets/images/og/experience-12.png'
     alt: Web and Mobile Engineering at Cloudnets S.A.
 cover:
   src: '../../assets/images/covers/experience-12.png'

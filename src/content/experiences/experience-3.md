@@ -55,7 +55,7 @@ seo:
   title: Senior Android Developer - Ualá | Deymer Villa
   description: Detailed breakdown of Deymer Villa's engineering accomplishments at Ualá, building modern Android banking apps with Jetpack Compose and Clean Architecture.
   image:
-    src: '../../assets/images/covers/experience-3.png'
+    src: '../../assets/images/og/experience-3.png'
     alt: Android Engineering at Ualá
 cover:
   src: '../../assets/images/covers/experience-3.png'

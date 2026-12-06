@@ -5,7 +5,7 @@ publishDate: 'Jan 10 2026'
 isFeatured: true
 seo:
   image:
-    src: '../../assets/images/covers/project-7.png'
+    src: '../../assets/images/og/project-7.png'
     alt: iBank Android Mobile Application Preview
 cover:
   src: '../../assets/images/covers/project-7.png'

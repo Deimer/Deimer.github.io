@@ -73,7 +73,7 @@ seo:
   title: Senior Android Developer - Apply Digital | Deymer Villa
   description: Comprehensive overview of Deymer Villa's engineering accomplishments at Apply Digital, building modern Android apps with Jetpack Compose and Clean Architecture.
   image:
-    src: '../../assets/images/covers/experience-2.png'
+    src: '../../assets/images/og/experience-2.png'
     alt: Android Development at Apply Digital
 cover:
   src: '../../assets/images/covers/experience-2.png'

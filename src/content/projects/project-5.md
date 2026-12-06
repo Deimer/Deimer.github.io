@@ -5,7 +5,7 @@ publishDate: 'Oct 25 2023'
 isFeatured: true
 seo:
   image:
-    src: '../../assets/images/covers/project-5.png'
+    src: '../../assets/images/og/project-5.png'
     alt: Multi-Module Navigation Architecture Preview
 cover:
   src: '../../assets/images/covers/project-5.png'

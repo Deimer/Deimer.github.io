@@ -18,7 +18,7 @@ seo:
   title: SSR Android Developer - QuQo | Deymer Villa
   description: Overview of Deymer Villa's software engineering contributions at QuQo, restructuring mobile architecture and integrating location tracking.
   image:
-    src: '../../assets/images/covers/experience-6.png'
+    src: '../../assets/images/og/experience-6.png'
     alt: Android Engineering at QuQo
 cover:
   src: '../../assets/images/covers/experience-6.png'

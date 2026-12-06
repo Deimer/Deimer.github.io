@@ -17,7 +17,7 @@ seo:
   title: Junior Android Developer - ITEHL Consulting | Deymer Villa
   description: Technical overview of Deymer Villa's software engineering work at ITEHL Consulting, building native Android apps, SQLite databases, and PHP backend services.
   image:
-    src: '../../assets/images/covers/experience-10.png'
+    src: '../../assets/images/og/experience-10.png'
     alt: Android Engineering at ITEHL Consulting
 cover:
   src: '../../assets/images/covers/experience-10.png'

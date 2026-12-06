@@ -13,7 +13,7 @@ seo:
   title: Software Developer - Palmas Montecarmelo S.A. | Deymer Villa
   description: Technical overview of Deymer Villa's software engineering role at Palmas Montecarmelo SA, developing Android applications and C#/Visual Basic web APIs.
   image:
-    src: '../../assets/images/covers/experience-14.png'
+    src: '../../assets/images/og/experience-14.png'
     alt: Software Engineering at Palmas Montecarmelo SA
 cover:
   src: '../../assets/images/covers/experience-14.png'

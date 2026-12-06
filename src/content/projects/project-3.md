@@ -5,7 +5,7 @@ publishDate: 'Nov 14 2023'
 isFeatured: true
 seo:
   image:
-    src: '../../assets/images/covers/project-3.png'
+    src: '../../assets/images/og/project-3.png'
     alt: FakeStore Android App Preview
 cover:
   src: '../../assets/images/covers/project-3.png'

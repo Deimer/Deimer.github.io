@@ -17,7 +17,7 @@ seo:
   title: SSR Android Developer - Teravision Technologies | Deymer Villa
   description: Technical breakdown of Deymer Villa's software engineering work at Teravision Technologies, specializing in Bluetooth integration and Protocol Buffers.
   image:
-    src: '../../assets/images/covers/experience-7.png'
+    src: '../../assets/images/og/experience-7.png'
     alt: Android Engineering at Teravision Technologies
 cover:
   src: '../../assets/images/covers/experience-7.png'

@@ -13,7 +13,7 @@ seo:
   title: Web & Mobile Developer - Dedopinweb S.A. | Deymer Villa
   description: Technical breakdown of Deymer Villa's software engineering work at DedopinWeb, focusing on hybrid mobile apps, Laravel backends, and web services.
   image:
-    src: '../../assets/images/covers/experience-13.png'
+    src: '../../assets/images/og/experience-13.png'
     alt: Web and Mobile Engineering at DedopinWeb
 cover:
   src: '../../assets/images/covers/experience-13.png'
