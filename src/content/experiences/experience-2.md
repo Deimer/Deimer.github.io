@@ -12,6 +12,55 @@ tags:
   - JUnit
   - Mockito
   - Firebase Remote Config
+  - Kotlin
+  - MVVM
+  - MVI
+  - Coroutines
+  - Flow
+  - Retrofit
+  - OkHttp
+  - Room
+  - DataStore
+  - Firebase
+  - Crashlytics
+  - Remote Config
+  - Unit Testing
+  - UI Testing
+  - GitHub
+  - GitLab
+  - GitHub Actions
+  - CI/CD
+  - Modularization
+  - Fintech
+  - Google Play Store
+  - Accessibility
+  - Adaptive Layouts & Window Size Classes
+  - Edge-to-Edge & Predictive Back
+  - Compose Animations & Shared Elements
+  - Design Systems
+  - Glance Widgets
+  - Structured Concurrency
+  - Lifecycle-aware Collection
+  - Unidirectional Data Flow
+  - Single Source of Truth
+  - Feature & Core Modules
+  - Gradle Kotlin DSL
+  - Version Catalogs
+  - Convention Plugins
+  - KSP
+  - R8
+  - MockK
+  - Turbine
+  - Coroutines Test
+  - Robolectric
+  - Compose UI Testing
+  - Screenshot Testing
+  - TDD
+  - Baseline Profiles
+  - Macrobenchmark
+  - Compose Recomposition Optimization
+  - Android Vitals
+  - Detekt & ktlint
 seo:
   title: Senior Android Developer - Apply Digital | Deymer Villa
   description: Comprehensive overview of Deymer Villa's engineering accomplishments at Apply Digital, building modern Android apps with Jetpack Compose and Clean Architecture.

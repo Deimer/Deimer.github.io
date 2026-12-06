@@ -33,6 +33,7 @@ export const technicalSections: SkillSection[] = [
                     'Compose Animations & Shared Elements',
                     'Design Systems',
                     'Glance Widgets',
+                    'Accessibility',
                     { name: 'XML Views', match: ['XML Layouts'] }
                 ]
             },
@@ -84,7 +85,7 @@ export const technicalSections: SkillSection[] = [
                     'Single Source of Truth',
                     'SOLID',
                     'Repository Pattern',
-                    'MVP / MVC'
+                    { name: 'MVP / MVC', match: ['MVP', 'MVC'] }
                 ]
             },
             {
@@ -113,7 +114,7 @@ export const technicalSections: SkillSection[] = [
                     'Coroutines Test',
                     'Robolectric',
                     'Compose UI Testing',
-                    'Espresso',
+                    { name: 'Espresso & UI Testing', match: ['Espresso', 'UI Testing'] },
                     'Screenshot Testing',
                     'TDD'
                 ]
@@ -166,7 +167,7 @@ export const technicalSections: SkillSection[] = [
                 items: [
                     { name: 'Firebase', match: ['Firebase'] },
                     'Crashlytics',
-                    { name: 'Remote Config', match: ['Firebase Remote Config'] },
+                    { name: 'Remote Config', match: ['Firebase Remote Config', 'Remote Config'] },
                     'Cloud Messaging',
                     'Firebase Auth',
                     { name: 'Cloud Firestore', match: ['Firestore Database'] },
@@ -224,6 +225,7 @@ export const technicalSections: SkillSection[] = [
                     'GitHub Actions',
                     'GitLab CI',
                     'Bitrise',
+                    { name: 'CI/CD Pipelines', match: ['CI/CD'] },
                     'Android App Bundles',
                     { name: 'Google Play Releases', match: ['Google Play Store'] },
                     'Staged Rollouts & Feature Flags'
@@ -238,7 +240,7 @@ export const technicalSections: SkillSection[] = [
     {
         id: 'languages',
         title: 'Languages & Cross-Platform',
-        description: 'The languages behind thirteen years of mobile and web work.',
+        description: 'The languages behind more than a decade of mobile and web work.',
         groups: [
             {
                 title: 'Languages',

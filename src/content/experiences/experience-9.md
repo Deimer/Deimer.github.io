@@ -11,6 +11,9 @@ tags:
   - JUnit
   - Mockito
   - Git
+  - Code Reviews
+  - Gesture Recognition
+  - MVC
 seo:
   title: Junior Android Developer - Easy Solutions | Deymer Villa
   description: Technical overview of Deymer Villa's software engineering work at Easy Solutions (Cyxtera), focused on mobile cybersecurity and biometrics.

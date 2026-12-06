@@ -13,6 +13,7 @@ tags:
   - Realm DB
   - Retrofit
   - Offline-First
+  - Repository Pattern
 seo:
   title: Specialist II Android Developer - SQDM | Deymer Villa
   description: How Deymer Villa built an Android POS app for lottery, raffle and betting sales at SQDM, with ticket printing, offline sales and Realm.

@@ -12,6 +12,51 @@ tags:
   - Bitrise
   - Encrypted DataStore
   - Kotlin Coroutines
+  - Kotlin
+  - XML Layouts
+  - MVVM
+  - Clean Architecture
+  - Hilt
+  - Coroutines
+  - Flow
+  - Retrofit
+  - OkHttp
+  - Room
+  - DataStore
+  - Firebase
+  - Crashlytics
+  - JUnit
+  - Mockito
+  - Espresso
+  - GitHub
+  - GitHub Actions
+  - CI/CD
+  - Google Play Store
+  - Material 3 Expressive
+  - Adaptive Layouts & Window Size Classes
+  - Edge-to-Edge & Predictive Back
+  - Compose Animations & Shared Elements
+  - Design Systems
+  - Structured Concurrency
+  - Lifecycle-aware Collection
+  - Unidirectional Data Flow
+  - Single Source of Truth
+  - Feature & Core Modules
+  - Gradle Kotlin DSL
+  - Version Catalogs
+  - Convention Plugins
+  - KSP
+  - R8
+  - MockK
+  - Turbine
+  - Coroutines Test
+  - Compose UI Testing
+  - Baseline Profiles
+  - Macrobenchmark
+  - Compose Recomposition Optimization
+  - App Startup Optimization
+  - Android Vitals
+  - Detekt & ktlint
 seo:
   title: Senior Android Developer - Arkano / Yape | Deymer Villa
   description: Detailed breakdown of Deymer Villa's engineering role at Arkano Software, building scalable, high-concurrency fintech solutions for Yape (BCP) in Peru.

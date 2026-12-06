@@ -11,6 +11,8 @@ tags:
   - Bluetooth API
   - Android SDK
   - REST APIs
+  - RxJava
+  - Unit Testing
 seo:
   title: SSR Android Developer - Teravision Technologies | Deymer Villa
   description: Technical breakdown of Deymer Villa's software engineering work at Teravision Technologies, specializing in Bluetooth integration and Protocol Buffers.

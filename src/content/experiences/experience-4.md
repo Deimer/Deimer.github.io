@@ -11,6 +11,17 @@ tags:
   - Flutter
   - Koin
   - GitHub Actions
+  - Hilt
+  - Coroutines
+  - Flow
+  - RxJava
+  - Retrofit
+  - Room
+  - Firebase
+  - GitHub
+  - CI/CD
+  - R8
+  - MockK
 seo:
   title: Senior Android Developer - CTI Consulting | Deymer Villa
   description: Technical overview of Deymer Villa's engineering role at CTI Consulting, architecting Android and Flutter solutions for enterprise clients.

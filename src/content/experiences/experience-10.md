@@ -11,6 +11,8 @@ tags:
   - Laravel
   - Google Play Store
   - REST APIs
+  - Google Maps SDK
+  - MVC
 seo:
   title: Junior Android Developer - ITEHL Consulting | Deymer Villa
   description: Technical overview of Deymer Villa's software engineering work at ITEHL Consulting, building native Android apps, SQLite databases, and PHP backend services.

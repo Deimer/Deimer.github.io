@@ -13,6 +13,38 @@ tags:
   - Room Database
   - GitHub Actions
   - Fintech
+  - Jetpack Compose
+  - XML Layouts
+  - Clean Architecture
+  - Retrofit
+  - REST APIs
+  - Room
+  - DataStore
+  - Firebase
+  - Crashlytics
+  - JUnit
+  - Mockito
+  - Espresso
+  - GitHub
+  - CI/CD
+  - Modularization
+  - Design Systems
+  - Structured Concurrency
+  - Lifecycle-aware Collection
+  - Single Source of Truth
+  - Feature & Core Modules
+  - Gradle Kotlin DSL
+  - Version Catalogs
+  - KSP
+  - R8
+  - MockK
+  - Turbine
+  - Coroutines Test
+  - TDD
+  - Compose Recomposition Optimization
+  - App Startup Optimization
+  - Android Vitals
+  - Detekt & ktlint
 seo:
   title: Senior Android Developer - Ualá | Deymer Villa
   description: Detailed breakdown of Deymer Villa's engineering accomplishments at Ualá, building modern Android banking apps with Jetpack Compose and Clean Architecture.

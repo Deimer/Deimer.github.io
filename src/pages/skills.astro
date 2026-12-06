@@ -9,41 +9,95 @@ const projects = await getCollection('projects');
 
 const normalize = (value: string) => value.trim().toLowerCase();
 
-const entriesByTag = new Map<string, Set<string>>();
-const experienceTagCount = new Map<string, { label: string; count: number }>();
+const monthIndex: Record<string, number> = {
+    jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11
+};
+const now = new Date();
+const currentMonth = now.getFullYear() * 12 + now.getMonth();
 
-const register = (tag: string, entryId: string) => {
+const toMonth = (value: string): number | undefined => {
+    const match = value.trim().match(/^([A-Za-z]{3})[a-z]*\s+(\d{4})$/);
+    if (match === null) {
+        return undefined;
+    }
+    const month = monthIndex[match[1].toLowerCase()];
+    return month === undefined ? undefined : Number(match[2]) * 12 + month;
+};
+
+const parsePeriod = (period: string): [number, number] | undefined => {
+    const [startText, endText = ''] = period.replace(/\(.*\)/, '').split(' - ');
+    const start = toMonth(startText);
+    const end = /present/i.test(endText) ? currentMonth : toMonth(endText);
+    return start === undefined || end === undefined ? undefined : [start, end];
+};
+
+type Usage = { periods: [number, number][]; roles: Set<string>; projects: Set<string>; label?: string };
+const usageByTag = new Map<string, Usage>();
+
+const usageFor = (tag: string) => {
     const key = normalize(tag);
-    const entries = entriesByTag.get(key) ?? new Set<string>();
-    entries.add(entryId);
-    entriesByTag.set(key, entries);
+    const usage = usageByTag.get(key) ?? { periods: [], roles: new Set<string>(), projects: new Set<string>() };
+    usageByTag.set(key, usage);
+    return usage;
 };
 
 experiences.forEach((experience) => {
+    const period = parsePeriod(experience.data.publishDate);
     experience.data.tags.forEach((tag) => {
-        register(tag, `experience:${experience.id}`);
-        const key = normalize(tag);
-        const current = experienceTagCount.get(key);
-        experienceTagCount.set(key, { label: tag, count: (current?.count ?? 0) + 1 });
+        const usage = usageFor(tag);
+        usage.roles.add(experience.id);
+        usage.label = usage.label ?? tag;
+        if (period) {
+            usage.periods.push(period);
+        }
     });
 });
 
 projects.forEach((project) => {
-    project.data.stack.forEach((tag) => register(tag, `project:${project.id}`));
+    project.data.stack.forEach((tag) => usageFor(tag).projects.add(project.id));
 });
 
-type ResolvedSkill = { name: string; count: number; href?: string };
+const totalMonths = (periods: [number, number][]) => {
+    const sorted = [...periods].sort((a, b) => a[0] - b[0]);
+    let total = 0;
+    let cursor = -Infinity;
+    sorted.forEach(([start, end]) => {
+        const from = Math.max(start, cursor);
+        if (end + 1 > from) {
+            total += end + 1 - from;
+            cursor = end + 1;
+        }
+    });
+    return total;
+};
+
+const formatExperience = (months: number) => {
+    if (months >= 12) {
+        const years = Math.floor(months / 12);
+        return `${years}+ ${years === 1 ? 'yr' : 'yrs'}`;
+    }
+    return months > 0 ? `${months} mos` : '';
+};
+
+type ResolvedSkill = { name: string; months: number; label: string; roles: number; projects: number; href?: string };
 
 const resolve = (item: SkillItem): ResolvedSkill => {
     const name = typeof item === 'string' ? item : item.name;
     const matches = typeof item === 'string' ? [item] : item.match;
-    const entries = new Set<string>();
-    matches.forEach((match) => entriesByTag.get(normalize(match))?.forEach((entry) => entries.add(entry)));
-    const linkedTag = matches
-        .map((match) => experienceTagCount.get(normalize(match)))
-        .filter((tag) => tag !== undefined)
-        .sort((a, b) => b.count - a.count)[0];
-    return { name, count: entries.size, href: linkedTag ? `/tags/${slugify(linkedTag.label)}` : undefined };
+    const usages = matches.map((match) => usageByTag.get(normalize(match))).filter((usage) => usage !== undefined);
+    const periods = usages.flatMap((usage) => usage.periods);
+    const roles = new Set(usages.flatMap((usage) => [...usage.roles]));
+    const projectIds = new Set(usages.flatMap((usage) => [...usage.projects]));
+    const months = totalMonths(periods);
+    const linked = usages.filter((usage) => usage.roles.size > 0).sort((a, b) => b.roles.size - a.roles.size)[0];
+    return {
+        name,
+        months,
+        label: formatExperience(months) || (projectIds.size > 0 ? 'Projects' : ''),
+        roles: roles.size,
+        projects: projectIds.size,
+        href: linked?.label ? `/tags/${slugify(linked.label)}` : undefined
+    };
 };
 
 const sections = technicalSections.map((section) => ({
@@ -51,27 +105,37 @@ const sections = technicalSections.map((section) => ({
     groups: section.groups.map((group) => ({ ...group, items: group.items.map(resolve) }))
 }));
 
+const nonCoreGroups = new Set(['Modularization & Build', 'Performance & Quality', 'Methodologies', 'CI/CD & Delivery']);
+
 const everydayStack = Array.from(
     new Map(
         sections
-            .flatMap((section) => section.groups.flatMap((group) => group.items))
-            .filter((skill) => skill.count > 0)
+            .flatMap((section) => section.groups.filter((group) => nonCoreGroups.has(group.title) === false).flatMap((group) => group.items))
+            .filter((skill) => skill.months > 0)
             .map((skill) => [skill.name, skill])
     ).values()
 )
-    .sort((a, b) => b.count - a.count)
-    .slice(0, 10);
+    .sort((a, b) => b.months - a.months || b.roles - a.roles)
+    .slice(0, 12);
 
-const totalEntries = experiences.length + projects.length;
+const careerStart = Math.min(
+    ...experiences.map((experience) => parsePeriod(experience.data.publishDate)?.[0] ?? currentMonth)
+);
+const careerYears = Math.floor((currentMonth - careerStart) / 12);
+const careerStartYear = Math.floor(careerStart / 12);
 
-const chipClass = (skill: ResolvedSkill) => {
-    if (skill.count >= 3) {
-        return 'border-main bg-[var(--text-main)] text-[var(--bg-main)] border';
+const chipClass = (skill: ResolvedSkill) =>
+    skill.months >= 36 ? 'border-main bg-[var(--text-main)] text-[var(--bg-main)] border' : 'border-main border';
+
+const usageTitle = (skill: ResolvedSkill) => {
+    const parts = [];
+    if (skill.roles > 0) {
+        parts.push(`${skill.roles} ${skill.roles === 1 ? 'role' : 'roles'}`);
     }
-    if (skill.count > 0) {
-        return 'border-main border';
+    if (skill.projects > 0) {
+        parts.push(`${skill.projects} ${skill.projects === 1 ? 'project' : 'projects'}`);
     }
-    return 'border-main border border-dashed';
+    return parts.join(', ');
 };
 ---
 
@@ -83,14 +147,13 @@ const chipClass = (skill: ResolvedSkill) => {
     <header class="mb-12 sm:mb-16">
         <h1 class="font-serif text-3xl leading-tight font-medium sm:text-5xl">Skills</h1>
         <p class="mt-4 max-w-2xl text-base leading-relaxed sm:text-lg">
-            The tools and practices I work with, mapped against my own track record. The number next to a skill is how many of my {
-                totalEntries
-            } roles and projects used it.
+            {careerYears}+ years building mobile and web products, since {careerStartYear}, across {experiences.length} roles. The figure next to each skill is how
+            long I have used it professionally.
         </p>
     </header>
 
     <section class="mb-16 sm:mb-20" aria-labelledby="everyday-stack">
-        <h2 id="everyday-stack" class="mb-6 font-serif text-xl italic sm:text-2xl">Everyday stack</h2>
+        <h2 id="everyday-stack" class="mb-6 font-serif text-xl italic sm:text-2xl">Core stack</h2>
         <ol class="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
             {
                 everydayStack.map((skill) => (
@@ -102,8 +165,9 @@ const chipClass = (skill: ResolvedSkill) => {
                         ) : (
                             <span class="font-serif text-xl leading-tight sm:text-2xl">{skill.name}</span>
                         )}
-                        <span class="shrink-0 text-sm tabular-nums">
-                            {skill.count} of {totalEntries}
+                        <span class="shrink-0 text-right text-sm leading-tight tabular-nums">
+                            <span class="block font-medium">{skill.label}</span>
+                            <span class="block text-xs opacity-70">{usageTitle(skill)}</span>
                         </span>
                     </li>
                 ))
@@ -129,16 +193,13 @@ const chipClass = (skill: ResolvedSkill) => {
         <div class="border-main mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-dashed pt-4 text-xs">
             <span class="flex items-center gap-2">
                 <span class="border-main inline-block h-3 w-6 rounded-full border bg-[var(--text-main)]"></span>
-                Used in 3 or more
+                3+ years of professional use
             </span>
             <span class="flex items-center gap-2">
                 <span class="border-main inline-block h-3 w-6 rounded-full border"></span>
-                Used in 1 or 2
+                Working knowledge
             </span>
-            <span class="flex items-center gap-2">
-                <span class="border-main inline-block h-3 w-6 rounded-full border border-dashed"></span>
-                Known, not yet in a listed role
-            </span>
+            <span>Hover a skill to see the roles and projects behind it.</span>
         </div>
     </nav>
 
@@ -157,14 +218,14 @@ const chipClass = (skill: ResolvedSkill) => {
                                     return (
                                         <li>
                                             {skill.href ? (
-                                                <a class:list={[...classes, 'transition-opacity hover:opacity-75']} href={skill.href}>
+                                                <a class:list={[...classes, 'transition-opacity hover:opacity-75']} href={skill.href} title={usageTitle(skill)}>
                                                     {skill.name}
-                                                    {skill.count > 0 && <span class="ml-1.5 text-[0.7rem] tabular-nums opacity-70">{skill.count}</span>}
+                                                    {skill.label && <span class="ml-1.5 text-[0.7rem] tabular-nums opacity-70">{skill.label}</span>}
                                                 </a>
                                             ) : (
-                                                <span class:list={classes}>
+                                                <span class:list={classes} title={usageTitle(skill) || undefined}>
                                                     {skill.name}
-                                                    {skill.count > 0 && <span class="ml-1.5 text-[0.7rem] tabular-nums opacity-70">{skill.count}</span>}
+                                                    {skill.label && <span class="ml-1.5 text-[0.7rem] tabular-nums opacity-70">{skill.label}</span>}
                                                 </span>
                                             )}
                                         </li>

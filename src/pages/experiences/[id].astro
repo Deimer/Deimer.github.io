@@ -36,6 +36,8 @@ const separatorIndex = title.lastIndexOf(' at ');
 const role = separatorIndex > 0 ? title.slice(0, separatorIndex) : title;
 const company = separatorIndex > 0 ? title.slice(separatorIndex + 4) : '';
 const isCurrent = /present/i.test(publishDate);
+const visibleTags = tags.slice(0, 12);
+const hiddenTags = tags.slice(12);
 
 const shareUrl = new URL(Astro.url.pathname, Astro.site).href;
 ---
@@ -100,7 +102,7 @@ const shareUrl = new URL(Astro.url.pathname, Astro.site).href;
                         <dt class="font-serif italic">Stack</dt>
                         <dd class="-mt-5 sm:mt-0">
                             <ul class="flex flex-wrap gap-1.5">
-                                {tags.map((tag) => (
+                                {visibleTags.map((tag) => (
                                     <li>
                                         <a
                                             class="border-main hover:bg-accent-soft block rounded-full border border-dashed px-2.5 py-0.5 text-xs leading-normal transition-colors"
@@ -111,6 +113,25 @@ const shareUrl = new URL(Astro.url.pathname, Astro.site).href;
                                     </li>
                                 ))}
                             </ul>
+                            {hiddenTags.length > 0 && (
+                                <details class="group/stack mt-1.5">
+                                    <summary class="border-main inline-block cursor-pointer list-none rounded-full border px-2.5 py-0.5 text-xs leading-normal group-open/stack:hidden [&::-webkit-details-marker]:hidden">
+                                        +{hiddenTags.length} more
+                                    </summary>
+                                    <ul class="flex flex-wrap gap-1.5">
+                                        {hiddenTags.map((tag) => (
+                                            <li>
+                                                <a
+                                                    class="border-main hover:bg-accent-soft block rounded-full border border-dashed px-2.5 py-0.5 text-xs leading-normal transition-colors"
+                                                    href={`/tags/${slugify(tag)}`}
+                                                >
+                                                    {tag}
+                                                </a>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </details>
+                            )}
                         </dd>
                     </>
                 )
