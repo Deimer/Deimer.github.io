@@ -4,6 +4,7 @@ import CustomImage from '../../components/CustomImage.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
 import ProjectPreview from '../../components/ProjectPreview.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { slugify } from '../../utils/common-utils';
 import { sortItemsByDateDesc } from '../../utils/data-utils';
 
 export async function getStaticPaths() {
@@ -54,7 +55,14 @@ const subtitle = colonIndex > 0 ? title.slice(colonIndex + 1).trim() : '';
                 stack.length > 0 && (
                     <ul class="mt-6 flex flex-wrap gap-1.5">
                         {stack.map((item) => (
-                            <li class="border-main rounded-full border border-dashed px-2.5 py-0.5 text-xs leading-normal">{item}</li>
+                            <li>
+                                <a
+                                    class="border-main hover:bg-accent-soft block rounded-full border border-dashed px-2.5 py-0.5 text-xs leading-normal transition-colors"
+                                    href={`/tags/${slugify(item)}`}
+                                >
+                                    {item}
+                                </a>
+                            </li>
                         ))}
                     </ul>
                 )

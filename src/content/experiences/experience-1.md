@@ -57,6 +57,8 @@ tags:
   - App Startup Optimization
   - Android Vitals
   - Detekt & ktlint
+  - Conversational AI Agents
+  - Agent-driven Dynamic UI
 seo:
   title: Senior Android Developer - Arkano / Yape | Deymer Villa
   description: Detailed breakdown of Deymer Villa's engineering role at Arkano Software, building scalable, high-concurrency fintech solutions for Yape (BCP) in Peru.

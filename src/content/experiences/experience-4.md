@@ -22,6 +22,8 @@ tags:
   - CI/CD
   - R8
   - MockK
+  - Dart
+  - Realtime Database
 seo:
   title: Senior Android Developer - CTI Consulting | Deymer Villa
   description: Technical overview of Deymer Villa's engineering role at CTI Consulting, architecting Android and Flutter solutions for enterprise clients.

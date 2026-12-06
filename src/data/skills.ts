@@ -244,7 +244,7 @@ export const technicalSections: SkillSection[] = [
         groups: [
             {
                 title: 'Languages',
-                items: [{ name: 'Kotlin (K2)', match: ['Kotlin'] }, 'Java', 'Dart', 'JavaScript', 'PHP', 'C#', 'Visual Basic', 'XML']
+                items: [{ name: 'Kotlin (K2)', match: ['Kotlin'] }, 'Java', 'Dart', 'JavaScript', 'PHP', 'C#', 'Visual Basic', { name: 'XML', match: ['XML Layouts'] }]
             },
             {
                 title: 'Cross-Platform & Web',

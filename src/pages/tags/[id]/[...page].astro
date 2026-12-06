@@ -1,43 +1,64 @@
 ---
 import type { GetStaticPathsOptions, Page } from 'astro';
-import { type CollectionEntry, getCollection } from 'astro:content';
+import { getCollection } from 'astro:content';
 import ExperiencePreview from '../../../components/ExperiencePreview.astro';
 import Pagination from '../../../components/Pagination.astro';
+import ProjectPreview from '../../../components/ProjectPreview.astro';
 import Subscribe from '../../../components/Subscribe.astro';
 import siteConfig from '../../../data/site-config';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { getAllTags, getExperiencesByTag, sortItemsByDateDesc } from '../../../utils/data-utils';
+import { getAllEntryTags, getEntriesByTag, getTaggedEntries, type TaggedEntry } from '../../../utils/data-utils';
 
 export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
-    const experiences = (await getCollection('experiences')).sort(sortItemsByDateDesc);
-    const tags = getAllTags(experiences);
-
-    return tags.flatMap((tag) => {
-        const filteredExperiences = getExperiencesByTag(experiences, tag.id);
-        return paginate(filteredExperiences, {
+    const entries = getTaggedEntries(await getCollection('experiences'), await getCollection('projects'));
+    return getAllEntryTags(entries).flatMap((tag) =>
+        paginate(getEntriesByTag(entries, tag.id), {
             params: { id: tag.id },
-            pageSize: siteConfig.experiencesPerPage || 4
-        });
-    });
+            props: { tagName: tag.name },
+            pageSize: (siteConfig.experiencesPerPage || 4) * 2
+        })
+    );
 }
 
-type Props = { page: Page<CollectionEntry<'experiences'>> };
+type Props = { page: Page<TaggedEntry>; tagName: string };
 
-const { page } = Astro.props;
-const experiences = page.data;
-const params = Astro.params;
-const allExperiences = await getCollection('experiences');
-const allTags = getAllTags(allExperiences);
-const currentTag = allTags.find((tag) => {
-    return tag.id === params.id;
-});
+const { page, tagName } = Astro.props;
+const experienceItems = page.data.filter((item) => item.kind === 'experience');
+const projectItems = page.data.filter((item) => item.kind === 'project');
+const total = page.total;
 ---
 
-<BaseLayout title={`Entries Tagged ${currentTag?.name}`} description={`Explore work experience entries tagged under ${currentTag?.name}`} showHeader={false}>
-    <h1 class="mb-12 font-serif text-2xl leading-tight italic sm:mb-16 sm:text-4xl">Entries Tagged "{currentTag?.name}"</h1>
-    <div class="border-accent ml-[5px] border-l">
-        {experiences.map((experience) => <ExperiencePreview experience={experience} class="pb-10 last:pb-0 sm:pb-12" timeline />)}
-    </div>
+<BaseLayout title={`Entries Tagged ${tagName}`} description={`Work experiences and projects where Deymer Villa used ${tagName}.`} showHeader={false}>
+    <a class="mb-8 inline-block font-serif text-sm italic hover:underline hover:decoration-dashed hover:underline-offset-4" href="/skills">Back to skills</a>
+    <h1 class="font-serif text-3xl leading-tight font-medium sm:text-5xl">{tagName}</h1>
+    <p class="mt-3 mb-12 text-sm sm:mb-16">
+        {total} {total === 1 ? 'entry' : 'entries'} across my work experience and projects.
+    </p>
+    {
+        experienceItems.length > 0 && (
+            <section class="mb-16 sm:mb-20">
+                <h2 class="mb-10 font-serif text-xl italic sm:mb-12 sm:text-2xl">Work Experience</h2>
+                <div class="border-accent ml-[5px] border-l">
+                    {experienceItems.map(
+                        (item) =>
+                            item.kind === 'experience' && (
+                                <ExperiencePreview experience={item.entry} class="pb-10 last:pb-0 sm:pb-12" headingLevel="h3" timeline />
+                            )
+                    )}
+                </div>
+            </section>
+        )
+    }
+    {
+        projectItems.length > 0 && (
+            <section class="mb-16 sm:mb-20">
+                <h2 class="mb-10 font-serif text-xl italic sm:mb-12 sm:text-2xl">Projects</h2>
+                {projectItems.map(
+                    (item) => item.kind === 'project' && <ProjectPreview project={item.entry} class="mb-10 sm:mb-12" headingLevel="h3" />
+                )}
+            </section>
+        )
+    }
     <Pagination page={page} class="my-16 sm:my-24" />
     <Subscribe class="my-16 sm:my-24" />
 </BaseLayout>

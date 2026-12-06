@@ -37,3 +37,35 @@ export function getExperiencesByTag(experiences: CollectionEntry<'experiences'>[
     );
     return filteredExperiences;
 }
+
+export type TaggedEntry =
+    | { kind: 'experience'; id: string; entry: CollectionEntry<'experiences'> }
+    | { kind: 'project'; id: string; entry: CollectionEntry<'projects'> };
+
+const entryTags = (item: TaggedEntry) => (item.kind === 'experience' ? item.entry.data.tags : item.entry.data.stack) || [];
+
+export function getTaggedEntries(experiences: CollectionEntry<'experiences'>[], projects: CollectionEntry<'projects'>[]): TaggedEntry[] {
+    return [
+        ...[...experiences].sort(sortItemsByDateDesc).map((entry) => ({ kind: 'experience' as const, id: `experience-${entry.id}`, entry })),
+        ...[...projects].sort(sortItemsByDateDesc).map((entry) => ({ kind: 'project' as const, id: `project-${entry.id}`, entry }))
+    ];
+}
+
+export function getAllEntryTags(entries: TaggedEntry[]) {
+    const seen = new Set<string>();
+    return entries
+        .flatMap(entryTags)
+        .filter(Boolean)
+        .map((tag) => ({ name: tag, id: slugify(tag) }))
+        .filter((tag) => {
+            if (seen.has(tag.id)) {
+                return false;
+            }
+            seen.add(tag.id);
+            return true;
+        });
+}
+
+export function getEntriesByTag(entries: TaggedEntry[], tagId: string) {
+    return entries.filter((item) => entryTags(item).map((tag) => slugify(tag)).includes(tagId));
+}

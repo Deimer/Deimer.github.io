@@ -19,6 +19,7 @@ stack:
   - Retrofit
   - Coil
   - Robolectric
+  - Navigation 3
 ---
 
 

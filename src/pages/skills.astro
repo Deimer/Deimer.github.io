@@ -54,7 +54,11 @@ experiences.forEach((experience) => {
 });
 
 projects.forEach((project) => {
-    project.data.stack.forEach((tag) => usageFor(tag).projects.add(project.id));
+    project.data.stack.forEach((tag) => {
+        const usage = usageFor(tag);
+        usage.projects.add(project.id);
+        usage.label = usage.label ?? tag;
+    });
 });
 
 const totalMonths = (periods: [number, number][]) => {
@@ -89,7 +93,9 @@ const resolve = (item: SkillItem): ResolvedSkill => {
     const roles = new Set(usages.flatMap((usage) => [...usage.roles]));
     const projectIds = new Set(usages.flatMap((usage) => [...usage.projects]));
     const months = totalMonths(periods);
-    const linked = usages.filter((usage) => usage.roles.size > 0).sort((a, b) => b.roles.size - a.roles.size)[0];
+    const linked = usages
+        .filter((usage) => usage.label !== undefined)
+        .sort((a, b) => b.roles.size + b.projects.size - (a.roles.size + a.projects.size))[0];
     return {
         name,
         months,
