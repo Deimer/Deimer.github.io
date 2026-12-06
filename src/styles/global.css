@@ -7,23 +7,23 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-    --surface: #f8f9fb;
-    --surface-dim: #d9dbdf;
+    --surface: #f6fbf3;
+    --surface-dim: #f6fbf3;
     --surface-container-lowest: #ffffff;
-    --surface-container-low: #f2f3f6;
-    --surface-container: #eceef1;
-    --surface-container-high: #e6e8ec;
-    --surface-container-highest: #e0e2e6;
-    --on-surface: #191c20;
-    --on-surface-variant: #44474e;
-    --outline: #74777f;
-    --outline-variant: #c4c6cf;
-    --primary: #191c20;
+    --surface-container-low: #f0f5ed;
+    --surface-container: #ebefe8;
+    --surface-container-high: #e5eae2;
+    --surface-container-highest: #dfe4dc;
+    --on-surface: #181d18;
+    --on-surface-variant: #414942;
+    --outline: #717971;
+    --outline-variant: #c1c9bf;
+    --primary: #2e6a44;
     --on-primary: #ffffff;
-    --secondary-container: #dfe2eb;
-    --on-secondary-container: #191c20;
-    --inverse-surface: #2e3135;
-    --inverse-on-surface: #eff0f4;
+    --secondary-container: #d2e8d4;
+    --on-secondary-container: #384b3c;
+    --inverse-surface: #2c322d;
+    --inverse-on-surface: #edf2eb;
 
     --text-main: var(--on-surface);
     --bg-main: var(--surface);
@@ -33,23 +33,23 @@
     --accent-soft: var(--secondary-container);
 }
 html.dark {
-    --surface: #111316;
-    --surface-dim: #111316;
-    --surface-container-lowest: #0c0e11;
-    --surface-container-low: #191c1f;
-    --surface-container: #1d2023;
-    --surface-container-high: #282a2e;
-    --surface-container-highest: #323539;
-    --on-surface: #e2e2e6;
-    --on-surface-variant: #c4c6cf;
-    --outline: #8e9099;
-    --outline-variant: #44474e;
-    --primary: #e2e2e6;
-    --on-primary: #191c20;
-    --secondary-container: #3b3f46;
-    --on-secondary-container: #e2e2e6;
-    --inverse-surface: #e2e2e6;
-    --inverse-on-surface: #2e3135;
+    --surface: #18120b;
+    --surface-dim: #18120b;
+    --surface-container-lowest: #130d07;
+    --surface-container-low: #211b13;
+    --surface-container: #251f17;
+    --surface-container-high: #302921;
+    --surface-container-highest: #3b342b;
+    --on-surface: #ede0d4;
+    --on-surface-variant: #d3c4b4;
+    --outline: #9c8f80;
+    --outline-variant: #4f4539;
+    --primary: #f6bc6f;
+    --on-primary: #462b00;
+    --secondary-container: #57432b;
+    --on-secondary-container: #fbdebc;
+    --inverse-surface: #ede0d4;
+    --inverse-on-surface: #362f27;
 }
 
 @theme inline {
@@ -176,7 +176,7 @@ body {
 }
 
 html.dark main img {
-    filter: brightness(0.86) contrast(1.04);
+    filter: sepia(0.22) brightness(0.84) contrast(1.04);
 }
 
 @media (prefers-reduced-motion: reduce) {
