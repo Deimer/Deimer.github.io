@@ -1,66 +1,9 @@
 ---
-import type { GetStaticPathsOptions, Page } from 'astro';
-import { getCollection } from 'astro:content';
-import ExperiencePreview from '../../../components/ExperiencePreview.astro';
-import PageHeader from '../../../components/PageHeader.astro';
-import Pagination from '../../../components/Pagination.astro';
-import ProjectPreview from '../../../components/ProjectPreview.astro';
-import Subscribe from '../../../components/Subscribe.astro';
-import siteConfig from '../../../data/site-config';
-import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { getAllEntryTags, getEntriesByTag, getTaggedEntries, type TaggedEntry } from '../../../utils/data-utils';
-
-export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
-    const entries = getTaggedEntries(await getCollection('experiences'), await getCollection('projects'));
-    return getAllEntryTags(entries).flatMap((tag) =>
-        paginate(getEntriesByTag(entries, tag.id), {
-            params: { id: tag.id },
-            props: { tagName: tag.name },
-            pageSize: (siteConfig.experiencesPerPage || 4) * 2
-        })
-    );
-}
-
-type Props = { page: Page<TaggedEntry>; tagName: string };
-
-const { page, tagName } = Astro.props;
-const experienceItems = page.data.filter((item) => item.kind === 'experience');
-const projectItems = page.data.filter((item) => item.kind === 'project');
-const total = page.total;
+import View from '../../../views/TagDetail.astro';
+import { tagPaths } from '../../../i18n/paths';
+import type { GetStaticPathsOptions } from 'astro';
+export const getStaticPaths = ({ paginate }: GetStaticPathsOptions) => tagPaths(paginate, 'en');
+const props = Astro.props as any;
 ---
 
-<BaseLayout title={`Entries Tagged ${tagName}`} description={`Work experiences and projects where Deymer Villa used ${tagName}.`} showHeader={false}>
-    <PageHeader
-        title={tagName}
-        description={`${total} ${total === 1 ? 'entry' : 'entries'} across my work experience and projects.`}
-        backHref="/skills"
-        backLabel="Skills"
-    />
-    {
-        experienceItems.length > 0 && (
-            <section class="mb-16 sm:mb-20">
-                <h2 class="font-headline mb-6 text-3xl leading-tight">Work experience</h2>
-                <div class="border-outline-variant ml-[6px] border-l-2 flex flex-col gap-4">
-                    {experienceItems.map(
-                        (item) =>
-                            item.kind === 'experience' && (
-                                <ExperiencePreview experience={item.entry} headingLevel="h3" timeline />
-                            )
-                    )}
-                </div>
-            </section>
-        )
-    }
-    {
-        projectItems.length > 0 && (
-            <section class="mb-16 sm:mb-20">
-                <h2 class="font-headline mb-6 text-3xl leading-tight">Projects</h2>
-                <div class="grid gap-4 sm:grid-cols-2">
-                    {projectItems.map((item) => item.kind === 'project' && <ProjectPreview project={item.entry} headingLevel="h3" />)}
-                </div>
-            </section>
-        )
-    }
-    <Pagination page={page} class="my-16 sm:my-24" />
-    <Subscribe class="my-16 sm:my-24" />
-</BaseLayout>
+<View {...props} />

@@ -57,4 +57,39 @@ const projects = defineCollection({
         })
 });
 
-export const collections = { experiences, pages, projects };
+const translatedSeo = z
+    .object({
+        title: z.string().min(5).max(120).optional(),
+        description: z.string().min(15).max(160).optional()
+    })
+    .optional();
+
+const experiencesEs = defineCollection({
+    loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/es/experiences' }),
+    schema: z.object({
+        title: z.string(),
+        excerpt: z.string().optional(),
+        period: z.string().optional(),
+        seo: translatedSeo
+    })
+});
+
+const projectsEs = defineCollection({
+    loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/es/projects' }),
+    schema: z.object({
+        title: z.string(),
+        description: z.string().optional(),
+        seo: translatedSeo
+    })
+});
+
+const pagesEs = defineCollection({
+    loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/es/pages' }),
+    schema: ({ image }) =>
+        z.object({
+            title: z.string(),
+            seo: seoSchema(image).optional()
+        })
+});
+
+export const collections = { experiences, pages, projects, experiencesEs, projectsEs, pagesEs };

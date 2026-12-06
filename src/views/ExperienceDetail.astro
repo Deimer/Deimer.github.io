@@ -1,0 +1,148 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import CustomImage from '../components/CustomImage.astro';
+import AppScreens from '../components/AppScreens.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ExperiencePreview from '../components/ExperiencePreview.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import Subscribe from '../components/Subscribe.astro';
+import { slugify, splitRoleCompany } from '../utils/common-utils';
+import { getLang, localizePath, useTranslations } from '../i18n';
+import type { LocalizedExperience } from '../i18n/content';
+
+const lang = getLang(Astro.url);
+const t = useTranslations(lang);
+
+
+type Props = {
+    experience: LocalizedExperience;
+    prevExperience: LocalizedExperience | null;
+    nextExperience: LocalizedExperience | null;
+};
+
+const { experience, prevExperience, nextExperience } = Astro.props;
+const { title, publishDate, excerpt, tags = [], cover, seo } = experience.data;
+const { Content } = await render(experience.bodyEntry);
+
+const { role, company } = splitRoleCompany(title);
+const isCurrent = /present/i.test(publishDate);
+const screenFiles = import.meta.glob('../assets/app-screens/*.html');
+const hasScreens = `../assets/app-screens/${experience.id}.html` in screenFiles;
+const visibleTags = tags.slice(0, 12);
+const hiddenTags = tags.slice(12);
+
+const shareUrl = new URL(Astro.url.pathname, Astro.site).href;
+---
+
+<BaseLayout
+    title={seo?.title ?? title}
+    description={seo?.description ?? excerpt}
+    image={seo?.image ?? cover}
+    pageType={seo?.pageType ?? 'article'}
+    showHeader={false}
+>
+    <article class="mb-16 sm:mb-24">
+        <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-10">
+            <PageHeader class="mb-0 sm:mb-0" title={company || role} description={company ? role : undefined} backHref={localizePath('/experiences', lang)} backLabel={t('experiences.all')}>
+                <div class="text-on-surface-variant mt-4 flex flex-wrap items-center gap-2 text-sm">
+                    <FormattedDate date={experience.period} />
+                    {isCurrent && <span class="bg-secondary-container text-on-secondary-container rounded-[8px] px-2 py-0.5 text-xs font-medium">{t('experiences.current')}</span>}
+                </div>
+                {excerpt && <p class="mt-5 text-base leading-relaxed">{excerpt}</p>}
+            </PageHeader>
+            {
+                hasScreens ? (
+                    <AppScreens class="mx-auto w-full max-w-[600px]" screenId={experience.id} />
+                ) : (
+                    cover && (
+                        <figure class="rounded-m3-xl overflow-hidden">
+                            <CustomImage class="w-full" src={cover.src} alt={cover.alt ?? company} widths={[480, 768, 1024]} sizes="540px" loading="eager" />
+                        </figure>
+                    )
+                )
+            }
+        </div>
+        {
+            tags.length > 0 && (
+                <section class="bg-surface-container rounded-m3-xl mt-8 p-5 sm:mt-10 sm:p-6" aria-label={t('stack.title')}>
+                    <h2 class="text-on-surface-variant mb-3 text-sm font-medium">
+                        {t('stack.title')} <span class="font-normal">({tags.length})</span>
+                    </h2>
+                    <ul class="flex flex-wrap gap-2">
+                        {visibleTags.map((tag) => (
+                            <li>
+                                <a
+                                    class="bg-surface border-outline-variant hover:bg-secondary-container block rounded-[8px] border px-3 py-1.5 text-sm font-medium transition-colors"
+                                    href={localizePath(`/tags/${slugify(tag)}`, lang)}
+                                >
+                                    {tag}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                    {hiddenTags.length > 0 && (
+                        <details class="group/stack">
+                            <summary class="bg-secondary-container text-on-secondary-container mt-3 inline-flex h-9 cursor-pointer list-none items-center rounded-full px-4 text-sm font-medium group-open/stack:hidden [&::-webkit-details-marker]:hidden">
+                                {t('stack.showMore', { n: hiddenTags.length })}
+                            </summary>
+                            <ul class="mt-2 flex flex-wrap gap-2">
+                                {hiddenTags.map((tag) => (
+                                    <li>
+                                        <a
+                                            class="bg-surface border-outline-variant hover:bg-secondary-container block rounded-[8px] border px-3 py-1.5 text-sm font-medium transition-colors"
+                                            href={localizePath(`/tags/${slugify(tag)}`, lang)}
+                                        >
+                                            {tag}
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </details>
+                    )}
+                </section>
+            )
+        }
+        <div class="prose sm:prose-lg mx-auto mt-12 max-w-3xl sm:mt-16">
+            <Content />
+        </div>
+        <div class="mx-auto mt-10 flex max-w-3xl justify-end">
+            <Button class="copy-url-button" variant="tonal" aria-label={t('experiences.copyLink')} data-url={shareUrl}>{t('experiences.share')}</Button>
+        </div>
+    </article>
+    {
+        (prevExperience || nextExperience) && (
+            <section class="my-16 sm:my-24">
+                <h2 class="font-headline mb-8 text-3xl leading-tight">{t('experiences.keepReading')}</h2>
+                <div class="flex flex-col gap-4">
+                    {nextExperience && <ExperiencePreview experience={nextExperience} headingLevel="h3" />}
+                    {prevExperience && <ExperiencePreview experience={prevExperience} headingLevel="h3" />}
+                </div>
+            </section>
+        )
+    }
+    <Subscribe class="my-16 sm:my-24" />
+</BaseLayout>
+
+<script>
+    document.addEventListener('astro:page-load', () => {
+        const copyUrlButton = document.querySelector('.copy-url-button') as HTMLButtonElement;
+        copyUrlButton?.addEventListener('click', async () => {
+            await copyUrl(copyUrlButton);
+        });
+
+        async function copyUrl(button: HTMLButtonElement) {
+            let url = button.getAttribute('data-url') || '';
+            let label = button.innerText;
+
+            await navigator.clipboard.writeText(url);
+
+            button.innerText = 'Copied';
+
+            setTimeout(() => {
+                button.innerText = label;
+            }, 2500);
+        }
+    });
+</script>

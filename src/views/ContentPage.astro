@@ -1,0 +1,22 @@
+---
+import { render } from 'astro:content';
+import type { LocalizedPage } from '../i18n/content';
+import PageHeader from '../components/PageHeader.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+
+type Props = { page: LocalizedPage };
+
+const { page } = Astro.props;
+const { title, seo } = page.data;
+const { Content } = await render(page.bodyEntry);
+---
+
+<BaseLayout title={seo?.title ?? title} description={seo?.description} image={seo?.image} pageType={seo?.pageType} showHeader={false}>
+    <article class="mx-auto mb-16 max-w-3xl sm:mb-24">
+        <PageHeader title={title} />
+        <div class="prose sm:prose-lg max-w-none">
+            <Content />
+        </div>
+    </article>
+</BaseLayout>

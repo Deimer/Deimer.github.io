@@ -1,0 +1,41 @@
+---
+import Subscribe from '../components/Subscribe.astro';
+import PageHeader from '../components/PageHeader.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getAllEntryTags, getEntriesByTag, getTaggedEntries } from '../utils/data-utils';
+import { getLang, localizePath, useTranslations } from '../i18n';
+import { getLocalizedExperiences, getLocalizedProjects } from '../i18n/content';
+
+const lang = getLang(Astro.url);
+const t = useTranslations(lang);
+
+const entries = getTaggedEntries(await getLocalizedExperiences(lang), await getLocalizedProjects(lang));
+const tags = getAllEntryTags(entries).sort((tagA, tagB) => getEntriesByTag(entries, tagB.id).length - getEntriesByTag(entries, tagA.id).length);
+---
+
+<BaseLayout
+    title={t('tags.title')}
+    description={t('tags.description')}
+    showHeader={false}
+>
+    <PageHeader title={t('tags.title')} description={t('tags.description')} backHref={localizePath('/skills', lang)} backLabel={t('tags.back')} />
+    <ul class="flex flex-wrap gap-2">
+        {
+            tags.map((tag) => {
+                const count = getEntriesByTag(entries, tag.id).length;
+                return (
+                    <li>
+                        <a
+                            class="border-outline-variant hover:bg-on-surface/8 inline-flex h-9 items-center gap-2 rounded-[8px] border px-3 text-sm font-medium"
+                            href={localizePath(`/tags/${tag.id}`, lang)}
+                        >
+                            {tag.name}
+                            <span class="text-on-surface-variant text-xs font-normal">{count}</span>
+                        </a>
+                    </li>
+                );
+            })
+        }
+    </ul>
+    <Subscribe class="my-16 sm:my-24" />
+</BaseLayout>

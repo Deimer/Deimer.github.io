@@ -55,3 +55,53 @@ export const complementary: EducationItem[] = [
         details: ['Information and communication technologies.']
     }
 ];
+
+export const degreesEs: EducationItem[] = [
+    {
+        title: 'Ingeniería de Sistemas',
+        institution: 'Universidad de la Costa CUC',
+        location: 'Barranquilla, Colombia',
+        period: '2008 – 2013',
+        details: [
+            'Énfasis en desarrollo de software.',
+            'Tesis: "Aplicación móvil como sistema de alerta temprana", sustentada en diciembre de 2014 con calificación de 4.5 / 5.0 (Meritoria).'
+        ]
+    },
+    {
+        title: 'Bachiller Técnico en Informática',
+        institution: 'Institución Bachillerato Oficial de Soledad',
+        location: 'Soledad, Atlántico, Colombia',
+        period: '2002 – 2007'
+    }
+];
+
+export const complementaryEs: EducationItem[] = [
+    {
+        title: 'El Reto de las Tecnologías Móviles',
+        institution: 'Universidad del Norte',
+        location: 'Barranquilla',
+        period: 'Nov 2016 · 8 horas',
+        details: ['El estado actual del desarrollo de apps y hacia dónde se dirige.']
+    },
+    {
+        title: 'Taller de Tecnologías Móviles',
+        institution: 'Apps.co y Universidad del Norte',
+        location: 'Barranquilla',
+        period: 'Nov 2015 · 24 horas',
+        details: ['Sesiones prácticas con expertos en desarrollo Android nativo.']
+    },
+    {
+        title: 'Congreso de Ingeniería en Latinoamérica',
+        institution: 'Apps.co y Universidad del Norte',
+        location: 'Barranquilla',
+        period: 'Nov 2013 · 16 horas',
+        details: ['Ingeniería para la internacionalización y el desarrollo sostenible en Latinoamérica y el Caribe.']
+    },
+    {
+        title: 'Congreso de Tecnología',
+        institution: 'Universidad de la Costa CUC',
+        location: 'Barranquilla',
+        period: 'Nov 2012 · 16 horas',
+        details: ['Tecnologías de la información y las comunicaciones.']
+    }
+];

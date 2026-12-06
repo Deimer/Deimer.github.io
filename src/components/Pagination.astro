@@ -3,7 +3,10 @@ import ArrowLeft from '../assets/icons/arrow-left.svg';
 import ArrowRight from '../assets/icons/arrow-right.svg';
 import IconButton from './IconButton.astro';
 
+import { getLang, useTranslations } from '../i18n';
+
 const { page, class: className } = Astro.props;
+const t = useTranslations(getLang(Astro.url));
 ---
 
 <nav aria-label="Pagination" class:list={['relative px-12 py-2 text-center', className]}>
@@ -12,19 +15,19 @@ const { page, class: className } = Astro.props;
             <IconButton
                 class="absolute top-1/2 left-0 -translate-y-1/2"
                 href={page.url.prev}
-                aria-label={`Go to page ${page.currentPage - 1} of ${page.lastPage}`}
+                aria-label={t('pagination.goto', { n: page.currentPage - 1, total: page.lastPage })}
             >
                 <ArrowLeft class="h-5 w-5 fill-current" />
             </IconButton>
         )
     }
-    <span class="text-sm" aria-current="page">Page {page.currentPage} of {page.lastPage}</span>
+    <span class="text-sm" aria-current="page">{t('pagination.page', { n: page.currentPage, total: page.lastPage })}</span>
     {
         page.url.next && (
             <IconButton
                 class="absolute top-1/2 right-0 -translate-y-1/2"
                 href={page.url.next}
-                aria-label={`Go to page ${page.currentPage + 1} of ${page.lastPage}`}
+                aria-label={t('pagination.goto', { n: page.currentPage + 1, total: page.lastPage })}
             >
                 <ArrowRight class="h-5 w-5 fill-current" />
             </IconButton>

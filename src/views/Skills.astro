@@ -1,0 +1,274 @@
+---
+import { getCollection } from 'astro:content';
+import PageHeader from '../components/PageHeader.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { softSkills, technicalSections, type SkillItem } from '../data/skills';
+import { slugify } from '../utils/common-utils';
+import { getLang, localizePath, useTranslations } from '../i18n';
+
+const lang = getLang(Astro.url);
+const t = useTranslations(lang);
+const es = lang === 'es';
+
+const experiences = await getCollection('experiences');
+const projects = await getCollection('projects');
+
+const normalize = (value: string) => value.trim().toLowerCase();
+
+const monthIndex: Record<string, number> = {
+    jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11
+};
+const now = new Date();
+const currentMonth = now.getFullYear() * 12 + now.getMonth();
+
+const toMonth = (value: string): number | undefined => {
+    const match = value.trim().match(/^([A-Za-z]{3})[a-z]*\s+(\d{4})$/);
+    if (match === null) {
+        return undefined;
+    }
+    const month = monthIndex[match[1].toLowerCase()];
+    return month === undefined ? undefined : Number(match[2]) * 12 + month;
+};
+
+const parsePeriod = (period: string): [number, number] | undefined => {
+    const [startText, endText = ''] = period.replace(/\(.*\)/, '').split(' - ');
+    const start = toMonth(startText);
+    const end = /present/i.test(endText) ? currentMonth : toMonth(endText);
+    return start === undefined || end === undefined ? undefined : [start, end];
+};
+
+type Usage = { periods: [number, number][]; roles: Set<string>; projects: Set<string>; label?: string };
+const usageByTag = new Map<string, Usage>();
+
+const usageFor = (tag: string) => {
+    const key = normalize(tag);
+    const usage = usageByTag.get(key) ?? { periods: [], roles: new Set<string>(), projects: new Set<string>() };
+    usageByTag.set(key, usage);
+    return usage;
+};
+
+experiences.forEach((experience) => {
+    const period = parsePeriod(experience.data.publishDate);
+    experience.data.tags.forEach((tag) => {
+        const usage = usageFor(tag);
+        usage.roles.add(experience.id);
+        usage.label = usage.label ?? tag;
+        if (period) {
+            usage.periods.push(period);
+        }
+    });
+});
+
+projects.forEach((project) => {
+    project.data.stack.forEach((tag) => {
+        const usage = usageFor(tag);
+        usage.projects.add(project.id);
+        usage.label = usage.label ?? tag;
+    });
+});
+
+const totalMonths = (periods: [number, number][]) => {
+    const sorted = [...periods].sort((a, b) => a[0] - b[0]);
+    let total = 0;
+    let cursor = -Infinity;
+    sorted.forEach(([start, end]) => {
+        const from = Math.max(start, cursor);
+        if (end + 1 > from) {
+            total += end + 1 - from;
+            cursor = end + 1;
+        }
+    });
+    return total;
+};
+
+const formatExperience = (months: number) => {
+    if (months >= 12) {
+        const years = Math.floor(months / 12);
+        return `${years}+ ${years === 1 ? t('unit.yr') : t('unit.yrs')}`;
+    }
+    return months > 0 ? `${months} ${t('unit.mos')}` : '';
+};
+
+type ResolvedSkill = { name: string; months: number; label: string; roles: number; projects: number; href?: string };
+
+const resolve = (item: SkillItem): ResolvedSkill => {
+    const name = typeof item === 'string' ? item : item.name;
+    const matches = typeof item === 'string' ? [item] : item.match;
+    const usages = matches.map((match) => usageByTag.get(normalize(match))).filter((usage) => usage !== undefined);
+    const periods = usages.flatMap((usage) => usage.periods);
+    const roles = new Set(usages.flatMap((usage) => [...usage.roles]));
+    const projectIds = new Set(usages.flatMap((usage) => [...usage.projects]));
+    const months = totalMonths(periods);
+    const linked = usages
+        .filter((usage) => usage.label !== undefined)
+        .sort((a, b) => b.roles.size + b.projects.size - (a.roles.size + a.projects.size))[0];
+    return {
+        name,
+        months,
+        label: formatExperience(months) || (projectIds.size > 0 ? t('skills.projects') : ''),
+        roles: roles.size,
+        projects: projectIds.size,
+        href: linked?.label ? localizePath(`/tags/${slugify(linked.label)}`, lang) : undefined
+    };
+};
+
+const sections = technicalSections.map((section) => ({
+    ...section,
+    groups: section.groups.map((group) => ({ ...group, items: group.items.map(resolve) }))
+}));
+
+const nonCoreGroups = new Set(['Modularization & Build', 'Performance & Quality', 'Methodologies', 'CI/CD & Delivery']);
+
+const everydayStack = Array.from(
+    new Map(
+        sections
+            .flatMap((section) => section.groups.filter((group) => nonCoreGroups.has(group.title) === false).flatMap((group) => group.items))
+            .filter((skill) => skill.months > 0)
+            .map((skill) => [skill.name, skill])
+    ).values()
+)
+    .sort((a, b) => b.months - a.months || b.roles - a.roles)
+    .slice(0, 12);
+
+const careerStart = Math.min(
+    ...experiences.map((experience) => parsePeriod(experience.data.publishDate)?.[0] ?? currentMonth)
+);
+const careerYears = Math.floor((currentMonth - careerStart) / 12);
+const careerStartYear = Math.floor(careerStart / 12);
+
+const isSeasoned = (skill: ResolvedSkill) => skill.months >= 36;
+
+const usageTitle = (skill: ResolvedSkill) => {
+    const parts = [];
+    if (skill.roles > 0) {
+        parts.push(`${skill.roles} ${skill.roles === 1 ? t('unit.role') : t('unit.roles')}`);
+    }
+    if (skill.projects > 0) {
+        parts.push(`${skill.projects} ${skill.projects === 1 ? t('unit.project') : t('unit.projects')}`);
+    }
+    return parts.join(', ');
+};
+---
+
+<BaseLayout
+    title={t('skills.title')}
+    description={t('skills.seo')}
+    showHeader={false}
+>
+    <PageHeader
+        title={t('skills.title')}
+        description={t('skills.intro', { years: careerYears, since: careerStartYear, roles: experiences.length })}
+    />
+
+    <section class="mb-14 sm:mb-20" aria-labelledby="core-stack">
+        <h2 id="core-stack" class="font-headline mb-5 text-2xl leading-tight">{t('skills.core')}</h2>
+        <ol class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+            {
+                everydayStack.map((skill) => (
+                    <li>
+                        <a
+                            class="group bg-surface-container hover:bg-surface-high rounded-m3-lg flex h-full flex-col justify-between gap-4 p-4 transition-colors"
+                            href={skill.href}
+                        >
+                            <span class="font-headline text-lg leading-tight">{skill.name}</span>
+                            <span>
+                                <span class="font-display block text-3xl leading-none">{skill.label}</span>
+                                <span class="text-on-surface-variant mt-1 block text-xs">{usageTitle(skill)}</span>
+                            </span>
+                        </a>
+                    </li>
+                ))
+            }
+        </ol>
+    </section>
+
+    <nav class="bg-surface-low rounded-m3-xl mb-14 p-4 sm:mb-20 sm:p-5" aria-label={t('skills.areas')}>
+        <ul class="flex flex-wrap gap-2">
+            {
+                sections.map((section) => (
+                    <li>
+                        <a
+                            class="border-outline-variant hover:bg-on-surface/8 inline-flex h-8 items-center rounded-[8px] border px-3 text-sm font-medium"
+                            href={`#${section.id}`}
+                        >
+                            {es ? (section.titleEs ?? section.title) : section.title}
+                        </a>
+                    </li>
+                ))
+            }
+            <li>
+                <a class="border-outline-variant hover:bg-on-surface/8 inline-flex h-8 items-center rounded-[8px] border px-3 text-sm font-medium" href="#soft-skills">
+                    {t('skills.soft')}
+                </a>
+            </li>
+        </ul>
+        <div class="text-on-surface-variant mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
+            <span class="flex items-center gap-2">
+                <span class="bg-secondary-container inline-flex h-5 items-center gap-1 rounded-[6px] px-1.5">
+                    <svg class="h-3 w-3 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"></path></svg>
+                </span>
+                {t('skills.legend.seasoned')}
+            </span>
+            <span class="flex items-center gap-2">
+                <span class="border-outline-variant inline-block h-5 w-6 rounded-[6px] border"></span>
+                {t('skills.legend.working')}
+            </span>
+            <span>{t('skills.legend.links')}</span>
+        </div>
+    </nav>
+
+    {
+        sections.map((section) => (
+            <section id={section.id} class="mb-14 scroll-mt-28 sm:mb-20">
+                <h2 class="font-headline text-3xl leading-tight">{es ? (section.titleEs ?? section.title) : section.title}</h2>
+                <p class="text-on-surface-variant mt-2 mb-6 max-w-2xl text-sm leading-relaxed">{es ? (section.descriptionEs ?? section.description) : section.description}</p>
+                <div class="bg-surface-low rounded-m3-xl divide-outline-variant divide-y px-5 sm:px-6">
+                    {section.groups.map((group) => (
+                        <div class="grid grid-cols-1 gap-3 py-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
+                            <h3 class="text-sm font-semibold sm:pt-1.5">{es ? (group.titleEs ?? group.title) : group.title}</h3>
+                            <ul class="flex flex-wrap gap-2">
+                                {group.items.map((skill) => (
+                                    <li>
+                                        <a
+                                            class:list={[
+                                                'inline-flex min-h-8 items-center gap-1.5 rounded-[8px] px-3 py-1 text-left text-sm font-medium transition-colors',
+                                                isSeasoned(skill)
+                                                    ? 'bg-secondary-container text-on-secondary-container hover:brightness-95 dark:hover:brightness-110'
+                                                    : 'border-outline-variant hover:bg-on-surface/8 border'
+                                            ]}
+                                            href={skill.href}
+                                            title={usageTitle(skill) || undefined}
+                                        >
+                                            {isSeasoned(skill) && (
+                                                <svg class="-ml-1 h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                                    <path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z" />
+                                                </svg>
+                                            )}
+                                            {skill.name}
+                                            {skill.label && <span class="text-on-surface-variant text-xs font-normal whitespace-nowrap tabular-nums">{skill.label}</span>}
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))}
+                </div>
+            </section>
+        ))
+    }
+
+    <section id="soft-skills" class="mb-16 scroll-mt-28 sm:mb-24">
+        <h2 class="font-headline text-3xl leading-tight">{t('skills.soft')}</h2>
+        <p class="text-on-surface-variant mt-2 mb-6 max-w-2xl text-sm leading-relaxed">{t('skills.softSub')}</p>
+        <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {
+                softSkills.map((skill) => (
+                    <li class="bg-surface-container rounded-m3-lg p-5">
+                        <h3 class="font-headline text-lg leading-tight">{es ? (skill.nameEs ?? skill.name) : skill.name}</h3>
+                        <p class="text-on-surface-variant mt-2 text-sm leading-relaxed">{es ? (skill.descriptionEs ?? skill.description) : skill.description}</p>
+                    </li>
+                ))
+            }
+        </ul>
+    </section>
+</BaseLayout>

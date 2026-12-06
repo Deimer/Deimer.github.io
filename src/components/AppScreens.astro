@@ -3,7 +3,10 @@ import '../assets/app-screens/screens.css';
 
 type Props = { screenId: string; variant?: 'full' | 'mini'; class?: string };
 
+import { getLang, useTranslations } from '../i18n';
+
 const { screenId, variant = 'full', class: className } = Astro.props;
+const t = useTranslations(getLang(Astro.url));
 
 const fragments = import.meta.glob<string>('../assets/app-screens/*.html', { query: '?raw', import: 'default', eager: true });
 const html = fragments[`../assets/app-screens/${screenId}${variant === 'mini' ? '-mini' : ''}.html`];
@@ -16,6 +19,6 @@ const html = fragments[`../assets/app-screens/${screenId}${variant === 'mini' ? 
                 <div class="pm" set:html={html} />
             </div>
         ) : (
-            <div class:list={['pm', className]} role="img" aria-label="App screens" set:html={html} />
+            <div class:list={['pm', className]} role="img" aria-label={t('screens.label')} set:html={html} />
         ))
 }

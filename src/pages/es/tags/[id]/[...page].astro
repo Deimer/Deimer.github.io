@@ -1,0 +1,9 @@
+---
+import View from '../../../../views/TagDetail.astro';
+import { tagPaths } from '../../../../i18n/paths';
+import type { GetStaticPathsOptions } from 'astro';
+export const getStaticPaths = ({ paginate }: GetStaticPathsOptions) => tagPaths(paginate, 'es');
+const props = Astro.props as any;
+---
+
+<View {...props} />

@@ -1,37 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
-import Subscribe from '../../components/Subscribe.astro';
-import PageHeader from '../../components/PageHeader.astro';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getAllEntryTags, getEntriesByTag, getTaggedEntries } from '../../utils/data-utils';
-
-const entries = getTaggedEntries(await getCollection('experiences'), await getCollection('projects'));
-const tags = getAllEntryTags(entries).sort((tagA, tagB) => getEntriesByTag(entries, tagB.id).length - getEntriesByTag(entries, tagA.id).length);
+import View from '../../views/TagIndex.astro';
 ---
 
-<BaseLayout
-    title="Tags"
-    description="Explore tag directory for easy navigation across work experiences, technologies, and skills."
-    showHeader={false}
->
-    <PageHeader title="All tags" description="Every technology and practice across my experience and projects." backHref="/skills" backLabel="Skills" />
-    <ul class="flex flex-wrap gap-2">
-        {
-            tags.map((tag) => {
-                const count = getEntriesByTag(entries, tag.id).length;
-                return (
-                    <li>
-                        <a
-                            class="border-outline-variant hover:bg-on-surface/8 inline-flex h-9 items-center gap-2 rounded-[8px] border px-3 text-sm font-medium"
-                            href={`/tags/${tag.id}`}
-                        >
-                            {tag.name}
-                            <span class="text-on-surface-variant text-xs font-normal">{count}</span>
-                        </a>
-                    </li>
-                );
-            })
-        }
-    </ul>
-    <Subscribe class="my-16 sm:my-24" />
-</BaseLayout>
+<View />

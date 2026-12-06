@@ -1,13 +1,15 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
 
-type Props = HTMLAttributes<'a'>;
+type Props = HTMLAttributes<'a'> & { matchHref?: string };
 
-const { href, class: className, ...props } = Astro.props;
+const { href, class: className, matchHref: _matchHref, ...props } = Astro.props;
 
-const { pathname } = Astro.url;
-const normalizedPath = pathname.replace(/\/$/, '') || '/';
-const isActive = href === normalizedPath || (href !== '/' && typeof href === 'string' && normalizedPath.startsWith(`${href}/`));
+import { stripLang } from '../i18n';
+
+const normalizedPath = stripLang(Astro.url.pathname).replace(/\/$/, '') || '/';
+const { matchHref = href } = Astro.props as { matchHref?: string };
+const isActive = matchHref === normalizedPath || (matchHref !== '/' && typeof matchHref === 'string' && normalizedPath.startsWith(`${matchHref}/`));
 ---
 
 <a aria-current={isActive ? 'page' : undefined} class:list={[className, { 'bg-secondary-container text-on-secondary-container': isActive }]} href={href} {...props}>

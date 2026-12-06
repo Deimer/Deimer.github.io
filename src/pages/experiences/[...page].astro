@@ -1,33 +1,9 @@
 ---
-import type { GetStaticPathsOptions, Page } from 'astro';
-import { type CollectionEntry, getCollection } from 'astro:content';
-import ExperiencePreview from '../../components/ExperiencePreview.astro';
-import PageHeader from '../../components/PageHeader.astro';
-import Pagination from '../../components/Pagination.astro';
-import Subscribe from '../../components/Subscribe.astro';
-import siteConfig from '../../data/site-config';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import { sortItemsByDateDesc } from '../../utils/data-utils';
-
-export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
-    const experiences = (await getCollection('experiences')).sort(sortItemsByDateDesc);
-    return paginate(experiences, { pageSize: siteConfig.experiencesPerPage || 4 });
-}
-
-type Props = { page: Page<CollectionEntry<'experiences'>> };
-
-const { page } = Astro.props;
-const experiences = page.data;
+import View from '../../views/ExperienceList.astro';
+import { experienceListPaths } from '../../i18n/paths';
+import type { GetStaticPathsOptions } from 'astro';
+export const getStaticPaths = ({ paginate }: GetStaticPathsOptions) => experienceListPaths(paginate, 'en');
+const props = Astro.props as any;
 ---
 
-<BaseLayout title="Work Experiences" description="A summary of my professional journey, key achievements, and enterprise software engineering roles." showHeader={false}>
-    <PageHeader
-        title="Experience"
-        description="Thirteen years across fintech, e-commerce, logistics and enterprise teams, from early native Android to Compose, KMP and on-device AI."
-    />
-    <div class="border-outline-variant ml-[6px] border-l-2 flex flex-col gap-4">
-        {experiences.map((experience) => <ExperiencePreview experience={experience} timeline />)}
-    </div>
-    <Pagination page={page} class="my-16 sm:my-24" />
-    <Subscribe class="my-16 sm:my-24" />
-</BaseLayout>
+<View {...props} />

@@ -1,0 +1,58 @@
+---
+import type { Page } from 'astro';
+import ExperiencePreview from '../components/ExperiencePreview.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Pagination from '../components/Pagination.astro';
+import ProjectPreview from '../components/ProjectPreview.astro';
+import Subscribe from '../components/Subscribe.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { type TaggedEntry } from '../utils/data-utils';
+import { getLang, localizePath, useTranslations } from '../i18n';
+
+const lang = getLang(Astro.url);
+const t = useTranslations(lang);
+
+
+type Props = { page: Page<TaggedEntry>; tagName: string };
+
+const { page, tagName } = Astro.props;
+const experienceItems = page.data.filter((item) => item.kind === 'experience');
+const projectItems = page.data.filter((item) => item.kind === 'project');
+const total = page.total;
+---
+
+<BaseLayout title={t('tags.pageTitle', { tag: tagName })} description={t('tags.seo', { tag: tagName })} showHeader={false}>
+    <PageHeader
+        title={tagName}
+        description={total === 1 ? t('tags.entry') : t('tags.entries', { n: total })}
+        backHref={localizePath('/skills', lang)}
+        backLabel={t('tags.back')}
+    />
+    {
+        experienceItems.length > 0 && (
+            <section class="mb-16 sm:mb-20">
+                <h2 class="font-headline mb-6 text-3xl leading-tight">{t('tags.work')}</h2>
+                <div class="border-outline-variant ml-[6px] border-l-2 flex flex-col gap-4">
+                    {experienceItems.map(
+                        (item) =>
+                            item.kind === 'experience' && (
+                                <ExperiencePreview experience={item.entry} headingLevel="h3" timeline />
+                            )
+                    )}
+                </div>
+            </section>
+        )
+    }
+    {
+        projectItems.length > 0 && (
+            <section class="mb-16 sm:mb-20">
+                <h2 class="font-headline mb-6 text-3xl leading-tight">{t('tags.projects')}</h2>
+                <div class="grid gap-4 sm:grid-cols-2">
+                    {projectItems.map((item) => item.kind === 'project' && <ProjectPreview project={item.entry} headingLevel="h3" />)}
+                </div>
+            </section>
+        )
+    }
+    <Pagination page={page} class="my-16 sm:my-24" />
+    <Subscribe class="my-16 sm:my-24" />
+</BaseLayout>

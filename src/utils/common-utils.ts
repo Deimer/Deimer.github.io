@@ -17,3 +17,17 @@ export function slugify(input?: string) {
 
     return slug;
 }
+
+export function splitRoleCompany(title: string): { role: string; company: string } {
+    const separators = [' at ', ' en '];
+    let index = -1;
+    let length = 0;
+    for (const separator of separators) {
+        const position = title.lastIndexOf(separator);
+        if (position > index) {
+            index = position;
+            length = separator.length;
+        }
+    }
+    return index > 0 ? { role: title.slice(0, index), company: title.slice(index + length) } : { role: title, company: '' };
+}

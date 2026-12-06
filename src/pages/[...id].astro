@@ -1,30 +1,8 @@
 ---
-import { type CollectionEntry, getCollection, render } from 'astro:content';
-import PageHeader from '../components/PageHeader.astro';
-import BaseLayout from '../layouts/BaseLayout.astro';
-
-export async function getStaticPaths() {
-    const pages = await getCollection('pages');
-    return pages.map((page) => {
-        return {
-            params: { id: page.id },
-            props: { page }
-        };
-    });
-}
-
-type Props = { page: CollectionEntry<'pages'> };
-
-const { page } = Astro.props;
-const { title, seo } = page.data;
-const { Content } = await render(page);
+import View from '../views/ContentPage.astro';
+import { pagePaths } from '../i18n/paths';
+export const getStaticPaths = () => pagePaths('en');
+const props = Astro.props as any;
 ---
 
-<BaseLayout title={seo?.title ?? title} description={seo?.description} image={seo?.image} pageType={seo?.pageType} showHeader={false}>
-    <article class="mx-auto mb-16 max-w-3xl sm:mb-24">
-        <PageHeader title={title} />
-        <div class="prose sm:prose-lg max-w-none">
-            <Content />
-        </div>
-    </article>
-</BaseLayout>
+<View {...props} />

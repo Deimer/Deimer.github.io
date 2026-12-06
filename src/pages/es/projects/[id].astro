@@ -1,0 +1,8 @@
+---
+import View from '../../../views/ProjectDetail.astro';
+import { projectDetailPaths } from '../../../i18n/paths';
+export const getStaticPaths = () => projectDetailPaths('es');
+const props = Astro.props as any;
+---
+
+<View {...props} />

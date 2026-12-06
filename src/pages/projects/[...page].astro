@@ -1,31 +1,9 @@
 ---
-import type { GetStaticPathsOptions, Page } from 'astro';
-import { type CollectionEntry, getCollection } from 'astro:content';
-import PageHeader from '../../components/PageHeader.astro';
-import Pagination from '../../components/Pagination.astro';
-import ProjectPreview from '../../components/ProjectPreview.astro';
-import siteConfig from '../../data/site-config';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import { sortItemsByDateDesc } from '../../utils/data-utils';
-
-export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
-    const projects = (await getCollection('projects')).sort(sortItemsByDateDesc);
-    return paginate(projects, { pageSize: siteConfig.projectsPerPage || 6 });
-}
-
-type Props = { page: Page<CollectionEntry<'projects'>> };
-
-const { page } = Astro.props;
-const portfolio = page.data;
+import View from '../../views/ProjectList.astro';
+import { projectListPaths } from '../../i18n/paths';
+import type { GetStaticPathsOptions } from 'astro';
+export const getStaticPaths = ({ paginate }: GetStaticPathsOptions) => projectListPaths(paginate, 'en');
+const props = Astro.props as any;
 ---
 
-<BaseLayout title="Projects" description="Android projects by Deymer Villa: technical assessments and apps built with Kotlin, Jetpack Compose and Clean Architecture." showHeader={false}>
-    <PageHeader
-        title="Projects"
-        description="Android apps and technical assessments built end to end, from modular architecture and offline-first data to tested Compose UIs."
-    />
-    <div class="grid gap-4 sm:grid-cols-2">
-        {portfolio.map((project) => <ProjectPreview project={project} />)}
-    </div>
-    <Pagination page={page} class="my-16 sm:my-24" />
-</BaseLayout>
+<View {...props} />

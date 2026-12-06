@@ -13,8 +13,16 @@ export type Props = {
     pageType?: 'website' | 'article';
 };
 
-const { description = '', pageType = 'website' } = Astro.props;
-const title = [Astro.props.title, siteConfig.title].filter(Boolean).join(' | ');
+import { getLang, switchLangPath } from '../i18n';
+import { siteDescription } from '../data/hero';
+
+const lang = getLang(Astro.url);
+const { description = siteDescription[lang], pageType = 'website' } = Astro.props;
+const alternateEn = new URL(switchLangPath(Astro.url, 'en'), Astro.site).toString();
+const alternateEs = new URL(switchLangPath(Astro.url, 'es'), Astro.site).toString();
+const title = Astro.props.title?.includes(siteConfig.title)
+    ? Astro.props.title
+    : [Astro.props.title, siteConfig.title].filter(Boolean).join(' | ');
 const image = Astro.props.image ?? siteConfig.image;
 let resolvedImage: { src: string; alt?: string; width?: number; height?: number; type?: string } | undefined;
 if (image?.src) {
@@ -74,7 +82,11 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 <meta property="og:title" content={title} />
 {description && <meta property="og:description" content={description} />}
 <meta property="og:site_name" content={siteConfig.title} />
-<meta property="og:locale" content="en_US" />
+<meta property="og:locale" content={lang === 'es' ? 'es_CO' : 'en_US'} />
+<meta property="og:locale:alternate" content={lang === 'es' ? 'en_US' : 'es_CO'} />
+<link rel="alternate" hreflang="en" href={alternateEn} />
+<link rel="alternate" hreflang="es" href={alternateEs} />
+<link rel="alternate" hreflang="x-default" href={alternateEn} />
 {resolvedImage?.src && <meta property="og:image" content={resolvedImage.src} />}
 {resolvedImage?.src && <meta property="og:image:secure_url" content={resolvedImage.src} />}
 {resolvedImage?.type && <meta property="og:image:type" content={resolvedImage.type} />}

@@ -3,6 +3,8 @@ import { type CollectionEntry } from 'astro:content';
 import AppScreens from './AppScreens.astro';
 import CustomImage from './CustomImage.astro';
 import FormattedDate from './FormattedDate.astro';
+import { getLang, localizePath, useTranslations } from '../i18n';
+import { splitRoleCompany } from '../utils/common-utils';
 
 type Props = {
     experience: CollectionEntry<'experiences'>;
@@ -14,10 +16,10 @@ type Props = {
 const { experience, class: className, headingLevel = 'h2', timeline = false } = Astro.props;
 const { title, publishDate, excerpt, tags = [], cover } = experience.data;
 const TitleTag = headingLevel;
-
-const separatorIndex = title.lastIndexOf(' at ');
-const role = separatorIndex > 0 ? title.slice(0, separatorIndex) : title;
-const company = separatorIndex > 0 ? title.slice(separatorIndex + 4) : '';
+const lang = getLang(Astro.url);
+const t = useTranslations(lang);
+const { role, company } = splitRoleCompany(title);
+const period = (experience as { period?: string }).period ?? publishDate;
 const isCurrent = /present/i.test(publishDate);
 const visibleTags = tags.slice(0, 5);
 const screenFiles = import.meta.glob('../assets/app-screens/*-mini.html');
@@ -53,11 +55,11 @@ const hasScreens = `../assets/app-screens/${experience.id}-mini.html` in screenF
             }
             <div class="min-w-0 grow">
                 <div class="text-on-surface-variant flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
-                    <FormattedDate date={publishDate} />
-                    {isCurrent && <span class="bg-secondary-container text-on-secondary-container rounded-[8px] px-2 py-0.5 text-xs font-medium">Current role</span>}
+                    <FormattedDate date={period} />
+                    {isCurrent && <span class="bg-secondary-container text-on-secondary-container rounded-[8px] px-2 py-0.5 text-xs font-medium">{t('experiences.current')}</span>}
                 </div>
                 <TitleTag class="font-headline mt-1 text-xl leading-tight sm:text-2xl">
-                    <a class="after:absolute after:inset-0 focus-visible:outline-none" href={`/experiences/${experience.id}/`}>
+                    <a class="after:absolute after:inset-0 focus-visible:outline-none" href={localizePath(`/experiences/${experience.id}/`, lang)}>
                         {company || role}
                     </a>
                 </TitleTag>

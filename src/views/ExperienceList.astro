@@ -1,0 +1,28 @@
+---
+import type { Page } from 'astro';
+import { type CollectionEntry } from 'astro:content';
+import ExperiencePreview from '../components/ExperiencePreview.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Pagination from '../components/Pagination.astro';
+import Subscribe from '../components/Subscribe.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getLang, useTranslations } from '../i18n';
+
+type Props = { page: Page<CollectionEntry<'experiences'>> };
+
+const { page } = Astro.props;
+const t = useTranslations(getLang(Astro.url));
+const experiences = page.data;
+---
+
+<BaseLayout title={t('experiences.title')} description={t('experiences.description')} showHeader={false}>
+    <PageHeader
+        title={t('experiences.title')}
+        description={t('experiences.description')}
+    />
+    <div class="border-outline-variant ml-[6px] border-l-2 flex flex-col gap-4">
+        {experiences.map((experience) => <ExperiencePreview experience={experience} timeline />)}
+    </div>
+    <Pagination page={page} class="my-16 sm:my-24" />
+    <Subscribe class="my-16 sm:my-24" />
+</BaseLayout>

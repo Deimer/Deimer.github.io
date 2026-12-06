@@ -1,3 +1,13 @@
+export const profileEs = {
+    role: 'Ingeniero Android Senior',
+    status: 'Abierto a roles senior de Android e ingeniería móvil',
+    details: [
+        { label: 'Actualmente', value: 'Desarrollador Android Senior en Arkano Software, construyendo Yape' },
+        { label: 'Experiencia', value: 'Más de 13 años en desarrollo móvil, en 14 roles' },
+        { label: 'Educación', value: 'Ingeniería de Sistemas, Universidad de la Costa CUC' }
+    ]
+};
+
 export const profile = {
     fullName: 'Deymer Villa Pedraza',
     role: 'Senior Android Engineer',

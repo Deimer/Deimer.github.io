@@ -1,9 +1,13 @@
 ---
 import siteConfig from '../data/site-config';
-import { profile } from '../data/profile';
+import { profile, profileEs } from '../data/profile';
+import { getLang, localizePath, useTranslations } from '../i18n';
 import CustomImage from './CustomImage.astro';
 
 const socialLinks = siteConfig.socialLinks ?? [];
+const lang = getLang(Astro.url);
+const t = useTranslations(lang);
+const p = lang === 'es' ? { ...profile, ...profileEs } : profile;
 ---
 
 <dialog id="profile-dialog" class="profile-dialog bg-surface-high text-on-surface rounded-m3-2xl m-auto max-h-[92dvh] w-[min(92vw,440px)] overflow-y-auto p-0 shadow-2xl" aria-labelledby="profile-dialog-title">
@@ -11,7 +15,7 @@ const socialLinks = siteConfig.socialLinks ?? [];
         <button
             class="hover:bg-on-surface/8 absolute top-3 right-3 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full"
             data-profile-close
-            aria-label="Close profile"
+            aria-label={t('profile.close')}
         >
             <svg class="h-6 w-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
@@ -30,7 +34,7 @@ const socialLinks = siteConfig.socialLinks ?? [];
             )
         }
         <h2 id="profile-dialog-title" class="font-display mt-4 text-3xl leading-tight">{profile.fullName}</h2>
-        <p class="font-headline text-on-surface-variant mt-1 text-lg">{profile.role}</p>
+        <p class="font-headline text-on-surface-variant mt-1 text-lg">{p.role}</p>
         <p class="text-on-surface-variant mt-2 flex items-center gap-1.5 text-sm">
             <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z" />
@@ -39,12 +43,12 @@ const socialLinks = siteConfig.socialLinks ?? [];
         </p>
         <span class="bg-secondary-container text-on-secondary-container mt-4 inline-flex items-center gap-2 rounded-[8px] px-3 py-1.5 text-xs font-medium">
             <span class="bg-on-secondary-container h-2 w-2 rounded-full"></span>
-            {profile.status}
+            {p.status}
         </span>
 
         <dl class="bg-surface rounded-m3-xl mt-5 w-full divide-y divide-[var(--outline-variant)] px-4 text-left">
             {
-                profile.details.map((detail) => (
+                p.details.map((detail) => (
                     <div class="grid grid-cols-[6.5rem_1fr] gap-3 py-3 text-sm">
                         <dt class="text-on-surface-variant">{detail.label}</dt>
                         <dd class="font-medium">{detail.value}</dd>
@@ -66,10 +70,10 @@ const socialLinks = siteConfig.socialLinks ?? [];
                 <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z" />
                 </svg>
-                <span data-copy-label>Copy email</span>
+                <span data-copy-label data-label-copy={t('profile.copy')} data-label-copied={t('profile.copied')}>{t('profile.copy')}</span>
             </button>
-            <a class="bg-secondary-container text-on-secondary-container inline-flex h-10 flex-1 items-center justify-center rounded-full px-5 text-sm font-medium" href="/about">
-                About me
+            <a class="bg-secondary-container text-on-secondary-container inline-flex h-10 flex-1 items-center justify-center rounded-full px-5 text-sm font-medium" href={localizePath('/about', lang)}>
+                {t('profile.about')}
             </a>
         </div>
         <p class="mt-3 text-sm">
@@ -79,15 +83,15 @@ const socialLinks = siteConfig.socialLinks ?? [];
                 class="text-on-surface-variant hover:text-on-surface underline underline-offset-4"
                 href={`https://mail.google.com/mail/?view=cm&fs=1&to=${profile.email}`}
                 target="_blank"
-                rel="noopener noreferrer">Open in Gmail</a
+                rel="noopener noreferrer">{t('profile.gmail')}</a
             >
             <span class="text-on-surface-variant"> · </span>
-            <a class="text-on-surface-variant hover:text-on-surface underline underline-offset-4" href={`mailto:${profile.email}`}>Mail app</a>
+            <a class="text-on-surface-variant hover:text-on-surface underline underline-offset-4" href={`mailto:${profile.email}`}>{t('profile.mailApp')}</a>
         </p>
         <p class="mt-1.5 text-sm">
             <span class="font-medium select-all">{profile.phone}</span>
             <span class="text-on-surface-variant"> · </span>
-            <a class="text-on-surface-variant hover:text-on-surface underline underline-offset-4" href={`tel:+${profile.phoneDigits}`}>Call</a>
+            <a class="text-on-surface-variant hover:text-on-surface underline underline-offset-4" href={`tel:+${profile.phoneDigits}`}>{t('profile.call')}</a>
             <span class="text-on-surface-variant"> · </span>
             <a
                 class="text-on-surface-variant hover:text-on-surface underline underline-offset-4"
@@ -96,7 +100,7 @@ const socialLinks = siteConfig.socialLinks ?? [];
                 rel="noopener noreferrer">WhatsApp</a
             >
         </p>
-        <nav class="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-1 text-sm" aria-label="Social profiles">
+        <nav class="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-1 text-sm" aria-label={t('profile.social')}>
             {
                 socialLinks.map((link) => (
                     <a class="text-on-surface-variant hover:text-on-surface underline-offset-4 hover:underline" href={link.href} target="_blank" rel="noopener noreferrer">
@@ -157,12 +161,12 @@ const socialLinks = siteConfig.socialLinks ?? [];
                 const label = button.querySelector('[data-copy-label]');
                 try {
                     await navigator.clipboard.writeText(email);
-                    if (label) label.textContent = 'Email copied';
+                    if (label) label.textContent = (label as HTMLElement).dataset.labelCopied ?? 'Email copied';
                 } catch {
                     window.location.href = `mailto:${email}`;
                 }
                 window.setTimeout(() => {
-                    if (label) label.textContent = 'Copy email';
+                    if (label) label.textContent = (label as HTMLElement).dataset.labelCopy ?? 'Copy email';
                 }, 2500);
             });
         });

@@ -3,6 +3,11 @@ import siteConfig from '../data/site-config';
 import CustomImage from './CustomImage.astro';
 import NavLink from './NavLink.astro';
 import ThemeToggle from './ThemeToggle.astro';
+import { getLang, localizePath, navKeyByHref, switchLangPath, useTranslations } from '../i18n';
+
+const lang = getLang(Astro.url);
+const t = useTranslations(lang);
+const otherLang = lang === 'en' ? 'es' : 'en';
 
 const navLinks = siteConfig.headerNavLinks ?? [];
 ---
@@ -12,7 +17,7 @@ const navLinks = siteConfig.headerNavLinks ?? [];
         <div class="flex shrink-0 items-center gap-1">
             {
                 siteConfig.avatar?.src && (
-                    <button class="group cursor-pointer rounded-full p-0.5" data-profile-open aria-haspopup="dialog" aria-label="View profile of Deymer Villa">
+                    <button class="group cursor-pointer rounded-full p-0.5" data-profile-open aria-haspopup="dialog" aria-label={t('nav.profile')}>
                         <CustomImage
                             class="shape-cookie shape-cookie-spin h-10 w-10 object-cover"
                             {...siteConfig.avatar}
@@ -25,7 +30,7 @@ const navLinks = siteConfig.headerNavLinks ?? [];
                     </button>
                 )
             }
-            <a class="font-headline hover:bg-on-surface/8 rounded-full px-3 py-2 text-base leading-tight" href="/">
+            <a class="font-headline hover:bg-on-surface/8 rounded-full px-3 py-2 text-base leading-tight" href={localizePath('/', lang)}>
                 {siteConfig.title}
             </a>
         </div>
@@ -38,21 +43,36 @@ const navLinks = siteConfig.headerNavLinks ?? [];
                     <li>
                         <NavLink
                             class="hover:bg-on-surface/8 block rounded-full px-4 py-2 text-sm font-medium transition-colors max-md:text-base"
-                            href={link.href}
+                            href={localizePath(link.href, lang)}
+                            matchHref={link.href}
                         >
-                            {link.text}
+                            {navKeyByHref[link.href] ? t(navKeyByHref[link.href]) : link.text}
                         </NavLink>
                     </li>
                 ))
             }
         </ul>
         <div class="flex items-center gap-1 max-md:ml-auto">
-            <ThemeToggle />
+            <a
+                class="hover:bg-on-surface/8 border-outline-variant flex h-10 items-center rounded-full border px-3 text-xs font-semibold tracking-wide"
+                href={switchLangPath(Astro.url, otherLang)}
+                hreflang={otherLang}
+                lang={otherLang}
+                aria-label={t('nav.language')}
+                data-astro-reload
+            >
+                <span class:list={[lang === 'en' ? 'text-on-surface' : 'text-on-surface-variant opacity-60']}>EN</span>
+                <span class="text-outline mx-1">/</span>
+                <span class:list={[lang === 'es' ? 'text-on-surface' : 'text-on-surface-variant opacity-60']}>ES</span>
+            </a>
+            <ThemeToggle label={t('nav.theme')} />
             {
                 navLinks.length > 0 && (
                     <button
                         class="menu-toggle hover:bg-on-surface/8 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full md:hidden"
-                        aria-label="Open Menu"
+                        aria-label={t('nav.open')}
+                        data-label-open={t('nav.open')}
+                        data-label-close={t('nav.close')}
                         aria-expanded="false"
                         aria-controls="menu-items"
                     >
@@ -100,7 +120,7 @@ const navLinks = siteConfig.headerNavLinks ?? [];
             const isMenuExpanded = menuToggleBtn.getAttribute('aria-expanded') === 'true';
             menuToggleBtn.classList.toggle('is-active');
             menuToggleBtn.setAttribute('aria-expanded', isMenuExpanded ? 'false' : 'true');
-            menuToggleBtn.setAttribute('aria-label', isMenuExpanded ? 'Open Menu' : 'Close Menu');
+            menuToggleBtn.setAttribute('aria-label', (isMenuExpanded ? (menuToggleBtn as HTMLElement).dataset.labelOpen : (menuToggleBtn as HTMLElement).dataset.labelClose) ?? '');
             menu?.classList.toggle('is-visible');
         });
     }

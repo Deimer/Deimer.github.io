@@ -5,14 +5,16 @@ import Footer from '../components/Footer.astro';
 import ProfileDialog from '../components/ProfileDialog.astro';
 import Header from '../components/Header.astro';
 import Nav from '../components/Nav.astro';
+import { getLang } from '../i18n';
 
 export type Props = HeadProps & { showHeader?: boolean };
 
 const { showHeader = false, ...head } = Astro.props;
+const lang = getLang(Astro.url);
 ---
 
 <!doctype html>
-<html lang="en" class="wrap-break-words antialiased">
+<html lang={lang} class="wrap-break-words antialiased">
     <head>
         <BaseHead {...head} />
         <script is:inline>

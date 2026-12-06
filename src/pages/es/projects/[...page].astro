@@ -1,0 +1,9 @@
+---
+import View from '../../../views/ProjectList.astro';
+import { projectListPaths } from '../../../i18n/paths';
+import type { GetStaticPathsOptions } from 'astro';
+export const getStaticPaths = ({ paginate }: GetStaticPathsOptions) => projectListPaths(paginate, 'es');
+const props = Astro.props as any;
+---
+
+<View {...props} />

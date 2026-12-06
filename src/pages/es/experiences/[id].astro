@@ -1,0 +1,8 @@
+---
+import View from '../../../views/ExperienceDetail.astro';
+import { experienceDetailPaths } from '../../../i18n/paths';
+export const getStaticPaths = () => experienceDetailPaths('es');
+const props = Astro.props as any;
+---
+
+<View {...props} />

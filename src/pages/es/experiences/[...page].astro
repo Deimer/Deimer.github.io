@@ -1,0 +1,9 @@
+---
+import View from '../../../views/ExperienceList.astro';
+import { experienceListPaths } from '../../../i18n/paths';
+import type { GetStaticPathsOptions } from 'astro';
+export const getStaticPaths = ({ paginate }: GetStaticPathsOptions) => experienceListPaths(paginate, 'es');
+const props = Astro.props as any;
+---
+
+<View {...props} />
