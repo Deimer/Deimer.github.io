@@ -5,11 +5,22 @@ publishDate: 'Jan 10 2026'
 isFeatured: true
 seo:
   image:
-    src: '../../assets/images/project-7.jpg'
+    src: '../../assets/images/covers/project-7.png'
     alt: iBank Android Mobile Application Preview
+cover:
+  src: '../../assets/images/covers/project-7.png'
+  alt: Illustration for iBank
+stack:
+  - Jetpack Compose
+  - MVVM
+  - Clean Architecture
+  - Hilt
+  - Room
+  - Retrofit
+  - Firebase
+  - i18n
 ---
 
-![iBank preview](../../assets/images/project-7.jpg)
 
 **Project Overview:**  
 **iBank** is a high-security, feature-rich Android mobile banking application engineered as a technical assessment for **Stori**. Built using modern Android execution standards, multi-module Clean Architecture, and MVVM, the platform supports complete user onboarding (including identity photo capture), secure authentication, real-time balance tracking, transaction histories, instant balance recharges, and peer-to-peer transfers to friends.

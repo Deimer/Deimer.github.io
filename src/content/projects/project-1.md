@@ -4,11 +4,23 @@ description: An Android product search application built with modern Clean Archi
 publishDate: 'Aug 11 2026'
 seo:
   image:
-    src: '../../assets/images/project-1.jpg'
+    src: '../../assets/images/covers/project-1.png'
     alt: GAPSIStore Android App Preview
+cover:
+  src: '../../assets/images/covers/project-1.png'
+  alt: Illustration for GAPSIStore
+stack:
+  - Jetpack Compose
+  - MVI
+  - Clean Architecture
+  - Hilt
+  - Room
+  - Paging 3
+  - Retrofit
+  - Coil
+  - Robolectric
 ---
 
-![GAPSIStore Preview](../../assets/images/project-1.jpg)
 
 **Project Overview:**  
 **GAPSIStore** is a production-grade Android application engineered as a technical assessment for GAPSI. It allows users to query product catalogs in real-time, browse paginated e-commerce results, view structured item attributes (title, price, and high-resolution thumbnails), and maintain an offline search history with thumbnails. The project is fully compliant with modern Android execution standards for API 31+ (Android 12+), keeping all heavy parsing, network IO, and database transactions off the UI thread.

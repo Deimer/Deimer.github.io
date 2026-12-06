@@ -2,6 +2,7 @@
 import { type CollectionEntry, getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Button from '../../components/Button.astro';
+import CustomImage from '../../components/CustomImage.astro';
 import ExperiencePreview from '../../components/ExperiencePreview.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
 import Subscribe from '../../components/Subscribe.astro';
@@ -28,46 +29,97 @@ type Props = {
 };
 
 const { experience, prevExperience, nextExperience } = Astro.props;
-const { title, publishDate, updatedDate, excerpt, tags = [], seo } = experience.data;
+const { title, publishDate, updatedDate, excerpt, tags = [], cover, seo } = experience.data;
 const { Content } = await render(experience);
 
-// Use the configured `site` to generate an absolute URL
+const separatorIndex = title.lastIndexOf(' at ');
+const role = separatorIndex > 0 ? title.slice(0, separatorIndex) : title;
+const company = separatorIndex > 0 ? title.slice(separatorIndex + 4) : '';
+const isCurrent = /present/i.test(publishDate);
+
 const shareUrl = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
-<BaseLayout title={seo?.title ?? title} description={seo?.description ?? excerpt} image={seo?.image} pageType={seo?.pageType ?? 'article'} showHeader={false}>
+<BaseLayout
+    title={seo?.title ?? title}
+    description={seo?.description ?? excerpt}
+    image={seo?.image ?? cover}
+    pageType={seo?.pageType ?? 'article'}
+    showHeader={false}
+>
     <article class="mb-16 sm:mb-24">
-        <header class="mb-8">
-            <h1 class="font-serif text-3xl leading-tight font-medium sm:text-5xl sm:leading-tight">{title}</h1>
-            <div class="mt-4 text-sm">
+        <a class="mb-8 inline-block font-serif text-sm italic hover:underline hover:decoration-dashed hover:underline-offset-4" href="/experiences">
+            Back to all experiences
+        </a>
+        <header class="mb-10">
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
                 <FormattedDate date={publishDate} />
+                {isCurrent && <span class="bg-accent-soft rounded-full px-2 py-0.5 text-xs font-medium">Current role</span>}
                 {
                     updatedDate && (
-                        <>
-                            {' '}
-                            <span>
-                                (Updated on <FormattedDate date={updatedDate} />)
-                            </span>
-                        </>
+                        <span>
+                            (Updated on <FormattedDate date={updatedDate} />)
+                        </span>
                     )
                 }
             </div>
+            <h1 class="mt-2 font-serif text-3xl leading-tight font-medium sm:text-5xl sm:leading-tight">{company || role}</h1>
+            {company && <p class="mt-1 font-serif text-xl italic sm:text-2xl">{role}</p>}
+            {excerpt && <p class="mt-6 text-base leading-relaxed sm:text-lg">{excerpt}</p>}
         </header>
+        {
+            cover && (
+                <figure class="border-main mb-10 border p-2 sm:mb-12 sm:p-3">
+                    <CustomImage
+                        class="w-full"
+                        src={cover.src}
+                        alt={cover.alt ?? company}
+                        widths={[480, 768, 1024, 1536]}
+                        sizes="(min-width: 832px) 768px, calc(100vw - 32px)"
+                        loading="eager"
+                    />
+                </figure>
+            )
+        }
+        <dl class="border-main mb-12 grid grid-cols-1 gap-6 border-y border-dashed py-6 sm:mb-16 sm:grid-cols-[9rem_1fr] sm:gap-x-8 sm:gap-y-5">
+            <dt class="font-serif italic">Role</dt>
+            <dd class="-mt-5 text-sm sm:mt-0">{role}</dd>
+            {
+                company && (
+                    <>
+                        <dt class="font-serif italic">Company</dt>
+                        <dd class="-mt-5 text-sm sm:mt-0">{company}</dd>
+                    </>
+                )
+            }
+            <dt class="font-serif italic">Period</dt>
+            <dd class="-mt-5 text-sm sm:mt-0">{publishDate}</dd>
+            {
+                tags.length > 0 && (
+                    <>
+                        <dt class="font-serif italic">Stack</dt>
+                        <dd class="-mt-5 sm:mt-0">
+                            <ul class="flex flex-wrap gap-1.5">
+                                {tags.map((tag) => (
+                                    <li>
+                                        <a
+                                            class="border-main hover:bg-accent-soft block rounded-full border border-dashed px-2.5 py-0.5 text-xs leading-normal transition-colors"
+                                            href={`/tags/${slugify(tag)}`}
+                                        >
+                                            {tag}
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </dd>
+                    </>
+                )
+            }
+        </dl>
         <div class="prose sm:prose-lg max-w-none">
             <Content />
         </div>
-        <div class="mt-8 flex flex-wrap items-center justify-between gap-6 text-sm sm:mt-12 sm:text-base">
-            {
-                tags.length > 0 && (
-                    <div class="flex flex-wrap gap-x-5 gap-y-1 text-sm">
-                        {tags.map((tag) => (
-                            <a class="text-main hover:underline" href={`/tags/${slugify(tag)}`}>
-                                #{tag}
-                            </a>
-                        ))}
-                    </div>
-                )
-            }
+        <div class="mt-10 flex justify-end sm:mt-12">
             <Button class="copy-url-button" aria-label="Copy link" data-url={shareUrl} data-tooltip-default="Copy link" data-tooltip-success="Copied"
                 >Share</Button
             >

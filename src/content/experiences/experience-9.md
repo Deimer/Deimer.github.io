@@ -15,11 +15,13 @@ seo:
   title: Junior Android Developer - Easy Solutions | Deymer Villa
   description: Technical overview of Deymer Villa's software engineering work at Easy Solutions (Cyxtera), focused on mobile cybersecurity and biometrics.
   image:
-    src: '../../assets/images/post-10.jpg'
+    src: '../../assets/images/covers/experience-9.png'
     alt: Android Security Engineering at Easy Solutions
+cover:
+  src: '../../assets/images/covers/experience-9.png'
+  alt: Illustration for Easy Solutions (Cyxtera)
 ---
 
-![Android Security Engineering at Easy Solutions](../../assets/images/post-10.jpg)
 
 ## About Easy Solutions (a Cyxtera Business)
 
@@ -29,10 +31,10 @@ seo:
 
 ## Technical Scope & Business Impact
 
-At Easy Solutions, I worked as a Junior Android Developer within the mobile security division, focusing on building high-security SDK components, data protection utilities, and identity verification modules[cite: 1].
+At Easy Solutions, I worked as a Junior Android Developer within the mobile security division, focusing on building high-security SDK components, data protection utilities, and identity verification modules.
 
-* **Cybersecurity & Data Protection:** Developed native Android modules enforcing strict user data protection, secure key storage, and encrypted transmission protocols to safeguard transaction telemetry against local and network eavesdropping[cite: 1].
-* **Biometric & Gesture Recognition Libraries:** Created specialized Android libraries to complement biometric processing algorithms[cite: 1], integrating facial and gesture recognition mechanisms to authenticate financial application users safely[cite: 1].
-* **Automated Unit Testing:** Authored comprehensive unit tests utilizing **JUnit** and **Mockito**[cite: 1] to validate core security algorithms, boundary conditions, and cryptographic utility functions before deployment.
+* **Cybersecurity & Data Protection:** Developed native Android modules enforcing strict user data protection, secure key storage, and encrypted transmission protocols to safeguard transaction telemetry against local and network eavesdropping.
+* **Biometric & Gesture Recognition Libraries:** Created specialized Android libraries to complement biometric processing algorithms, integrating facial and gesture recognition mechanisms to authenticate financial application users safely.
+* **Automated Unit Testing:** Authored comprehensive unit tests utilizing **JUnit** and **Mockito** to validate core security algorithms, boundary conditions, and cryptographic utility functions before deployment.
 * **Code Reliability & Quality Assurance:** Partnered with senior security architects to conduct code reviews, ensuring zero sensitive data leaks in log outputs and strict adherence to mobile OWASP security guidelines.
-* **Version Control & Collaboration:** Managed codebases through version control workflows with **Git**, ensuring clean tracking of library distributions, security patches, and hotfixes across client integrations[cite: 1].
+* **Version Control & Collaboration:** Managed codebases through version control workflows with **Git**, ensuring clean tracking of library distributions, security patches, and hotfixes across client integrations.

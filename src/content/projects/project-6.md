@@ -4,11 +4,21 @@ description: A high-performance, multi-module Android application developed for 
 publishDate: 'Dec 28 2023'
 seo:
   image:
-    src: '../../assets/images/project-6.jpg'
+    src: '../../assets/images/covers/project-6.png'
     alt: InterData Android Application Preview
+cover:
+  src: '../../assets/images/covers/project-6.png'
+  alt: Illustration for InterData
+stack:
+  - Multi-module
+  - MVVM
+  - Room
+  - SQLite
+  - Hilt
+  - Retrofit
+  - StateFlow
 ---
 
-![InterData preview](../../assets/images/project-6.jpg)
 
 **Project Overview:**  
 **InterData** is a modular enterprise Android application engineered as a technical assessment for **Interrapidisimo**. The application acts as a security, framework parameters, and localized data synchronization manager. It validates user authentication, executes real-time semantic app version comparisons against remote API constraints, and synchronizes dynamic database schemas and localities into a local **Room SQLite** storage engine to guarantee high offline availability.

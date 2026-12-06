@@ -26,6 +26,7 @@ const experiences = defineCollection({
             updatedDate: z.coerce.date().optional(),
             isFeatured: z.boolean().default(false),
             tags: z.array(z.string()).default([]),
+            cover: imageSchema(image).optional(),
             seo: seoSchema(image).optional()
         })
 });
@@ -46,6 +47,7 @@ const projects = defineCollection({
             title: z.string(),
             description: z.string().optional(),
             publishDate: z.coerce.date(),
+            stack: z.array(z.string()).default([]),
             cover: imageSchema(image).optional(),
             isFeatured: z.boolean().default(false),
             seo: seoSchema(image).optional()

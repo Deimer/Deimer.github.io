@@ -1,6 +1,7 @@
 ---
 import { type CollectionEntry } from 'astro:content';
 import ArrowRight from '../assets/icons/arrow-right.svg';
+import CustomImage from './CustomImage.astro';
 import FormattedDate from './FormattedDate.astro';
 
 type Props = {
@@ -11,7 +12,7 @@ type Props = {
 };
 
 const { experience, class: className, headingLevel = 'h2', timeline = false } = Astro.props;
-const { title, publishDate, updatedDate, excerpt, tags = [] } = experience.data;
+const { title, publishDate, updatedDate, excerpt, tags = [], cover } = experience.data;
 const TitleTag = headingLevel;
 
 const separatorIndex = title.lastIndexOf(' at ');
@@ -48,12 +49,29 @@ const visibleTags = tags.slice(0, 4);
                 )
             }
         </div>
-        <TitleTag
-            class="mt-1 font-serif text-xl leading-tight font-medium group-hover:underline group-hover:decoration-dashed group-hover:decoration-1 group-hover:underline-offset-4 sm:text-2xl"
-        >
-            {company ? company : role}
-        </TitleTag>
-        {company && <div class="text-accent mt-1 font-serif text-lg leading-tight italic">{role}</div>}
+        <div class="mt-2 flex items-center gap-4">
+            {
+                cover && (
+                    <div class="border-main h-14 w-14 shrink-0 overflow-hidden rounded-full border p-0.5 sm:h-16 sm:w-16">
+                        <CustomImage
+                            class="h-full w-full rounded-full object-cover transition duration-500 group-hover:scale-110"
+                            src={cover.src}
+                            alt=""
+                            widths={[128, 192]}
+                            sizes="64px"
+                        />
+                    </div>
+                )
+            }
+            <div class="min-w-0">
+                <TitleTag
+                    class="font-serif text-xl leading-tight font-medium group-hover:underline group-hover:decoration-dashed group-hover:decoration-1 group-hover:underline-offset-4 sm:text-2xl"
+                >
+                    {company ? company : role}
+                </TitleTag>
+                {company && <div class="text-accent mt-0.5 font-serif text-lg leading-tight italic">{role}</div>}
+            </div>
+        </div>
         {excerpt && <div class="mt-3 text-sm leading-normal">{excerpt}</div>}
         {
             visibleTags.length > 0 && (

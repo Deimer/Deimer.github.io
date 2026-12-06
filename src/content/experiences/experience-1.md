@@ -16,11 +16,13 @@ seo:
   title: Senior Android Developer - Arkano / Yape | Deymer Villa
   description: Detailed breakdown of Deymer Villa's engineering role at Arkano Software, building scalable, high-concurrency fintech solutions for Yape (BCP) in Peru.
   image:
-    src: '../../assets/images/post-1.jpg'
+    src: '../../assets/images/covers/experience-1.png'
     alt: Android Engineering at Arkano for Yape
+cover:
+  src: '../../assets/images/covers/experience-1.png'
+  alt: Illustration for Arkano Software (Client - Yape)
 ---
 
-![Android Engineering at Arkano for Yape](../../assets/images/post-1.jpg)
 
 ## About Arkano Software & Yape
 

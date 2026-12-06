@@ -5,11 +5,21 @@ publishDate: 'Jun 15 2026'
 isFeatured: true
 seo:
   image:
-    src: '../../assets/images/project-2.jpg'
+    src: '../../assets/images/covers/project-2.png'
     alt: Country Explorer Android App Preview
+cover:
+  src: '../../assets/images/covers/project-2.png'
+  alt: Illustration for Country Explorer
+stack:
+  - Jetpack Compose
+  - MVI
+  - Navigation Compose
+  - Google Maps SDK
+  - Retrofit
+  - StateFlow
+  - Coil
 ---
 
-![Country Explorer](../../assets/images/project-2.jpg)
 
 **Project Overview:**  
 **Country Explorer** is an Android live coding challenge focused on extending a base codebase to build a robust, real-time Country Detail feature. The project consumes the public [REST Countries API](https://restcountries.com/) to fetch global country data, presenting complex attributes, interactive maps, and offline fallback states using modern Android execution standards and Jetpack Compose.

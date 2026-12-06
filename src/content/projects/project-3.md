@@ -5,11 +5,22 @@ publishDate: 'Nov 14 2023'
 isFeatured: true
 seo:
   image:
-    src: '../../assets/images/project-3.jpg'
+    src: '../../assets/images/covers/project-3.png'
     alt: FakeStore Android App Preview
+cover:
+  src: '../../assets/images/covers/project-3.png'
+  alt: Illustration for FakeStore App
+stack:
+  - Jetpack Compose
+  - MVI
+  - Clean Architecture
+  - Offline-First
+  - Room
+  - Hilt
+  - Retrofit
+  - Coil
 ---
 
-![FakeStore App](../../assets/images/project-3.jpg)
 
 **Project Overview:**  
 **FakeStore App** is a production-ready Android application consuming the [Fake Store API](https://fakestoreapi.com). Built as a technical assessment showcasing contemporary Android engineering standards, it delivers an offline-first e-commerce catalog experience, instant reactive updates, robust error boundaries, dynamic product search, and persistent favorites tracking.

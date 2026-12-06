@@ -5,11 +5,19 @@ publishDate: 'Oct 25 2023'
 isFeatured: true
 seo:
   image:
-    src: '../../assets/images/project-5.jpg'
+    src: '../../assets/images/covers/project-5.png'
     alt: Multi-Module Navigation Architecture Preview
+cover:
+  src: '../../assets/images/covers/project-5.png'
+  alt: Illustration for Multi-Module Activity Navigation
+stack:
+  - Multi-module
+  - Explicit Intents
+  - Interface Contracts
+  - Deep Links
+  - Kotlin
 ---
 
-![Project preview](../../assets/images/project-5.jpg)
 
 **Project Overview:**  
 **Multi-Module Activity Navigation Sample** is an architectural proof-of-concept created by **David Vávra** (Google Developer Expert for Android). The repository addresses one of the most critical challenges in multi-module Android development: **navigating between feature modules without creating circular dependencies or breaking layer encapsulation.**
