@@ -1,6 +1,78 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { softSkills, technicalSkills } from '../data/skills';
+import { softSkills, technicalSections, type SkillItem } from '../data/skills';
+import { slugify } from '../utils/common-utils';
+
+const experiences = await getCollection('experiences');
+const projects = await getCollection('projects');
+
+const normalize = (value: string) => value.trim().toLowerCase();
+
+const entriesByTag = new Map<string, Set<string>>();
+const experienceTagCount = new Map<string, { label: string; count: number }>();
+
+const register = (tag: string, entryId: string) => {
+    const key = normalize(tag);
+    const entries = entriesByTag.get(key) ?? new Set<string>();
+    entries.add(entryId);
+    entriesByTag.set(key, entries);
+};
+
+experiences.forEach((experience) => {
+    experience.data.tags.forEach((tag) => {
+        register(tag, `experience:${experience.id}`);
+        const key = normalize(tag);
+        const current = experienceTagCount.get(key);
+        experienceTagCount.set(key, { label: tag, count: (current?.count ?? 0) + 1 });
+    });
+});
+
+projects.forEach((project) => {
+    project.data.stack.forEach((tag) => register(tag, `project:${project.id}`));
+});
+
+type ResolvedSkill = { name: string; count: number; href?: string };
+
+const resolve = (item: SkillItem): ResolvedSkill => {
+    const name = typeof item === 'string' ? item : item.name;
+    const matches = typeof item === 'string' ? [item] : item.match;
+    const entries = new Set<string>();
+    matches.forEach((match) => entriesByTag.get(normalize(match))?.forEach((entry) => entries.add(entry)));
+    const linkedTag = matches
+        .map((match) => experienceTagCount.get(normalize(match)))
+        .filter((tag) => tag !== undefined)
+        .sort((a, b) => b.count - a.count)[0];
+    return { name, count: entries.size, href: linkedTag ? `/tags/${slugify(linkedTag.label)}` : undefined };
+};
+
+const sections = technicalSections.map((section) => ({
+    ...section,
+    groups: section.groups.map((group) => ({ ...group, items: group.items.map(resolve) }))
+}));
+
+const everydayStack = Array.from(
+    new Map(
+        sections
+            .flatMap((section) => section.groups.flatMap((group) => group.items))
+            .filter((skill) => skill.count > 0)
+            .map((skill) => [skill.name, skill])
+    ).values()
+)
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 10);
+
+const totalEntries = experiences.length + projects.length;
+
+const chipClass = (skill: ResolvedSkill) => {
+    if (skill.count >= 3) {
+        return 'border-main bg-[var(--text-main)] text-[var(--bg-main)] border';
+    }
+    if (skill.count > 0) {
+        return 'border-main border';
+    }
+    return 'border-main border border-dashed';
+};
 ---
 
 <BaseLayout
@@ -8,37 +80,116 @@ import { softSkills, technicalSkills } from '../data/skills';
     description="Technical and soft skills of Deymer Villa, Android developer: Kotlin, Jetpack Compose, Clean Architecture, testing, CI/CD and teamwork."
     showHeader={false}
 >
-    <h1 class="mb-12 font-serif text-2xl italic sm:mb-16 sm:text-4xl">Skills</h1>
+    <header class="mb-12 sm:mb-16">
+        <h1 class="font-serif text-3xl leading-tight font-medium sm:text-5xl">Skills</h1>
+        <p class="mt-4 max-w-2xl text-base leading-relaxed sm:text-lg">
+            The tools and practices I work with, mapped against my own track record. The number next to a skill is how many of my {
+                totalEntries
+            } roles and projects used it.
+        </p>
+    </header>
 
-    <section class="mb-16 sm:mb-24">
-        <h2 class="mb-10 font-serif text-xl italic sm:mb-12 sm:text-2xl">Technical Skills</h2>
-        <div class="grid gap-10 sm:grid-cols-2 sm:gap-x-12 sm:gap-y-12">
+    <section class="mb-16 sm:mb-20" aria-labelledby="everyday-stack">
+        <h2 id="everyday-stack" class="mb-6 font-serif text-xl italic sm:text-2xl">Everyday stack</h2>
+        <ol class="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
             {
-                technicalSkills.map((group) => (
-                    <div>
-                        <h3 class="mb-4 font-serif text-lg leading-tight font-medium sm:text-xl">{group.title}</h3>
-                        <ul class="flex flex-wrap gap-2">
-                            {group.items.map((item) => (
-                                <li class="border-main hover:border-accent hover:bg-accent-soft hover:text-accent rounded-full border border-dashed px-3 py-1 text-sm leading-normal transition-colors">{item}</li>
-                            ))}
-                        </ul>
-                    </div>
+                everydayStack.map((skill) => (
+                    <li class="border-main flex items-baseline justify-between gap-4 border-b py-3">
+                        {skill.href ? (
+                            <a class="font-serif text-xl leading-tight hover:underline hover:decoration-dashed hover:underline-offset-4 sm:text-2xl" href={skill.href}>
+                                {skill.name}
+                            </a>
+                        ) : (
+                            <span class="font-serif text-xl leading-tight sm:text-2xl">{skill.name}</span>
+                        )}
+                        <span class="shrink-0 text-sm tabular-nums">
+                            {skill.count} of {totalEntries}
+                        </span>
+                    </li>
                 ))
             }
-        </div>
+        </ol>
     </section>
 
-    <section class="mb-16 sm:mb-24">
-        <h2 class="mb-10 font-serif text-xl italic sm:mb-12 sm:text-2xl">Soft Skills</h2>
-        <div class="grid gap-6 sm:grid-cols-2">
+    <nav class="bg-muted mb-16 p-5 sm:mb-20 sm:p-6" aria-label="Skill areas">
+        <ul class="flex flex-wrap gap-x-6 gap-y-2">
+            {
+                sections.map((section) => (
+                    <li>
+                        <a class="font-serif italic hover:underline hover:decoration-dashed hover:underline-offset-4" href={`#${section.id}`}>
+                            {section.title}
+                        </a>
+                    </li>
+                ))
+            }
+            <li>
+                <a class="font-serif italic hover:underline hover:decoration-dashed hover:underline-offset-4" href="#soft-skills">Soft Skills</a>
+            </li>
+        </ul>
+        <div class="border-main mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-dashed pt-4 text-xs">
+            <span class="flex items-center gap-2">
+                <span class="border-main inline-block h-3 w-6 rounded-full border bg-[var(--text-main)]"></span>
+                Used in 3 or more
+            </span>
+            <span class="flex items-center gap-2">
+                <span class="border-main inline-block h-3 w-6 rounded-full border"></span>
+                Used in 1 or 2
+            </span>
+            <span class="flex items-center gap-2">
+                <span class="border-main inline-block h-3 w-6 rounded-full border border-dashed"></span>
+                Known, not yet in a listed role
+            </span>
+        </div>
+    </nav>
+
+    {
+        sections.map((section) => (
+            <section id={section.id} class="mb-16 scroll-mt-8 sm:mb-20">
+                <h2 class="font-serif text-2xl leading-tight font-medium sm:text-3xl">{section.title}</h2>
+                <p class="mt-2 mb-6 max-w-2xl text-sm leading-normal sm:mb-8">{section.description}</p>
+                <div>
+                    {section.groups.map((group) => (
+                        <div class="border-main grid grid-cols-1 gap-3 border-t border-dashed py-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
+                            <h3 class="font-serif text-lg leading-tight italic">{group.title}</h3>
+                            <ul class="flex flex-wrap gap-2">
+                                {group.items.map((skill) => {
+                                    const classes = ['inline-flex items-baseline rounded-full px-3 py-1 text-sm leading-normal', chipClass(skill)];
+                                    return (
+                                        <li>
+                                            {skill.href ? (
+                                                <a class:list={[...classes, 'transition-opacity hover:opacity-75']} href={skill.href}>
+                                                    {skill.name}
+                                                    {skill.count > 0 && <span class="ml-1.5 text-[0.7rem] tabular-nums opacity-70">{skill.count}</span>}
+                                                </a>
+                                            ) : (
+                                                <span class:list={classes}>
+                                                    {skill.name}
+                                                    {skill.count > 0 && <span class="ml-1.5 text-[0.7rem] tabular-nums opacity-70">{skill.count}</span>}
+                                                </span>
+                                            )}
+                                        </li>
+                                    );
+                                })}
+                            </ul>
+                        </div>
+                    ))}
+                </div>
+            </section>
+        ))
+    }
+
+    <section id="soft-skills" class="mb-16 scroll-mt-8 sm:mb-24">
+        <h2 class="font-serif text-2xl leading-tight font-medium sm:text-3xl">Soft Skills</h2>
+        <p class="mt-2 mb-6 max-w-2xl text-sm leading-normal sm:mb-8">How I work with the people around the code.</p>
+        <dl class="grid grid-cols-1 gap-x-10 sm:grid-cols-2">
             {
                 softSkills.map((skill) => (
-                    <div class="bg-muted border-accent border-l-2 p-5">
-                        <h3 class="font-serif text-lg leading-tight font-medium sm:text-xl">{skill.name}</h3>
-                        <p class="mt-2 text-sm leading-normal">{skill.description}</p>
+                    <div class="border-main border-t py-5">
+                        <dt class="font-serif text-xl leading-tight font-medium">{skill.name}</dt>
+                        <dd class="mt-2 text-sm leading-normal">{skill.description}</dd>
                     </div>
                 ))
             }
-        </div>
+        </dl>
     </section>
 </BaseLayout>
