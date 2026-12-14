@@ -1,0 +1,203 @@
+---
+import { getImage } from 'astro:assets';
+import photo from '../assets/images/about.jpeg';
+import depth from '../assets/images/about-depth.png';
+
+type Props = { alt: string };
+const { alt } = Astro.props;
+
+const photoWebp = await getImage({ src: photo, width: 1376, format: 'webp', quality: 82 });
+const depthWebp = await getImage({ src: depth, width: 688, format: 'webp', quality: 80 });
+---
+
+<figure class="depth-photo not-prose relative my-8 overflow-hidden rounded-3xl bg-surface-container sm:my-10" style="aspect-ratio: 1376 / 768;">
+    <img
+        class="depth-photo-img absolute inset-0 h-full w-full object-cover"
+        src={photoWebp.src}
+        width="1376"
+        height="768"
+        alt={alt}
+        loading="eager"
+        decoding="async"
+        data-depth={depthWebp.src}
+    />
+    <canvas class="depth-photo-canvas pointer-events-none absolute inset-0 h-full w-full opacity-0 transition-opacity duration-700" aria-hidden="true"></canvas>
+</figure>
+
+<style>
+    .depth-photo.is-live .depth-photo-canvas {
+        opacity: 1;
+    }
+</style>
+
+<script>
+    const VERT = `attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0.,1.);}`;
+    const FRAG = `precision mediump float;
+uniform sampler2D img;uniform sampler2D dep;uniform vec2 m;varying vec2 v;
+const float K=.03;const float F=.35;
+void main(){
+  vec2 uv=(v-.5)/1.06+.5;
+  vec2 s=uv+m*K*F;
+  for(int i=0;i<24;i++){
+    float z=1.-float(i)/23.;
+    vec2 c=uv-m*K*(z-F);
+    if(texture2D(dep,c).r>=z){s=c;break;}
+  }
+  gl_FragColor=texture2D(img,s);
+}`;
+
+    type Instance = { cleanup: () => void };
+    let current: Instance | null = null;
+
+    function loadImage(src: string) {
+        return new Promise<HTMLImageElement>((resolve, reject) => {
+            const image = new Image();
+            image.decoding = 'async';
+            image.onload = () => resolve(image);
+            image.onerror = reject;
+            image.src = src;
+        });
+    }
+
+    function texture(gl: WebGLRenderingContext, unit: number, image: HTMLImageElement) {
+        const tex = gl.createTexture();
+        gl.activeTexture(gl.TEXTURE0 + unit);
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+    }
+
+    async function init(): Promise<Instance | null> {
+        const figure = document.querySelector<HTMLElement>('.depth-photo');
+        const img = figure?.querySelector<HTMLImageElement>('.depth-photo-img');
+        const canvas = figure?.querySelector<HTMLCanvasElement>('.depth-photo-canvas');
+        if (!figure || !img || !canvas || !img.dataset.depth) return null;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
+
+        const gl = canvas.getContext('webgl', { alpha: false, antialias: false, premultipliedAlpha: false });
+        if (!gl) return null;
+
+        let photo: HTMLImageElement;
+        let depth: HTMLImageElement;
+        try {
+            [photo, depth] = await Promise.all([loadImage(img.currentSrc || img.src), loadImage(img.dataset.depth)]);
+        } catch {
+            return null;
+        }
+
+        const compile = (type: number, src: string) => {
+            const shader = gl.createShader(type)!;
+            gl.shaderSource(shader, src);
+            gl.compileShader(shader);
+            return shader;
+        };
+        const program = gl.createProgram()!;
+        gl.attachShader(program, compile(gl.VERTEX_SHADER, VERT));
+        gl.attachShader(program, compile(gl.FRAGMENT_SHADER, FRAG));
+        gl.linkProgram(program);
+        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
+        gl.useProgram(program);
+
+        const buffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+        const loc = gl.getAttribLocation(program, 'p');
+        gl.enableVertexAttribArray(loc);
+        gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+        texture(gl, 0, photo);
+        texture(gl, 1, depth);
+        gl.uniform1i(gl.getUniformLocation(program, 'img'), 0);
+        gl.uniform1i(gl.getUniformLocation(program, 'dep'), 1);
+        const uMouse = gl.getUniformLocation(program, 'm');
+
+        const target = { x: 0, y: 0 };
+        const pos = { x: 0, y: 0 };
+        let frame = 0;
+        let visible = true;
+
+        const resize = () => {
+            const ratio = Math.min(window.devicePixelRatio || 1, 2);
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = Math.round(rect.width * ratio);
+            canvas.height = Math.round(rect.height * ratio);
+            gl.viewport(0, 0, canvas.width, canvas.height);
+            draw();
+        };
+
+        const draw = () => {
+            gl.uniform2f(uMouse, pos.x, pos.y);
+            gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        };
+
+        const tick = () => {
+            pos.x += (target.x - pos.x) * 0.08;
+            pos.y += (target.y - pos.y) * 0.08;
+            draw();
+            const settled = Math.abs(target.x - pos.x) < 0.001 && Math.abs(target.y - pos.y) < 0.001;
+            frame = settled || !visible ? 0 : requestAnimationFrame(tick);
+        };
+
+        const animate = () => {
+            if (!frame && visible) frame = requestAnimationFrame(tick);
+        };
+
+        const clamp = (n: number) => Math.max(-1, Math.min(1, n));
+        const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+        const onPointer = (event: PointerEvent) => {
+            const rect = figure.getBoundingClientRect();
+            target.x = clamp(((event.clientX - rect.left) / rect.width - 0.5) * 2);
+            target.y = clamp(((event.clientY - rect.top) / rect.height - 0.5) * 2);
+            animate();
+        };
+
+        const onScroll = () => {
+            const rect = figure.getBoundingClientRect();
+            const center = rect.top + rect.height / 2;
+            target.x = 0;
+            target.y = clamp((center / window.innerHeight - 0.5) * 1.6);
+            animate();
+        };
+
+        const observer = new IntersectionObserver(([entry]) => {
+            visible = entry.isIntersecting;
+            if (visible) animate();
+        });
+        observer.observe(figure);
+
+        if (finePointer) {
+            window.addEventListener('pointermove', onPointer, { passive: true });
+        } else {
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+        }
+        window.addEventListener('resize', resize);
+
+        resize();
+        figure.classList.add('is-live');
+
+        return {
+            cleanup() {
+                cancelAnimationFrame(frame);
+                observer.disconnect();
+                window.removeEventListener('pointermove', onPointer);
+                window.removeEventListener('scroll', onScroll);
+                window.removeEventListener('resize', resize);
+                gl.getExtension('WEBGL_lose_context')?.loseContext();
+            }
+        };
+    }
+
+    document.addEventListener('astro:page-load', async () => {
+        current?.cleanup();
+        current = await init();
+    });
+    document.addEventListener('astro:before-swap', () => {
+        current?.cleanup();
+        current = null;
+    });
+</script>

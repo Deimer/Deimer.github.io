@@ -8,7 +8,6 @@ seo:
     alt: Deymer Villa
 ---
 
-![Deymer Villa](../../../assets/images/about.jpeg)
 
 ## Deymer Villa - Ingeniero de Sistemas y Desarrollador Móvil
 

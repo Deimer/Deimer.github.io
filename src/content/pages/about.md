@@ -8,7 +8,6 @@ seo:
     alt: Deymer Villa workspace
 ---
 
-![Deymer Villa](../../assets/images/about.jpeg)
 
 ## Deymer Villa - Systems Engineer & Mobile Developer
 
