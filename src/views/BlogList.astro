@@ -3,7 +3,7 @@ import PageHeader from '../components/PageHeader.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getLang, localizePath, useTranslations } from '../i18n';
-import { getPosts, readingMinutes } from '../i18n/blog';
+import { getPosts, postMinutes } from '../i18n/blog';
 
 const lang = getLang(Astro.url);
 const t = useTranslations(lang);
@@ -19,13 +19,30 @@ const posts = await getPosts(lang);
             <ul class="mb-16 flex flex-col gap-4 sm:mb-24">
                 {posts.map((post) => (
                     <li>
-                        <a href={localizePath(`/blog/${post.id}`, lang)} class="bg-surface-low hover:bg-surface-container block rounded-3xl p-6 transition-colors sm:p-8">
+                        <a
+                            href={post.data.externalUrl ?? localizePath(`/blog/${post.id}`, lang)}
+                            target={post.data.externalUrl ? '_blank' : undefined}
+                            rel={post.data.externalUrl ? 'noopener' : undefined}
+                            class="bg-surface-low hover:bg-surface-container block rounded-3xl p-6 transition-colors sm:p-8"
+                        >
                             <p class="text-on-surface-variant text-sm">
                                 <FormattedDate date={post.data.publishDate} />
                                 <span aria-hidden="true"> · </span>
-                                {t('blog.minutes', { n: readingMinutes(post.body) })}
+                                {t('blog.minutes', { n: postMinutes(post) })}
+                                {post.data.contentLang && post.data.contentLang !== lang && (
+                                    <>
+                                        <span aria-hidden="true"> · </span>
+                                        {t(post.data.contentLang === 'en' ? 'blog.inEnglish' : 'blog.inSpanish')}
+                                    </>
+                                )}
                             </p>
                             <h2 class="font-headline mt-2 text-2xl leading-tight sm:text-3xl">{post.data.title}</h2>
+                            {post.data.externalUrl && (
+                                <span class="bg-secondary-container text-on-secondary-container mt-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium">
+                                    {t('blog.readOn', { source: post.data.externalSource ?? 'Medium' })}
+                                    <svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 2h6v6M10 2 2 10" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                </span>
+                            )}
                             <p class="text-on-surface-variant mt-3 max-w-2xl leading-relaxed">{post.data.description}</p>
                             {post.data.tags.length > 0 && (
                                 <ul class="mt-4 flex flex-wrap gap-2">

@@ -13,8 +13,12 @@ export function readingMinutes(body: string | undefined) {
     return Math.max(1, Math.round(words / 200));
 }
 
+export function postMinutes(post: BlogPost) {
+    return post.data.readingTime ?? readingMinutes(post.body);
+}
+
 export async function blogDetailPaths(lang: Lang) {
-    const posts = await getPosts(lang);
+    const posts = (await getPosts(lang)).filter((post) => post.data.externalUrl === undefined);
     return posts.map((post, index) => ({
         params: { id: post.id },
         props: {

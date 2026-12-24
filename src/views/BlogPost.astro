@@ -4,7 +4,7 @@ import PageHeader from '../components/PageHeader.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getLang, localizePath, useTranslations } from '../i18n';
-import { readingMinutes, type BlogPost } from '../i18n/blog';
+import { postMinutes, type BlogPost } from '../i18n/blog';
 import { profile } from '../data/profile';
 import siteConfig from '../data/site-config';
 
@@ -36,7 +36,7 @@ const article = {
             <p class="text-on-surface-variant mt-3 text-sm">
                 <FormattedDate date={post.data.publishDate} />
                 <span aria-hidden="true"> · </span>
-                {t('blog.minutes', { n: readingMinutes(post.body) })}
+                {t('blog.minutes', { n: postMinutes(post) })}
             </p>
             <p class="mt-5 text-lg leading-relaxed">{post.data.description}</p>
         </PageHeader>

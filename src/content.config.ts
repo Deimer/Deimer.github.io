@@ -97,7 +97,11 @@ const blogSchema = z.object({
     description: z.string().min(15).max(200),
     publishDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
-    tags: z.array(z.string()).default([])
+    tags: z.array(z.string()).default([]),
+    externalUrl: z.url().optional(),
+    externalSource: z.string().optional(),
+    readingTime: z.number().optional(),
+    contentLang: z.enum(['en', 'es']).optional()
 });
 
 const blog = defineCollection({

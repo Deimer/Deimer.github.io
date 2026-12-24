@@ -16,7 +16,8 @@ const locale = getLang(Astro.url) === 'es' ? 'es-CO' : 'en-US';
                 date.toLocaleDateString(locale, {
                     year: 'numeric',
                     month: 'long',
-                    day: 'numeric'
+                    day: 'numeric',
+                    timeZone: 'UTC'
                 })
             }
         </time>

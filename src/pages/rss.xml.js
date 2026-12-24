@@ -11,7 +11,7 @@ export async function GET(context) {
         items: posts.map((post) => ({
             title: post.data.title,
             description: post.data.description,
-            link: `/blog/${post.id}/`,
+            link: post.data.externalUrl ?? `/blog/${post.id}/`,
             pubDate: post.data.publishDate,
             categories: post.data.tags
         }))
