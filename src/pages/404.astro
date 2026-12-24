@@ -1,0 +1,177 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+
+const text = {
+    en: {
+        title: "Portfolio isn't responding",
+        body: "The page you're looking for doesn't exist or has moved. You can close it and go back to the home screen, or wait.",
+        waiting: 'Waiting…',
+        waited: 'We waited, but this page still doesn\u2019t exist.',
+        close: 'Close app',
+        wait: 'Wait',
+        home: 'Go to home',
+        code: 'Error 404',
+        home_href: '/'
+    },
+    es: {
+        title: 'Portafolio no responde',
+        body: 'La página que buscas no existe o cambió de lugar. Puedes cerrarla y volver al inicio, o esperar.',
+        waiting: 'Esperando…',
+        waited: 'Esperamos, pero esta página sigue sin existir.',
+        close: 'Cerrar app',
+        wait: 'Esperar',
+        home: 'Ir al inicio',
+        code: 'Error 404',
+        home_href: '/es/'
+    }
+};
+---
+
+<!doctype html>
+<html lang="en" class="antialiased">
+    <head>
+        <BaseHead title="404" description="Page not found" />
+        <meta name="robots" content="noindex" />
+        <script is:inline>
+            try {
+                if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch {}
+        </script>
+    </head>
+    <body class="bg-surface text-on-surface">
+        <main class="anr relative flex min-h-screen items-center justify-center px-6 py-16">
+            <div class="anr-backdrop" aria-hidden="true">
+                <div class="anr-app">
+                    <div class="anr-bar"></div>
+                    <div class="anr-line w-2/3"></div>
+                    <div class="anr-line w-1/2"></div>
+                    <div class="anr-card"></div>
+                    <div class="anr-line w-3/4"></div>
+                    <div class="anr-line w-2/5"></div>
+                </div>
+            </div>
+
+            <section role="alertdialog" aria-labelledby="anr-title" aria-describedby="anr-body" class="anr-dialog relative z-10 w-full max-w-[300px] rounded-[28px] bg-surface-high p-6 shadow-2xl">
+                <svg class="text-on-surface-variant mx-auto mb-4 h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M6 2h12M6 22h12M7 2c0 5 5 6 5 10s-5 5-5 10M17 2c0 5-5 6-5 10s5 5 5 10" stroke-linecap="round" />
+                </svg>
+                <h1 id="anr-title" class="font-headline text-center text-2xl leading-tight" data-t="title">{text.en.title}</h1>
+                <p id="anr-body" class="text-on-surface-variant mt-4 text-sm leading-relaxed" data-t="body">{text.en.body}</p>
+                <div class="anr-progress mt-5 hidden items-center gap-3 text-sm" aria-live="polite">
+                    <span class="anr-spinner" aria-hidden="true"></span>
+                    <span data-t="waiting">{text.en.waiting}</span>
+                </div>
+                <div class="mt-6 flex justify-end gap-2">
+                    <button type="button" class="anr-wait text-primary hover:bg-primary/8 h-10 cursor-pointer rounded-full px-4 text-sm font-medium" data-t="wait">{text.en.wait}</button>
+                    <a href="/" class="anr-close text-primary hover:bg-primary/8 inline-flex h-10 items-center rounded-full px-4 text-sm font-medium" data-t="close">{text.en.close}</a>
+                </div>
+                <p class="text-on-surface-variant/70 mt-4 text-center font-mono text-xs" data-t="code">{text.en.code}</p>
+            </section>
+        </main>
+
+        <script is:inline define:vars={{ text }}>
+            var lang = location.pathname.indexOf('/es/') === 0 || location.pathname === '/es' ? 'es' : 'en';
+            var t = text[lang];
+            document.documentElement.lang = lang;
+            document.title = t.title + ' | Deymer Villa';
+            document.querySelectorAll('[data-t]').forEach(function (el) {
+                el.textContent = t[el.getAttribute('data-t')];
+            });
+            var close = document.querySelector('.anr-close');
+            close.setAttribute('href', t.home_href);
+            var wait = document.querySelector('.anr-wait');
+            var progress = document.querySelector('.anr-progress');
+            var body = document.getElementById('anr-body');
+            wait.addEventListener('click', function () {
+                wait.disabled = true;
+                wait.classList.add('opacity-40');
+                progress.classList.remove('hidden');
+                progress.classList.add('flex');
+                setTimeout(function () {
+                    progress.classList.add('hidden');
+                    progress.classList.remove('flex');
+                    body.textContent = t.waited;
+                    wait.remove();
+                    close.textContent = t.home;
+                    close.focus();
+                }, 2200);
+            });
+        </script>
+
+        <style>
+            .anr-backdrop {
+                position: fixed;
+                inset: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                pointer-events: none;
+            }
+            .anr-app {
+                width: min(360px, 80vw);
+                height: min(640px, 80vh);
+                border-radius: 40px;
+                border: 10px solid var(--color-on-surface);
+                background: var(--color-surface-low);
+                padding: 48px 22px;
+                display: flex;
+                flex-direction: column;
+                gap: 14px;
+                opacity: 0.35;
+                filter: blur(1.5px);
+            }
+            .anr-bar {
+                height: 22px;
+                width: 45%;
+                border-radius: 8px;
+                background: var(--color-outline-variant);
+            }
+            .anr-line {
+                height: 12px;
+                border-radius: 6px;
+                background: var(--color-outline-variant);
+            }
+            .anr-card {
+                height: 140px;
+                border-radius: 24px;
+                background: var(--color-secondary-container);
+            }
+            .anr::before {
+                content: '';
+                position: fixed;
+                inset: 0;
+                background: rgb(0 0 0 / 0.32);
+            }
+            .anr-dialog {
+                animation: anr-in 380ms cubic-bezier(0.2, 0, 0, 1) both;
+            }
+            .anr-spinner {
+                width: 20px;
+                height: 20px;
+                border-radius: 50%;
+                border: 3px solid var(--color-secondary-container);
+                border-top-color: var(--color-primary);
+                animation: anr-spin 0.9s linear infinite;
+            }
+            @keyframes anr-in {
+                from {
+                    opacity: 0;
+                    transform: scale(0.92);
+                }
+            }
+            @keyframes anr-spin {
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .anr-dialog,
+                .anr-spinner {
+                    animation: none;
+                }
+            }
+        </style>
+    </body>
+</html>

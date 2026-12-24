@@ -30,6 +30,12 @@ export function switchLangPath(url: URL, to: Lang): string {
 
 const ui = {
     en: {
+        'github.title': 'More on GitHub',
+        'github.sub': 'My featured public repositories, updated automatically.',
+        'github.profile': 'View GitHub profile',
+        'github.stars': 'Stars',
+        'github.updated': 'Updated {date}',
+        'github.noDescription': 'No description yet.',
         'nav.home': 'Home',
         'nav.projects': 'Projects',
         'nav.experiences': 'Experience',
@@ -135,6 +141,12 @@ const ui = {
         'screens.label': 'App screens'
     },
     es: {
+        'github.title': 'Más en GitHub',
+        'github.sub': 'Mis repositorios públicos destacados, actualizados automáticamente.',
+        'github.profile': 'Ver perfil de GitHub',
+        'github.stars': 'Estrellas',
+        'github.updated': 'Actualizado {date}',
+        'github.noDescription': 'Sin descripción por ahora.',
         'nav.home': 'Inicio',
         'nav.projects': 'Proyectos',
         'nav.experiences': 'Experiencia',

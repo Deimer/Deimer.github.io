@@ -1,0 +1,54 @@
+---
+import siteConfig from '../data/site-config';
+import { profile, profileEs } from '../data/profile';
+import { getLang } from '../i18n';
+
+const lang = getLang(Astro.url);
+const site = siteConfig.website;
+const avatar = new URL(siteConfig.avatar.src.src, site).toString();
+
+const person = {
+    '@type': 'Person',
+    '@id': `${site}/#person`,
+    name: profile.fullName,
+    alternateName: 'Deymer Villa',
+    jobTitle: lang === 'es' ? profileEs.role : profile.role,
+    url: site,
+    image: avatar,
+    email: `mailto:${profile.email}`,
+    address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Barranquilla',
+        addressRegion: 'Atlántico',
+        addressCountry: 'CO'
+    },
+    alumniOf: {
+        '@type': 'CollegeOrUniversity',
+        name: 'Universidad de la Costa CUC'
+    },
+    worksFor: {
+        '@type': 'Organization',
+        name: 'Arkano Software'
+    },
+    knowsAbout: ['Android', 'Kotlin', 'Jetpack Compose', 'Clean Architecture', 'Kotlin Multiplatform', 'Mobile Software Engineering'],
+    knowsLanguage: ['es', 'en'],
+    sameAs: siteConfig.socialLinks.map((link) => link.href)
+};
+
+const graph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+        person,
+        {
+            '@type': 'WebSite',
+            '@id': `${site}/#website`,
+            url: site,
+            name: siteConfig.title,
+            inLanguage: lang === 'es' ? 'es-CO' : 'en-US',
+            author: { '@id': `${site}/#person` }
+        }
+    ]
+};
+---
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(graph)} />

@@ -15,6 +15,8 @@ export type Props = {
 
 import { getLang, switchLangPath } from '../i18n';
 import { siteDescription } from '../data/hero';
+import { googleSiteVerification } from '../data/seo';
+import StructuredData from './StructuredData.astro';
 
 const lang = getLang(Astro.url);
 const { description = siteDescription[lang], pageType = 'website' } = Astro.props;
@@ -69,8 +71,15 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 <!-- Low Priority Global Metadata -->
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link rel="alternate" type="application/rss+xml" href="/rss.xml" title="RSS" />
+<link rel="manifest" href={lang === 'es' ? '/manifest-es.webmanifest' : '/manifest.webmanifest'} />
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6fbf3" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#18120b" />
+{googleSiteVerification && <meta name="google-site-verification" content={googleSiteVerification} />}
+<StructuredData />
 
 <!-- Page Metadata -->
 <link rel="canonical" href={canonicalURL} />

@@ -28,6 +28,13 @@ const lang = getLang(Astro.url);
         <ClientRouter />
         <Analytics />
         <script is:inline src="/theme-toggle.js"></script>
+        <script is:inline>
+            if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
+                window.addEventListener('load', function () {
+                    navigator.serviceWorker.register('/sw.js').catch(function () {});
+                });
+            }
+        </script>
     </head>
     <body class="bg-surface text-on-surface">
         <div class="flex min-h-screen flex-col px-4 md:px-8">
