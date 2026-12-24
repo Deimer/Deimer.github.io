@@ -13,7 +13,7 @@ export default defineConfig({
     integrations: [
         mdx(),
         sitemap({
-            filter: (page) => !page.includes('/offline/'),
+            filter: (page) => !page.includes('/offline/') && !page.includes('/cv/'),
             i18n: {
                 defaultLocale: 'en',
                 locales: { en: 'en-US', es: 'es-CO' }

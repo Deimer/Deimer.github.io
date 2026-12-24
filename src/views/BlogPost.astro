@@ -1,0 +1,65 @@
+---
+import { render } from 'astro:content';
+import PageHeader from '../components/PageHeader.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getLang, localizePath, useTranslations } from '../i18n';
+import { readingMinutes, type BlogPost } from '../i18n/blog';
+import { profile } from '../data/profile';
+import siteConfig from '../data/site-config';
+
+type Props = { post: BlogPost; newer: BlogPost | null; older: BlogPost | null };
+
+const lang = getLang(Astro.url);
+const t = useTranslations(lang);
+const { post, newer, older } = Astro.props;
+const { Content } = await render(post);
+const url = new URL(Astro.url.pathname, Astro.site).toString();
+const article = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.data.title,
+    description: post.data.description,
+    datePublished: post.data.publishDate.toISOString(),
+    dateModified: (post.data.updatedDate ?? post.data.publishDate).toISOString(),
+    inLanguage: lang === 'es' ? 'es-CO' : 'en-US',
+    mainEntityOfPage: url,
+    author: { '@type': 'Person', '@id': `${siteConfig.website}/#person`, name: profile.fullName, url: siteConfig.website },
+    keywords: post.data.tags.join(', ')
+};
+---
+
+<BaseLayout title={post.data.title} description={post.data.description} pageType="article">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(article)} />
+    <article class="mx-auto mb-16 max-w-3xl sm:mb-24">
+        <PageHeader title={post.data.title} backHref={localizePath('/blog', lang)} backLabel={t('blog.all')}>
+            <p class="text-on-surface-variant mt-3 text-sm">
+                <FormattedDate date={post.data.publishDate} />
+                <span aria-hidden="true"> · </span>
+                {t('blog.minutes', { n: readingMinutes(post.body) })}
+            </p>
+            <p class="mt-5 text-lg leading-relaxed">{post.data.description}</p>
+        </PageHeader>
+        <div class="prose sm:prose-lg max-w-none">
+            <Content />
+        </div>
+    </article>
+    {
+        (newer || older) && (
+            <nav class="mx-auto mb-16 grid max-w-3xl gap-4 sm:mb-24 sm:grid-cols-2" aria-label={t('blog.more')}>
+                {older && (
+                    <a href={localizePath(`/blog/${older.id}`, lang)} class="bg-surface-low hover:bg-surface-container rounded-3xl p-5">
+                        <span class="text-on-surface-variant text-xs">{t('blog.older')}</span>
+                        <span class="font-headline mt-1 block text-lg leading-tight">{older.data.title}</span>
+                    </a>
+                )}
+                {newer && (
+                    <a href={localizePath(`/blog/${newer.id}`, lang)} class="bg-surface-low hover:bg-surface-container rounded-3xl p-5 sm:text-right">
+                        <span class="text-on-surface-variant text-xs">{t('blog.newer')}</span>
+                        <span class="font-headline mt-1 block text-lg leading-tight">{newer.data.title}</span>
+                    </a>
+                )}
+            </nav>
+        )
+    }
+</BaseLayout>

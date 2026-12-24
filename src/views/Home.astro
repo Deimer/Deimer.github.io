@@ -3,6 +3,7 @@ import Button from '../components/Button.astro';
 import ExperiencePreview from '../components/ExperiencePreview.astro';
 import Hero from '../components/Hero.astro';
 import ProjectPreview from '../components/ProjectPreview.astro';
+import Recommendations from '../components/Recommendations.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { sortItemsByDateDesc } from '../utils/data-utils';
 import { getHero, siteDescription } from '../data/hero';
@@ -140,4 +141,5 @@ const pillars = [
             </section>
         )
     }
+    <Recommendations />
 </BaseLayout>

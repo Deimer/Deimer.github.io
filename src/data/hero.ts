@@ -16,6 +16,7 @@ const heroEs: Hero = {
     actions: [
         { text: 'Contáctame', href: '/es/contact' },
         { text: 'Ver proyectos', href: '/es/projects' },
+        { text: 'Descargar CV', href: '/cv/Deymer-Villa-CV-ES.pdf' },
         { text: 'GitHub', href: 'https://github.com/deimer' }
     ]
 };

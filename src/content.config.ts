@@ -92,4 +92,24 @@ const pagesEs = defineCollection({
         })
 });
 
-export const collections = { experiences, pages, projects, experiencesEs, projectsEs, pagesEs };
+const blogSchema = z.object({
+    title: z.string(),
+    description: z.string().min(15).max(200),
+    publishDate: z.coerce.date(),
+    updatedDate: z.coerce.date().optional(),
+    tags: z.array(z.string()).default([])
+});
+
+const blog = defineCollection({
+    loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog/en' }),
+    schema: blogSchema
+});
+
+const blogEs = defineCollection({
+    loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog/es' }),
+    schema: blogSchema
+});
+
+export const collections = {
+    blog,
+    blogEs, experiences, pages, projects, experiencesEs, projectsEs, pagesEs };

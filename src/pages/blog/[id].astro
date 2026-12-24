@@ -1,0 +1,8 @@
+---
+import View from '../../views/BlogPost.astro';
+import { blogDetailPaths } from '../../i18n/blog';
+export const getStaticPaths = () => blogDetailPaths('en');
+const props = Astro.props as any;
+---
+
+<View {...props} />

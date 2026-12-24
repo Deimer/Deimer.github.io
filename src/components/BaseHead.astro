@@ -73,7 +73,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
 <link rel="sitemap" href="/sitemap-index.xml" />
-<link rel="alternate" type="application/rss+xml" href="/rss.xml" title="RSS" />
+<link rel="alternate" type="application/rss+xml" href={lang === 'es' ? '/es/rss.xml' : '/rss.xml'} title="Blog RSS" />
 <link rel="manifest" href={lang === 'es' ? '/manifest-es.webmanifest' : '/manifest.webmanifest'} />
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6fbf3" />

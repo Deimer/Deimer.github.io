@@ -13,6 +13,9 @@ Escríbeme a [deimer215@gmail.com](mailto:deimer215@gmail.com) y te responderé 
 _Teléfono y WhatsApp:_  
 Llámame o escríbeme al [+57 3148374043](tel:+573148374043), o directamente por [WhatsApp](https://wa.me/573148374043).
 
+_Hoja de vida:_  
+Descarga mi CV en PDF en [español](/cv/Deymer-Villa-CV-ES.pdf) o en [inglés](/cv/Deymer-Villa-CV-EN.pdf), o [míralo en línea](/es/cv/).
+
 _Ubicación:_  
 Barranquilla - Atlántico, Colombia (UTC−5). Abierto a trabajo remoto.
 

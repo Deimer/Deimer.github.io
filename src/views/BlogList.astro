@@ -1,0 +1,43 @@
+---
+import PageHeader from '../components/PageHeader.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getLang, localizePath, useTranslations } from '../i18n';
+import { getPosts, readingMinutes } from '../i18n/blog';
+
+const lang = getLang(Astro.url);
+const t = useTranslations(lang);
+const posts = await getPosts(lang);
+---
+
+<BaseLayout title={t('blog.title')} description={t('blog.seo')}>
+    <PageHeader title={t('blog.title')} description={t('blog.description')} />
+    {
+        posts.length === 0 ? (
+            <p class="text-on-surface-variant mb-24">{t('blog.empty')}</p>
+        ) : (
+            <ul class="mb-16 flex flex-col gap-4 sm:mb-24">
+                {posts.map((post) => (
+                    <li>
+                        <a href={localizePath(`/blog/${post.id}`, lang)} class="bg-surface-low hover:bg-surface-container block rounded-3xl p-6 transition-colors sm:p-8">
+                            <p class="text-on-surface-variant text-sm">
+                                <FormattedDate date={post.data.publishDate} />
+                                <span aria-hidden="true"> · </span>
+                                {t('blog.minutes', { n: readingMinutes(post.body) })}
+                            </p>
+                            <h2 class="font-headline mt-2 text-2xl leading-tight sm:text-3xl">{post.data.title}</h2>
+                            <p class="text-on-surface-variant mt-3 max-w-2xl leading-relaxed">{post.data.description}</p>
+                            {post.data.tags.length > 0 && (
+                                <ul class="mt-4 flex flex-wrap gap-2">
+                                    {post.data.tags.map((tag) => (
+                                        <li class="border-outline-variant rounded-[8px] border px-2.5 py-1 text-xs font-medium">{tag}</li>
+                                    ))}
+                                </ul>
+                            )}
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        )
+    }
+</BaseLayout>

@@ -1,0 +1,294 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import { getHero } from '../data/hero';
+import { profile, profileEs } from '../data/profile';
+import { degrees, degreesEs } from '../data/education';
+import { technicalSections } from '../data/skills';
+import siteConfig from '../data/site-config';
+import { getLang, localizePath, useTranslations } from '../i18n';
+import { getLocalizedExperiences } from '../i18n/content';
+import { sortItemsByDateDesc, } from '../utils/data-utils';
+import { splitRoleCompany } from '../utils/common-utils';
+
+const lang = getLang(Astro.url);
+const es = lang === 'es';
+const t = useTranslations(lang);
+const hero = getHero(lang);
+const role = es ? profileEs.role : profile.role;
+const experiences = (await getLocalizedExperiences(lang)).sort(sortItemsByDateDesc);
+const detailed = experiences.slice(0, 9);
+const earlier = experiences.slice(9);
+const education = es ? degreesEs : degrees;
+const pdf = es ? '/cv/Deymer-Villa-CV-ES.pdf' : '/cv/Deymer-Villa-CV-EN.pdf';
+const linkedin = siteConfig.socialLinks?.find((link) => link.text === 'LinkedIn')?.href ?? '';
+const github = siteConfig.socialLinks?.find((link) => link.text === 'GitHub')?.href ?? '';
+const skillName = (item: string | { name: string }) => (typeof item === 'string' ? item : item.name);
+const L = es
+    ? { summary: 'Perfil', experience: 'Experiencia', earlier: 'Experiencia previa', skills: 'Habilidades técnicas', education: 'Educación', download: 'Descargar PDF', back: 'Volver al portafolio', portfolio: 'Portafolio' }
+    : { summary: 'Profile', experience: 'Experience', earlier: 'Earlier experience', skills: 'Technical skills', education: 'Education', download: 'Download PDF', back: 'Back to portfolio', portfolio: 'Portfolio' };
+---
+
+<!doctype html>
+<html lang={lang} class="antialiased">
+    <head>
+        <BaseHead title={es ? 'CV - Deymer Villa' : 'Resume - Deymer Villa'} description={es ? 'Hoja de vida de Deymer Villa, Ingeniero Android Senior.' : 'Resume of Deymer Villa, Senior Android Engineer.'} />
+    </head>
+    <body class="cv-body">
+        <nav class="cv-actions" aria-label="CV">
+            <a href={localizePath('/', lang)}>{L.back}</a>
+            <a href={pdf} download class="cv-primary">{L.download}</a>
+        </nav>
+
+        <article class="cv-page">
+            <header class="cv-header">
+                <div>
+                    <h1>{profile.fullName}</h1>
+                    <p class="cv-role">{role}</p>
+                </div>
+                <ul class="cv-contact">
+                    <li>{profile.location}</li>
+                    <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+                    <li><a href={`tel:+${profile.phoneDigits}`}>{profile.phone}</a></li>
+                    <li><a href={siteConfig.website}>deimer.github.io</a></li>
+                    {linkedin && <li><a href={linkedin}>{linkedin.replace('https://www.', '').replace(/\/$/, '')}</a></li>}
+                    {github && <li><a href={github}>{github.replace('https://', '')}</a></li>}
+                </ul>
+            </header>
+
+            <section>
+                <h2>{L.summary}</h2>
+                <p>{hero.subtitle} {hero.text}</p>
+            </section>
+
+            <section>
+                <h2>{L.experience}</h2>
+                {
+                    detailed.map((experience) => {
+                        const { role: jobRole, company } = splitRoleCompany(experience.data.title);
+                        return (
+                            <div class="cv-job">
+                                <div class="cv-job-head">
+                                    <h3>
+                                        {jobRole}
+                                        {company && <span> · {company}</span>}
+                                    </h3>
+                                    <span class="cv-period">{experience.period}</span>
+                                </div>
+                                {experience.data.excerpt && <p>{experience.data.excerpt}</p>}
+                            </div>
+                        );
+                    })
+                }
+            </section>
+
+            <section>
+                <h2>{L.earlier}</h2>
+                <ul class="cv-earlier">
+                    {
+                        earlier.map((experience) => {
+                            const { role: jobRole, company } = splitRoleCompany(experience.data.title);
+                            return (
+                                <li>
+                                    <span>
+                                        <strong>{jobRole}</strong>
+                                        {company && <> · {company}</>}
+                                    </span>
+                                    <span class="cv-period">{experience.period}</span>
+                                </li>
+                            );
+                        })
+                    }
+                </ul>
+            </section>
+
+            <section>
+                <h2>{L.skills}</h2>
+                <dl class="cv-skills">
+                    {
+                        technicalSections.flatMap((section) =>
+                            section.groups.map((group) => (
+                                <div>
+                                    <dt>{es ? (group.titleEs ?? group.title) : group.title}</dt>
+                                    <dd>{group.items.slice(0, 7).map(skillName).join(', ')}</dd>
+                                </div>
+                            ))
+                        )
+                    }
+                </dl>
+            </section>
+
+            <section>
+                <h2>{L.education}</h2>
+                {
+                    education.map((item) => (
+                        <div class="cv-job">
+                            <div class="cv-job-head">
+                                <h3>
+                                    {item.title}
+                                    <span> · {item.institution}</span>
+                                </h3>
+                                <span class="cv-period">{item.period}</span>
+                            </div>
+                            {item.details?.[1] && <p>{item.details[1]}</p>}
+                        </div>
+                    ))
+                }
+            </section>
+        </article>
+
+        <style is:global>
+            .cv-body {
+                background: var(--color-surface-container);
+                color: #1a1c1a;
+                font-family: var(--font-sans);
+                padding: 24px 12px 48px;
+            }
+            .cv-actions {
+                max-width: 210mm;
+                margin: 0 auto 16px;
+                display: flex;
+                justify-content: space-between;
+                gap: 12px;
+                font-size: 14px;
+            }
+            .cv-actions a {
+                display: inline-flex;
+                align-items: center;
+                height: 40px;
+                padding: 0 20px;
+                border-radius: 999px;
+                color: var(--color-on-surface);
+                border: 1px solid var(--color-outline);
+            }
+            .cv-actions .cv-primary {
+                background: var(--color-primary);
+                color: var(--color-on-primary);
+                border-color: transparent;
+                font-weight: 500;
+            }
+            .cv-page {
+                max-width: 210mm;
+                margin: 0 auto;
+                background: #fff;
+                padding: 16mm 16mm 14mm;
+                box-shadow: 0 2px 16px rgb(0 0 0 / 0.08);
+                font-size: 10pt;
+                line-height: 1.45;
+            }
+            .cv-page a {
+                color: inherit;
+                text-decoration: none;
+            }
+            .cv-header {
+                display: flex;
+                justify-content: space-between;
+                gap: 16px;
+                padding-bottom: 12px;
+                border-bottom: 2px solid #1f6c3f;
+            }
+            .cv-header h1 {
+                font-size: 24pt;
+                line-height: 1.05;
+                font-weight: 700;
+                letter-spacing: -0.02em;
+            }
+            .cv-role {
+                margin-top: 4px;
+                font-size: 12pt;
+                color: #1f6c3f;
+                font-weight: 600;
+            }
+            .cv-contact {
+                text-align: right;
+                font-size: 8.5pt;
+                color: #424842;
+                line-height: 1.5;
+            }
+            .cv-page section {
+                margin-top: 14px;
+            }
+            .cv-page h2 {
+                break-after: avoid;
+                font-size: 9pt;
+                font-weight: 700;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                color: #1f6c3f;
+                margin-bottom: 6px;
+            }
+            .cv-job {
+                margin-bottom: 8px;
+                break-inside: avoid;
+            }
+            .cv-job-head {
+                display: flex;
+                justify-content: space-between;
+                align-items: baseline;
+                gap: 12px;
+            }
+            .cv-job h3 {
+                font-size: 10.5pt;
+                font-weight: 650;
+            }
+            .cv-job h3 span {
+                font-weight: 400;
+                color: #424842;
+            }
+            .cv-job p {
+                margin-top: 2px;
+                color: #303530;
+            }
+            .cv-period {
+                white-space: nowrap;
+                font-size: 8.5pt;
+                color: #5c625c;
+            }
+            .cv-earlier {
+                break-inside: avoid;
+            }
+            .cv-earlier li {
+                display: flex;
+                justify-content: space-between;
+                gap: 12px;
+                padding: 1px 0;
+            }
+            .cv-earlier strong {
+                font-weight: 600;
+            }
+            .cv-skills {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 4px 20px;
+            }
+            .cv-skills div {
+                break-inside: avoid;
+            }
+            .cv-skills dt {
+                font-weight: 600;
+                font-size: 9pt;
+            }
+            .cv-skills dd {
+                font-size: 9pt;
+                color: #303530;
+            }
+            @page {
+                size: A4;
+                margin: 12mm 0;
+            }
+            @media print {
+                .cv-body {
+                    background: #fff;
+                    padding: 0;
+                }
+                .cv-actions {
+                    display: none;
+                }
+                .cv-page {
+                    box-shadow: none;
+                    max-width: none;
+                    padding: 2mm 15mm 0;
+                }
+            }
+        </style>
+    </body>
+</html>

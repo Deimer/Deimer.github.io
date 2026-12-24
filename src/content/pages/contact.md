@@ -13,6 +13,9 @@ Feel free to drop me an email at [deimer215@gmail.com](mailto:deimer215@gmail.co
 _Phone & WhatsApp:_  
 Call or message me at [+57 3148374043](tel:+573148374043), or write to me directly on [WhatsApp](https://wa.me/573148374043).
 
+_Resume:_  
+Download my CV as a PDF in [English](/cv/Deymer-Villa-CV-EN.pdf) or [Spanish](/cv/Deymer-Villa-CV-ES.pdf), or [view it online](/cv/).
+
 _Location:_  
 Barranquilla - Atlántico, Colombia (UTC−5). Open to remote work.
 

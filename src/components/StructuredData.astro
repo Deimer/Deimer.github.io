@@ -5,7 +5,7 @@ import { getLang } from '../i18n';
 
 const lang = getLang(Astro.url);
 const site = siteConfig.website;
-const avatar = new URL(siteConfig.avatar.src.src, site).toString();
+const avatar = new URL('/icons/icon-512.png', site).toString();
 
 const person = {
     '@type': 'Person',
@@ -32,7 +32,7 @@ const person = {
     },
     knowsAbout: ['Android', 'Kotlin', 'Jetpack Compose', 'Clean Architecture', 'Kotlin Multiplatform', 'Mobile Software Engineering'],
     knowsLanguage: ['es', 'en'],
-    sameAs: siteConfig.socialLinks.map((link) => link.href)
+    sameAs: (siteConfig.socialLinks ?? []).map((link) => link.href)
 };
 
 const graph = {

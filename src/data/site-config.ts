@@ -35,6 +35,10 @@ const siteConfig: SiteConfig = {
         {
             text: 'Skills',
             href: '/skills'
+        },
+        {
+            text: 'Blog',
+            href: '/blog'
         }
     ],
     footerNavLinks: [
@@ -83,6 +87,10 @@ const siteConfig: SiteConfig = {
             {
                 text: 'View projects',
                 href: '/projects'
+            },
+            {
+                text: 'Download CV',
+                href: '/cv/Deymer-Villa-CV-EN.pdf'
             },
             {
                 text: 'GitHub',
