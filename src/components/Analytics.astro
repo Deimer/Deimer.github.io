@@ -14,7 +14,7 @@ const endpoint = `${base}/count`;
                 document.addEventListener('astro:page-load', function () {
                     var tries = 0;
                     var send = function () {
-                        if (location.hash === '#stats' || (window.localStorage && localStorage.getItem('skipgc') === 't')) return;
+                        if (location.hash.indexOf('#stats') === 0 || (window.localStorage && localStorage.getItem('skipgc') === 't')) return;
                         if (window.goatcounter && window.goatcounter.count) {
                             window.goatcounter.count({ path: location.pathname });
                         } else if (tries++ < 20) {
@@ -29,13 +29,13 @@ const endpoint = `${base}/count`;
                     var KEY = 'owner-stats';
                     var store = window.localStorage;
                     if (!store) return;
-                    if (location.hash === '#stats') {
-                        if (store.getItem(KEY) === 't') {
-                            store.removeItem(KEY);
-                            store.removeItem('skipgc');
-                        } else {
+                    if (location.hash === '#stats' || location.hash === '#stats-off') {
+                        if (location.hash === '#stats') {
                             store.setItem(KEY, 't');
                             store.setItem('skipgc', 't');
+                        } else {
+                            store.removeItem(KEY);
+                            store.removeItem('skipgc');
                         }
                         history.replaceState(history.state, '', location.pathname + location.search);
                     }
@@ -74,7 +74,7 @@ const endpoint = `${base}/count`;
                 };
                 document.addEventListener('astro:page-load', ownerStats);
                 window.addEventListener('hashchange', function () {
-                    if (location.hash === '#stats') ownerStats();
+                    if (location.hash === '#stats' || location.hash === '#stats-off') ownerStats();
                 });
             </script>
         </>
