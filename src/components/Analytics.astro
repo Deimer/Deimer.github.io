@@ -2,7 +2,8 @@
 import { goatcounterCode } from '../data/analytics';
 
 const enabled = import.meta.env.PROD && goatcounterCode.length > 0;
-const endpoint = `https://${goatcounterCode}.goatcounter.com/count`;
+const base = `https://${goatcounterCode}.goatcounter.com`;
+const endpoint = `${base}/count`;
 ---
 
 {
@@ -20,6 +21,59 @@ const endpoint = `https://${goatcounterCode}.goatcounter.com/count`;
                         }
                     };
                     send();
+                });
+            </script>
+            <script is:inline define:vars={{ base }}>
+                var ownerStats = function () {
+                    var KEY = 'owner-stats';
+                    var store = window.localStorage;
+                    if (!store) return;
+                    if (location.hash === '#stats') {
+                        if (store.getItem(KEY) === 't') {
+                            store.removeItem(KEY);
+                            store.removeItem('skipgc');
+                        } else {
+                            store.setItem(KEY, 't');
+                            store.setItem('skipgc', 't');
+                        }
+                        history.replaceState(history.state, '', location.pathname + location.search);
+                    }
+                    var old = document.getElementById('owner-stats');
+                    if (old) old.remove();
+                    if (store.getItem(KEY) !== 't') return;
+
+                    var es = document.documentElement.lang === 'es';
+                    var nf = new Intl.NumberFormat(es ? 'es-CO' : 'en-US');
+                    var box = document.createElement('a');
+                    box.id = 'owner-stats';
+                    box.href = base;
+                    box.target = '_blank';
+                    box.rel = 'noopener';
+                    box.title = es ? 'Solo visible en tu navegador · abrir GoatCounter' : 'Only visible in your browser · open GoatCounter';
+                    box.style.cssText = 'position:fixed;left:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:var(--color-inverse-surface);color:var(--color-inverse-on-surface);font:500 13px/1.2 var(--font-sans);text-decoration:none;box-shadow:0 4px 16px rgb(0 0 0 / .18)';
+                    box.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span data-total>…</span><span style="opacity:.4">|</span><span data-page>…</span>';
+                    document.body.appendChild(box);
+
+                    var get = function (path) {
+                        return fetch(base + '/counter/' + encodeURIComponent(path) + '.json')
+                            .then(function (r) { return r.ok ? r.json() : r.status === 404 ? { count: '0' } : null; })
+                            .catch(function () { return null; });
+                    };
+                    var label = function (data, single, plural) {
+                        if (!data) return '—';
+                        var n = parseInt(String(data.count).replace(/\D/g, ''), 10) || 0;
+                        return nf.format(n) + ' ' + (n === 1 ? single : plural);
+                    };
+                    get('TOTAL').then(function (d) {
+                        box.querySelector('[data-total]').textContent = label(d, es ? 'visita en total' : 'visit in total', es ? 'visitas en total' : 'visits in total');
+                    });
+                    get(location.pathname).then(function (d) {
+                        box.querySelector('[data-page]').textContent = label(d, es ? 'en esta página' : 'on this page', es ? 'en esta página' : 'on this page');
+                    });
+                };
+                document.addEventListener('astro:page-load', ownerStats);
+                window.addEventListener('hashchange', function () {
+                    if (location.hash === '#stats') ownerStats();
                 });
             </script>
         </>
