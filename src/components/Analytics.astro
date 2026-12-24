@@ -1,0 +1,27 @@
+---
+import { goatcounterCode } from '../data/analytics';
+
+const enabled = import.meta.env.PROD && goatcounterCode.length > 0;
+const endpoint = `https://${goatcounterCode}.goatcounter.com/count`;
+---
+
+{
+    enabled && (
+        <>
+            <script is:inline async data-goatcounter={endpoint} data-goatcounter-settings='{"no_onload":true}' src="https://gc.zgo.at/count.js"></script>
+            <script is:inline>
+                document.addEventListener('astro:page-load', function () {
+                    var tries = 0;
+                    var send = function () {
+                        if (window.goatcounter && window.goatcounter.count) {
+                            window.goatcounter.count({ path: location.pathname });
+                        } else if (tries++ < 20) {
+                            setTimeout(send, 300);
+                        }
+                    };
+                    send();
+                });
+            </script>
+        </>
+    )
+}

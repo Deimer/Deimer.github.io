@@ -5,7 +5,7 @@ seo:
   description: Términos de uso, propiedad intelectual y tratamiento de datos personales del portafolio de Deymer Villa, según la ley colombiana.
 ---
 
-**Última actualización: 12 de diciembre de 2026**
+**Última actualización: 23 de diciembre de 2026**
 
 Estos Términos y condiciones (los "Términos") regulan el acceso y uso del sitio web [deimer.github.io](https://deimer.github.io), en todas sus versiones de idioma (el "Sitio"). Léelos con atención. Si no estás de acuerdo con ellos, no uses el Sitio.
 
@@ -111,7 +111,8 @@ Deymer Villa Pedraza, con los datos de contacto indicados en el punto 1.
 
 ### 11.2 Qué datos se recogen
 
-- **El Sitio no tiene formularios, no usa cookies, no tiene analítica ni rastreadores** y no crea perfiles de los visitantes.
+- **El Sitio no tiene formularios, no usa cookies ni rastreadores publicitarios** y no crea perfiles de los visitantes.
+- Para conocer cuántas personas visitan el Sitio se usa **[GoatCounter](https://www.goatcounter.com)**, un servicio de estadísticas que no usa cookies ni guarda datos personales. Registra datos agregados como la página visitada, el sitio de procedencia, el país aproximado, el navegador y el tamaño de pantalla. Para distinguir visitas únicas usa un identificador anónimo y temporal que no permite identificarte. Estas estadísticas solo las ve el Titular y se rigen también por la [Política de privacidad de GoatCounter](https://www.goatcounter.com/privacy).
 - Tu navegador guarda localmente tu preferencia de **tema claro u oscuro** (almacenamiento local). Ese dato no sale de tu dispositivo y puedes borrarlo desde la configuración del navegador.
 - El Sitio está alojado en **GitHub Pages**. GitHub, como proveedor independiente, puede registrar datos técnicos como la dirección IP por razones de seguridad, conforme a su [Declaración de privacidad](https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement). El Titular no tiene acceso a esos registros.
 - Si escribes voluntariamente al Titular por correo, teléfono, WhatsApp o redes sociales, recibirá los datos que tú decidas compartir (por ejemplo, nombre, correo, teléfono y el contenido del mensaje).

@@ -5,7 +5,7 @@ seo:
   description: Terms of use, intellectual property and personal data policy for Deymer Villa's portfolio, under Colombian law and international treaties.
 ---
 
-**Last updated: December 12, 2026**
+**Last updated: December 23, 2026**
 
 These Terms & Conditions (the "Terms") govern access to and use of the website [deimer.github.io](https://deimer.github.io), in all its language versions (the "Site"). Please read them carefully. If you do not agree with them, do not use the Site.
 
@@ -111,7 +111,8 @@ Deymer Villa Pedraza, with the contact details in section 1.
 
 ### 11.2 What data is collected
 
-- **The Site has no forms, uses no cookies, no analytics and no trackers**, and does not profile visitors.
+- **The Site has no forms, uses no cookies and no advertising trackers**, and does not profile visitors.
+- To know how many people visit the Site, it uses **[GoatCounter](https://www.goatcounter.com)**, a statistics service that uses no cookies and stores no personal data. It records aggregate data such as the page visited, the referring site, approximate country, browser and screen size. To tell unique visits apart it uses an anonymous, temporary identifier that cannot identify you. Only the Owner can see these statistics, which are also governed by the [GoatCounter Privacy Policy](https://www.goatcounter.com/privacy).
 - Your browser stores your **light or dark theme** preference locally (local storage). This never leaves your device and you can clear it from your browser settings.
 - The Site is hosted on **GitHub Pages**. GitHub, as an independent provider, may log technical data such as IP addresses for security purposes, under its [Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). The Owner has no access to those logs.
 - If you voluntarily contact the Owner by email, phone, WhatsApp or social media, he will receive the data you choose to share (for example, your name, email, phone number and message).
