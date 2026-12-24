@@ -44,11 +44,11 @@ const sections: { title: string; items: EducationItem[] }[] = [
                                 </svg>
                             </span>
                             <div class="min-w-0">
-                                <p class="text-sm opacity-80">{item.period}</p>
+                                <p class="text-sm">{item.period}</p>
                                 <h3 class="font-headline mt-1 text-xl leading-tight sm:text-2xl">{item.title}</h3>
                                 <p class="mt-1 text-sm font-medium">
                                     {item.institution}
-                                    {item.location && <span class="font-normal opacity-80">, {item.location}</span>}
+                                    {item.location && <span class="font-normal">, {item.location}</span>}
                                 </p>
                                 {item.details && item.details.length > 0 && (
                                     <ul class="mt-3 list-disc space-y-1 pl-5 text-sm leading-relaxed opacity-90">

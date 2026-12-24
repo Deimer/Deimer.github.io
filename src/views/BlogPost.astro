@@ -14,6 +14,8 @@ const lang = getLang(Astro.url);
 const t = useTranslations(lang);
 const { post, newer, older } = Astro.props;
 const { Content } = await render(post);
+const shareImages = import.meta.glob<{ default: ImageMetadata }>('../assets/images/og/blog/*.png', { eager: true });
+const shareImage = shareImages[`../assets/images/og/blog/${post.id}-${lang}.png`]?.default;
 const url = new URL(Astro.url.pathname, Astro.site).toString();
 const article = {
     '@context': 'https://schema.org',
@@ -29,7 +31,7 @@ const article = {
 };
 ---
 
-<BaseLayout title={post.data.title} description={post.data.description} pageType="article">
+<BaseLayout title={post.data.title} description={post.data.description} pageType="article" image={shareImage ? { src: shareImage, alt: post.data.title } : undefined}>
     <script is:inline type="application/ld+json" set:html={JSON.stringify(article)} />
     <article class="mx-auto mb-16 max-w-3xl sm:mb-24">
         <PageHeader title={post.data.title} backHref={localizePath('/blog', lang)} backLabel={t('blog.all')}>

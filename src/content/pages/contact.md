@@ -21,6 +21,6 @@ Barranquilla - Atlántico, Colombia (UTC−5). Open to remote work.
 
 _Social Media & Professional Networks:_  
 You can also connect with me across my active profiles:
-* **GitHub:** Find my open-source projects and code samples at [https://github.com/deimer](https://github.com/deimer).
-* **LinkedIn:** Connect professionally at [https://www.linkedin.com/in/deimer](https://www.linkedin.com/in/deimer).
-* **Instagram:** Follow or send a direct message on [https://www.instagram.com/deimer.llosehp/](https://www.instagram.com/deimer.llosehp/).
+* **GitHub:** Find my open-source projects and code samples on [my GitHub profile (@deimer)](https://github.com/deimer).
+* **LinkedIn:** Connect professionally on [my LinkedIn profile](https://www.linkedin.com/in/deimer).
+* **Instagram:** Follow or send a direct message on [Instagram (@deimer.llosehp)](https://www.instagram.com/deimer.llosehp/).

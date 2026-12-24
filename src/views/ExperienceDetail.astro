@@ -108,7 +108,7 @@ const shareUrl = new URL(Astro.url.pathname, Astro.site).href;
             <Content />
         </div>
         <div class="mx-auto mt-10 flex max-w-3xl justify-end">
-            <Button class="copy-url-button" variant="tonal" aria-label={t('experiences.copyLink')} data-url={shareUrl}>{t('experiences.share')}</Button>
+            <Button class="copy-url-button" variant="tonal" title={t('experiences.copyLink')} data-url={shareUrl}>{t('experiences.share')}</Button>
         </div>
     </article>
     {

@@ -192,9 +192,16 @@ void main(){
         };
     }
 
-    document.addEventListener('astro:page-load', async () => {
+    document.addEventListener('astro:page-load', () => {
         current?.cleanup();
-        current = await init();
+        current = null;
+        if (document.querySelector('.depth-photo') === null) return;
+        const events = ['pointermove', 'scroll', 'touchstart', 'keydown'] as const;
+        const start = async () => {
+            events.forEach((name) => window.removeEventListener(name, start));
+            current = await init();
+        };
+        events.forEach((name) => window.addEventListener(name, start, { passive: true, once: true }));
     });
     document.addEventListener('astro:before-swap', () => {
         current?.cleanup();

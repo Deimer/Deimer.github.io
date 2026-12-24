@@ -24,6 +24,26 @@ const lang = getLang(Astro.url);
                     document.documentElement.classList.add('dark');
                 }
             } catch {}
+            (function () {
+                var applySeedCss = function () {
+                    try {
+                        var css = localStorage.getItem('seed-css');
+                        var style = document.getElementById('dynamic-color');
+                        if (css === null) {
+                            if (style) style.remove();
+                            return;
+                        }
+                        if (style === null) {
+                            style = document.createElement('style');
+                            style.id = 'dynamic-color';
+                            document.head.appendChild(style);
+                        }
+                        style.textContent = css;
+                    } catch {}
+                };
+                applySeedCss();
+                document.addEventListener('astro:after-swap', applySeedCss);
+            })();
         </script>
         <ClientRouter />
         <Analytics />

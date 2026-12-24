@@ -3,6 +3,7 @@ import siteConfig from '../data/site-config';
 import CustomImage from './CustomImage.astro';
 import NavLink from './NavLink.astro';
 import ThemeToggle from './ThemeToggle.astro';
+import ColorPicker from './ColorPicker.astro';
 import { getLang, localizePath, navKeyByHref, switchLangPath, useTranslations } from '../i18n';
 
 const lang = getLang(Astro.url);
@@ -58,13 +59,15 @@ const navLinks = siteConfig.headerNavLinks ?? [];
                 href={switchLangPath(Astro.url, otherLang)}
                 hreflang={otherLang}
                 lang={otherLang}
-                aria-label={t('nav.language')}
+                title={t('nav.language')}
                 data-astro-reload
             >
-                <span class:list={[lang === 'en' ? 'text-on-surface' : 'text-on-surface-variant opacity-60']}>EN</span>
-                <span class="text-outline mx-1">/</span>
-                <span class:list={[lang === 'es' ? 'text-on-surface' : 'text-on-surface-variant opacity-60']}>ES</span>
+                <span class:list={[lang === 'en' ? 'text-on-surface' : 'text-on-surface-variant font-normal']}>EN</span>
+                <span class="text-on-surface-variant mx-1" aria-hidden="true">/</span>
+                <span class:list={[lang === 'es' ? 'text-on-surface' : 'text-on-surface-variant font-normal']}>ES</span>
+                <span class="sr-only">{t('nav.language')}</span>
             </a>
+            <ColorPicker />
             <ThemeToggle label={t('nav.theme')} />
             {
                 navLinks.length > 0 && (

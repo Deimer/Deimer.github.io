@@ -73,7 +73,7 @@ const pillars = [
             </figcaption>
             <pre
                 class="overflow-x-auto px-4 py-5 font-mono text-[13px] leading-6 sm:text-sm"><code>{code.map((line, index) => (
-                <span class="flex"><span class="text-outline w-8 shrink-0 text-right select-none pr-4">{index + 1}</span><span>{line.map(([text, kind]) => kind ? <span class={tokenClass[kind]}>{text}</span> : text)}</span></span>
+                <span class="flex"><span class="text-on-surface-variant w-8 shrink-0 text-right select-none pr-4" aria-hidden="true">{index + 1}</span><span>{line.map(([text, kind]) => kind ? <span class={tokenClass[kind]}>{text}</span> : text)}</span></span>
             ))}</code></pre>
         </figure>
         <ul class="grid gap-4">

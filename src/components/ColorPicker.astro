@@ -1,0 +1,146 @@
+---
+import { getLang, useTranslations } from '../i18n';
+
+const t = useTranslations(getLang(Astro.url));
+const swatches = [
+    { hex: '#3DDC84', name: 'Android' },
+    { hex: '#E8A33D', name: t('color.amber') },
+    { hex: '#4285F4', name: t('color.blue') },
+    { hex: '#7C5CFF', name: t('color.violet') },
+    { hex: '#E8467C', name: t('color.pink') },
+    { hex: '#00A6A6', name: t('color.teal') }
+];
+---
+
+<div class="color-picker relative">
+    <button
+        type="button"
+        class="color-picker-toggle hover:bg-on-surface/8 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full transition-colors"
+        aria-label={t('color.open')}
+        aria-expanded="false"
+        aria-controls="color-picker-panel"
+    >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 3a9 9 0 0 0 0 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8Zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z" />
+        </svg>
+    </button>
+    <div
+        id="color-picker-panel"
+        class="color-picker-panel bg-surface-high border-outline-variant absolute top-12 right-0 z-50 hidden w-72 rounded-3xl border p-5 shadow-xl"
+        role="dialog"
+        aria-label={t('color.title')}
+    >
+        <p class="font-headline text-lg leading-tight">{t('color.title')}</p>
+        <p class="text-on-surface-variant mt-1 text-xs leading-relaxed">{t('color.sub')}</p>
+        <div class="mt-4 grid grid-cols-6 gap-2" role="radiogroup" aria-label={t('color.title')}>
+            {
+                swatches.map((swatch) => (
+                    <button
+                        type="button"
+                        role="radio"
+                        aria-checked="false"
+                        class="color-swatch h-9 w-9 cursor-pointer rounded-full ring-offset-2 ring-offset-[var(--color-surface-high)] transition-transform hover:scale-110"
+                        style={`background:${swatch.hex}`}
+                        data-seed={swatch.hex}
+                        aria-label={swatch.name}
+                        title={swatch.name}
+                    />
+                ))
+            }
+        </div>
+        <label class="mt-4 flex cursor-pointer items-center justify-between gap-3 text-sm">
+            <span>{t('color.custom')}</span>
+            <input type="color" class="color-custom h-9 w-14 cursor-pointer rounded-lg border-0 bg-transparent p-0" value="#3DDC84" />
+        </label>
+        <button type="button" class="color-reset text-primary hover:bg-primary/8 mt-3 h-9 w-full cursor-pointer rounded-full text-sm font-medium">
+            {t('color.reset')}
+        </button>
+    </div>
+</div>
+
+<style>
+    .color-swatch[aria-checked='true'] {
+        box-shadow:
+            0 0 0 2px var(--color-surface-high),
+            0 0 0 4px var(--color-on-surface);
+    }
+</style>
+
+<script>
+    const getSeed = () => {
+        try {
+            return localStorage.getItem('seed');
+        } catch {
+            return null;
+        }
+    };
+    const setSeed = async (seed: string | null) => {
+        const module = await import('../scripts/dynamic-color');
+        module.setSeed(seed);
+    };
+
+    let cleanup: (() => void) | null = null;
+
+    function init() {
+        cleanup?.();
+        const root = document.querySelector<HTMLElement>('.color-picker');
+        const toggle = root?.querySelector<HTMLButtonElement>('.color-picker-toggle');
+        const panel = root?.querySelector<HTMLElement>('.color-picker-panel');
+        const custom = root?.querySelector<HTMLInputElement>('.color-custom');
+        if (!root || !toggle || !panel || !custom) return;
+
+        const swatches = [...root.querySelectorAll<HTMLButtonElement>('.color-swatch')];
+        const sync = () => {
+            const seed = getSeed();
+            swatches.forEach((swatch) => swatch.setAttribute('aria-checked', String(seed !== null && swatch.dataset.seed?.toLowerCase() === seed.toLowerCase())));
+            if (seed) custom.value = seed;
+        };
+        const open = (value: boolean) => {
+            panel.classList.toggle('hidden', value === false);
+            toggle.setAttribute('aria-expanded', String(value));
+        };
+
+        const onToggle = (event: Event) => {
+            event.stopPropagation();
+            import('../scripts/dynamic-color');
+            open(panel.classList.contains('hidden'));
+        };
+        const onDocument = (event: Event) => {
+            if (root.contains(event.target as Node) === false) open(false);
+        };
+        const onKey = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') {
+                open(false);
+                toggle.focus();
+            }
+        };
+
+        swatches.forEach((swatch) =>
+            swatch.addEventListener('click', async () => {
+                await setSeed(swatch.dataset.seed ?? null);
+                sync();
+            })
+        );
+        custom.addEventListener('input', async () => {
+            await setSeed(custom.value);
+            sync();
+        });
+        root.querySelector('.color-reset')?.addEventListener('click', async () => {
+            await setSeed(null);
+            custom.value = '#3DDC84';
+            sync();
+        });
+        toggle.addEventListener('click', onToggle);
+        document.addEventListener('click', onDocument);
+        document.addEventListener('keydown', onKey);
+        sync();
+
+        cleanup = () => {
+            toggle.removeEventListener('click', onToggle);
+            document.removeEventListener('click', onDocument);
+            document.removeEventListener('keydown', onKey);
+        };
+    }
+
+    document.addEventListener('astro:page-load', init);
+</script>
