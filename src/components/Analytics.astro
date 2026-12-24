@@ -14,6 +14,7 @@ const endpoint = `${base}/count`;
                 document.addEventListener('astro:page-load', function () {
                     var tries = 0;
                     var send = function () {
+                        if (location.hash === '#stats' || (window.localStorage && localStorage.getItem('skipgc') === 't')) return;
                         if (window.goatcounter && window.goatcounter.count) {
                             window.goatcounter.count({ path: location.pathname });
                         } else if (tries++ < 20) {
